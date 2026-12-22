@@ -438,6 +438,11 @@ h4{margin:12px 0 6px;font-size:15px}
 #toast{position:absolute;left:max(12px,env(safe-area-inset-left));top:60px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;z-index:5;width:max-content;max-width:90%}
 .tst{background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:999px;font-weight:500;font-size:14px;animation:pop .25s ease;display:flex;align-items:center;gap:6px}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
+#cine{position:absolute;inset:0;z-index:65;background:#000;overflow:hidden;animation:cineIn .45s ease-out;transition:opacity .4s}#cine.out{opacity:0}#cine canvas{position:absolute;inset:0;width:100%;height:100%}
+#cine .cbar{position:absolute;left:0;right:0;height:14%;background:#000;z-index:2}#cine .cbar.t{top:0}#cine .cbar.b{bottom:0}
+#cine .csub{position:absolute;left:6%;right:6%;bottom:1.5%;height:11%;display:flex;align-items:center;justify-content:center;z-index:3;text-align:center;color:#fff;font:700 clamp(13px,2.6vw,20px)/1.3 Fredoka,system-ui,sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000;opacity:0;transform:translateY(8px)}#cine .csub.on{animation:csub .5s ease-out forwards}
+#cine .cskip{position:absolute;top:calc(14% + 8px);right:12px;z-index:4;background:rgba(0,0,0,.5);color:#fff;border:1px solid #fff5;border-radius:999px;padding:6px 14px;font:700 13px Fredoka,system-ui,sans-serif}
+@keyframes cineIn{from{opacity:0}to{opacity:1}}@keyframes csub{to{opacity:1;transform:none}}
 #intro{position:absolute;inset:0;z-index:300;background:#000;transition:opacity .6s,transform .6s}
 #intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
 #introC{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -691,7 +696,25 @@ h4{margin:12px 0 6px;font-size:15px}
       "gorilla": "villain_gorilla",
       "jaguar": "villain_jaguar",
       "salamander": "villain_salamander",
-      "drache": "villain_drache"
+      "drache": "villain_drache",
+      "luna": "hero_luna",
+      "aero": "hero_aero",
+      "nova": "hero_nova",
+      "rabe": "villain_rabe",
+      "maulwurf": "villain_maulwurf",
+      "spiegelfuchs": "villain_spiegelfuchs",
+      "nachtzahn": "villain_nachtzahn",
+      "uhreule": "villain_uhreule",
+      "geier": "villain_geier",
+      "ziege": "villain_ziege",
+      "falke": "villain_falke",
+      "qualle": "villain_qualle",
+      "kaefer": "villain_kaefer",
+      "skorpion": "villain_skorpion",
+      "kobra": "villain_kobra",
+      "nashorn": "villain_nashorn",
+      "luchs": "villain_luchs",
+      "nocturn": "villain_nocturn"
     },
     "backgrounds": {
       "battle": "bg_battle",
@@ -732,7 +755,25 @@ h4{margin:12px 0 6px;font-size:15px}
       "animabaum": "bg_animabaum",
       "map5": "bg_map5",
       "map6": "bg_map6",
-      "map7": "bg_map7"
+      "map7": "bg_map7",
+      "schattenmarkt": "bg_schattenmarkt",
+      "kanalwelt": "bg_kanalwelt",
+      "spiegelkabinett": "bg_spiegelkabinett",
+      "mondpark": "bg_mondpark",
+      "uhrturm": "bg_uhrturm",
+      "wolkenhafen": "bg_wolkenhafen",
+      "donnerbruecke": "bg_donnerbruecke",
+      "falkenhorst": "bg_falkenhorst",
+      "nebelmeer": "bg_nebelmeer",
+      "sternenschmiede": "bg_sternenschmiede",
+      "kristallschlucht": "bg_kristallschlucht",
+      "leerentor": "bg_leerentor",
+      "herzwall": "bg_herzwall",
+      "herzvorraum": "bg_herzvorraum",
+      "herzkammer": "bg_herzkammer",
+      "map8": "bg_map8",
+      "map9": "bg_map9",
+      "map10": "bg_map10"
     },
     "liveCape": "auto"
   },
@@ -794,7 +835,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "bello",
       "name": "Bello",
-      "alias": "Der Blitz-Bäcker",
+      "alias": "Brezelblitz",
       "title": "Kiosk-Guard",
       "role": "Allrounder · Starter",
       "price": 0,
@@ -838,7 +879,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "bari",
       "name": "Bari",
-      "alias": "Der Eis-Barista",
+      "alias": "Frostpranke",
       "title": "Frost-Pfote",
       "role": "Kälte-Magier · Debuffer",
       "price": 600,
@@ -882,7 +923,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "karla",
       "name": "Karla",
-      "alias": "Karla Kiosk-Kompakt",
+      "alias": "Nachtfeder",
       "title": "Karla Krähe",
       "role": "Speed · Kritischer Schaden",
       "price": 900,
@@ -927,7 +968,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "kalle",
       "name": "Kalle",
-      "alias": "Der Snack-Koloss",
+      "alias": "Knusperpanzer",
       "title": "Kalle Knusper",
       "role": "Tank · Selbstheilung",
       "price": 1200,
@@ -971,7 +1012,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "otto",
       "name": "Otto",
-      "alias": "Der Pfand-Paladin",
+      "alias": "Wellenbrecher",
       "title": "Otto Otter",
       "role": "Verteidiger · Kontrolle",
       "price": 1600,
@@ -1015,7 +1056,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "mira",
       "name": "Mira",
-      "alias": "Der Wechselgeld-Wirbel",
+      "alias": "Münzschatten",
       "title": "Mira Maus",
       "role": "Speed · Ausweichen · Münzen",
       "price": 1800,
@@ -1060,7 +1101,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "fuchsia",
       "name": "Fuchsia",
-      "alias": "Die Polarstern-Königin",
+      "alias": "Polarkrone",
       "title": "Frostkönigin Fuchsia",
       "role": "Kontrolle · Eis",
       "price": 2400,
@@ -1104,7 +1145,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "ruby",
       "name": "Ruby",
-      "alias": "Die Glut-Pfote",
+      "alias": "Glutpfote",
       "title": "Ruby Rotpanda",
       "role": "Angriff · Feuer",
       "price": 1800,
@@ -1149,7 +1190,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "axel",
       "name": "Axel",
-      "alias": "Der Ewig-Lächler",
+      "alias": "Quellherz",
       "title": "Axel Axolotl",
       "role": "Ausdauer · Heilung",
       "price": 2000,
@@ -1193,7 +1234,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "pavo",
       "name": "Pavo",
-      "alias": "Der Polarlicht-Pfau",
+      "alias": "Prismara",
       "title": "Pavo Pfau",
       "role": "Krits · Blenden",
       "price": 2200,
@@ -1238,7 +1279,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "pango",
       "name": "Pango",
-      "alias": "Die Schuppen-Festung",
+      "alias": "Schuppenkanone",
       "title": "Pango Schuppentier",
       "role": "Verteidiger · Rollangriff",
       "price": 2400,
@@ -1281,7 +1322,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "kiki",
       "name": "Kiki",
-      "alias": "Der Ringelschwanz-Blitz",
+      "alias": "Ringelsturm",
       "title": "Kiki Katta",
       "role": "Tempo · Energie",
       "price": 2800,
@@ -1325,7 +1366,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "erhard",
       "name": "Erhardowitsch",
-      "alias": "Der Siesta-Held",
+      "alias": "Der Schlafwächter",
       "title": "Erhardowitsch Faultier",
       "role": "Kontrolle · Zähigkeit",
       "price": 2000,
@@ -1369,7 +1410,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "borsti",
       "name": "Borsti",
-      "alias": "Der Hauer-Hammer",
+      "alias": "Hauerdonner",
       "title": "Borsti Wildschwein",
       "role": "Wucht · Wut",
       "price": 2200,
@@ -1412,7 +1453,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "avo",
       "name": "Avo",
-      "alias": "Die Guacamole-Kraft",
+      "alias": "Grünkern",
       "title": "Avo Avocado",
       "role": "Heilung · Ausdauer",
       "price": 2400,
@@ -1455,7 +1496,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "zara",
       "name": "Zara",
-      "alias": "Das Flügel-Zebra",
+      "alias": "Streifenstern",
       "title": "Zara Zebra",
       "role": "Fliegt · Ausweichen",
       "price": 2800,
@@ -1501,7 +1542,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "gigi",
       "name": "Gigi",
-      "alias": "Die Langhals-Legende",
+      "alias": "Hochblick",
       "title": "Gigi Giraffe",
       "role": "Reichweite · Konter",
       "price": 2600,
@@ -1545,7 +1586,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "emil",
       "name": "Emil",
-      "alias": "Der Nuss-Sprinter",
+      "alias": "Nussläufer",
       "title": "Emil Eichhörnchen",
       "role": "Tempo · Energie",
       "price": 3000,
@@ -1595,7 +1636,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "bea",
       "name": "Bea",
-      "alias": "Die Stachel-Blitz",
+      "alias": "Stachelfunke",
       "title": "Bea Biene",
       "role": "Fliegt · Krits",
       "price": 3000,
@@ -1650,7 +1691,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "fritz",
       "name": "Fritz",
-      "alias": "Der Seerosen-Springer",
+      "alias": "Teichblitz",
       "title": "Fritz Frosch",
       "role": "Ausweichen · Kontrolle",
       "price": 3000,
@@ -1705,7 +1746,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "ivo",
       "name": "Ivo",
-      "alias": "Die Stachel-Festung",
+      "alias": "Stachelwall",
       "title": "Ivo Igel",
       "role": "Verteidiger · Rollangriff",
       "price": 3000,
@@ -1759,7 +1800,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "lotte",
       "name": "Lotte",
-      "alias": "Die Wolken-Wächterin",
+      "alias": "Wolkenwolle",
       "title": "Lotte Lamm",
       "role": "Heilung · Schlaf",
       "price": 3000,
@@ -1812,7 +1853,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "sepp",
       "name": "Sepp",
-      "alias": "Der Schatz-Taucher",
+      "alias": "Muschelmeister",
       "title": "Sepp Seehund",
       "role": "Münzen · Ausdauer",
       "price": 3000,
@@ -1866,7 +1907,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "flora",
       "name": "Flora",
-      "alias": "Die Pinke Tänzerin",
+      "alias": "Pinkwirbel",
       "title": "Flora Flamingo",
       "role": "Tempo · Krits",
       "price": 3000,
@@ -1923,7 +1964,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "dori",
       "name": "Dori",
-      "alias": "Die Fontänen-Flosse",
+      "alias": "Tidenlicht",
       "title": "Dori Delfin",
       "role": "Heilung · Schwebt",
       "price": 3000,
@@ -1975,7 +2016,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "pino",
       "name": "Pino",
-      "alias": "Der Eisrutscher",
+      "alias": "Gleitfrost",
       "title": "Pino Pinguin",
       "role": "Kontrolle · Eis",
       "price": 3000,
@@ -2032,7 +2073,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "theo",
       "name": "Theo",
-      "alias": "Der Panzer-Kreisel",
+      "alias": "Urgestein",
       "title": "Theo Schildkröte",
       "role": "Verteidiger · Tank",
       "price": 3000,
@@ -2084,7 +2125,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "tuki",
       "name": "Tuki",
-      "alias": "Der Regenbogen-Schnabel",
+      "alias": "Schnabelkomet",
       "title": "Tuki Tukan",
       "role": "Fliegt · Ausweichen",
       "price": 3000,
@@ -2144,7 +2185,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "elli",
       "name": "Elli",
-      "alias": "Die Rüssel-Riesin",
+      "alias": "Stampfkoloss",
       "title": "Elli Elefant",
       "role": "Tank · Kontrolle",
       "price": 3000,
@@ -2201,7 +2242,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "tigo",
       "name": "Tigo",
-      "alias": "Die Krallen-Flamme",
+      "alias": "Krallenfeuer",
       "title": "Tigo Tiger",
       "role": "Angriff · Feuer",
       "price": 3000,
@@ -2256,7 +2297,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "pandy",
       "name": "Pandy",
-      "alias": "Der Bambus-Bär",
+      "alias": "Bambusmeister",
       "title": "Pandy Panda",
       "role": "Heilung · Stärke",
       "price": 3000,
@@ -2313,7 +2354,7 @@ h4{margin:12px 0 6px;font-size:15px}
     {
       "id": "leo",
       "name": "Leo",
-      "alias": "Der König der Anima",
+      "alias": "Sonnenmähne",
       "title": "Leo Löwe",
       "role": "Wucht · Mut",
       "price": 3000,
@@ -2360,6 +2401,173 @@ h4{margin:12px 0 6px;font-size:15px}
         "tail": "thin",
         "dark": "#b8642a",
         "crown": "#ffd35c"
+      }
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "alias": "Mondheulerin",
+      "title": "Luna Wölfin",
+      "role": "Kontrolle · Mondlicht",
+      "price": 3000,
+      "storyUnlock": "mondpark",
+      "element": "ice",
+      "stats": {
+        "hp": 220,
+        "atk": 16,
+        "spd": 70,
+        "def": 6,
+        "crit": 0.14
+      },
+      "cape": {
+        "color": "#8fdcff",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.15
+      },
+      "ulti": {
+        "id": "frost",
+        "name": "Mondheulen",
+        "desc": "Eisiges Mondheulen: Schaden und lange Betäubung",
+        "mult": 2.3,
+        "stun": 2.0,
+        "color": "#c8f0ff"
+      },
+      "passive": {
+        "type": "frostTouch",
+        "value": 0.2,
+        "name": "Mondfrost",
+        "desc": "20 % Chance, den Gegner zu verlangsamen"
+      },
+      "critter": {
+        "body": "#c8d4e8",
+        "belly": "#f4f8ff",
+        "ears": "pointy",
+        "snout": "long",
+        "tail": "fluffy",
+        "dark": "#5a6a8a",
+        "scarf": "#4b8fd6",
+        "eyeC": "#4b8fd6"
+      }
+    },
+    {
+      "id": "aero",
+      "name": "Aero",
+      "alias": "Himmelsklinge",
+      "title": "Aero Adler",
+      "role": "Fliegt · Präzision",
+      "price": 3000,
+      "storyUnlock": "falkenhorst",
+      "element": "wind",
+      "fly": true,
+      "stats": {
+        "hp": 190,
+        "atk": 18,
+        "spd": 90,
+        "def": 4,
+        "crit": 0.22
+      },
+      "cape": {
+        "color": "#ffd35c",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.15
+      },
+      "ulti": {
+        "id": "storm",
+        "name": "Himmelsklingen",
+        "desc": "Ein Sturm aus Federklingen trifft mehrfach",
+        "mult": 2.4,
+        "color": "#ffd35c"
+      },
+      "passive": {
+        "type": "critBoost",
+        "value": 0.12,
+        "name": "Adlerauge",
+        "desc": "+12 % kritische Trefferchance"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#7a5a3a",
+        "belly": "#ffffff",
+        "wings": "bird",
+        "wingC": "#5a3a22",
+        "snout": "beak",
+        "beakC": "#ffd35c",
+        "legC": "#ffd35c",
+        "ears": "none",
+        "tail": "feathers",
+        "scarf": "#d9443a"
+      }
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "alias": "Ewige Flamme",
+      "title": "Nova Phönix",
+      "role": "Feuer · Wiedergeburt",
+      "price": 3000,
+      "storyUnlock": "herzvorraum",
+      "element": "fire",
+      "fly": true,
+      "stats": {
+        "hp": 240,
+        "atk": 19,
+        "spd": 75,
+        "def": 5,
+        "crit": 0.15
+      },
+      "cape": {
+        "color": "#ff6a3d",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.15
+      },
+      "ulti": {
+        "id": "ember",
+        "name": "Phönixglut",
+        "desc": "Ein Feuersturm aus Federn: großer Schaden und Brand",
+        "mult": 2.6,
+        "color": "#ffb347"
+      },
+      "passive": {
+        "type": "regen",
+        "value": 0.03,
+        "name": "Wiedergeburt",
+        "desc": "Heilt sich im Kampf langsam selbst"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#ff6a3d",
+        "belly": "#ffd35c",
+        "wings": "bird",
+        "wingC": "#d9443a",
+        "snout": "beak",
+        "beakC": "#ffd35c",
+        "legC": "#ffb347",
+        "ears": "none",
+        "tail": "feathers",
+        "crest": "#ffd35c",
+        "acc": "#ffd35c",
+        "orb": "#ffd35c"
       }
     }
   ],
@@ -4290,6 +4498,1028 @@ h4{margin:12px 0 6px;font-size:15px}
         "windupMult": 0.85,
         "dark": true
       }
+    },
+    {
+      "id": "rabe",
+      "name": "Rabe Rabatz",
+      "title": "Marktschreier der Schatten",
+      "style": "diebisch",
+      "element": "wind",
+      "desc": "Schnelle Schnabelhiebe, stiehlt Energie.",
+      "taunt": "Krah! Alles Glänzende gehört dem Grafen!",
+      "sprite": "rabe",
+      "xp": 81,
+      "stats": {
+        "hp": 900,
+        "atk": 27,
+        "def": 9
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2,
+        "drain": 0.15
+      },
+      "ulti": {
+        "name": "Schattenschwarm",
+        "hits": 4,
+        "mult": 0.8,
+        "color": "#b48cff"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#2a2a36",
+        "belly": "#4a4a5a",
+        "wings": "bird",
+        "wingC": "#1a1a24",
+        "snout": "beak",
+        "beakC": "#3a3a44",
+        "legC": "#3a3a44",
+        "ears": "none",
+        "tail": "feathers",
+        "acc": "#b48cff",
+        "mean": true,
+        "eyeC": "#b48cff"
+      },
+      "reward": {
+        "coins": [
+          75,
+          90
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "maulwurf",
+      "name": "Maulwurf Murks",
+      "title": "Gräber der Schattengänge",
+      "style": "wuchtig",
+      "element": "neutral",
+      "desc": "Gräbt sich ein und kommt mit Wucht hoch.",
+      "taunt": "Ich grabe euch ein Loch – ein ganz tiefes!",
+      "sprite": "maulwurf",
+      "xp": 85,
+      "stats": {
+        "hp": 940,
+        "atk": 27,
+        "def": 9
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Tunnelbeben",
+        "hits": 2,
+        "mult": 1.4,
+        "stun": 1.0,
+        "color": "#a07a54"
+      },
+      "critter": {
+        "body": "#3a3a44",
+        "belly": "#6a5a5a",
+        "snout": "long",
+        "noseC": "#ff8aa0",
+        "ears": "none",
+        "fat": 1.15,
+        "tail": "thin",
+        "hat": "#ffd35c",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          78,
+          94
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "spiegelfuchs",
+      "name": "Spiegelfuchs Specula",
+      "title": "Herrin der Trugbilder",
+      "style": "trickreich",
+      "element": "ice",
+      "desc": "Trugbilder verwirren, Konter sind gefährlich.",
+      "taunt": "Welcher von uns ist echt? Rate mal!",
+      "sprite": "spiegelfuchs",
+      "xp": 83,
+      "stats": {
+        "hp": 920,
+        "atk": 28,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.2,
+        "block": 0.2,
+        "counter": 0.3
+      },
+      "ulti": {
+        "name": "Spiegelsplitter",
+        "hits": 5,
+        "mult": 0.7,
+        "color": "#c8f0ff"
+      },
+      "critter": {
+        "body": "#b8b0d8",
+        "belly": "#f0ecff",
+        "ears": "pointy",
+        "snout": "long",
+        "tail": "fluffy",
+        "acc": "#8fdcff",
+        "mean": true,
+        "eyeC": "#8fdcff",
+        "orb": "#c8f0ff"
+      },
+      "reward": {
+        "coins": [
+          76,
+          92
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "nachtzahn",
+      "name": "Nachtzahn",
+      "title": "Der verlorene Wolf",
+      "style": "wild",
+      "element": "ice",
+      "desc": "Heult und wird mit jedem Treffer schneller.",
+      "taunt": "Der Mond gehört den Schatten!",
+      "sprite": "nachtzahn",
+      "xp": 89,
+      "stats": {
+        "hp": 980,
+        "atk": 29,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Schattenheulen",
+        "hits": 3,
+        "mult": 1.1,
+        "stun": 0.8,
+        "color": "#7b5ab0"
+      },
+      "critter": {
+        "body": "#3a4a6a",
+        "belly": "#8a9ab8",
+        "ears": "pointy",
+        "snout": "long",
+        "tail": "fluffy",
+        "mean": true,
+        "eyeC": "#ffd35c",
+        "scarf": "#5a3a8a"
+      },
+      "reward": {
+        "coins": [
+          81,
+          98
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "uhreule",
+      "name": "Uhrwerk-Eule Tick-Tack",
+      "title": "Wächterin des Uhrturms",
+      "style": "Endboss",
+      "element": "neutral",
+      "desc": "Tickt im Takt – und in Phase 2 dreht sie die Zeit schneller.",
+      "taunt": "Tick. Tack. Eure Zeit ist um.",
+      "sprite": "uhreule",
+      "xp": 98,
+      "stats": {
+        "hp": 1080,
+        "atk": 30,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Zeitsprung",
+        "hits": 4,
+        "mult": 1.0,
+        "stun": 1.0,
+        "color": "#ffd35c"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#a07a3a",
+        "belly": "#e8c890",
+        "wings": "bird",
+        "wingC": "#7a5a2a",
+        "snout": "beak",
+        "beakC": "#ffd35c",
+        "legC": "#ffd35c",
+        "ears": "none",
+        "tail": "feathers",
+        "acc": "#ffd35c",
+        "mean": true,
+        "eyeC": "#ffb347",
+        "orb": "#ffd35c",
+        "p2": {
+          "body": "#6a4a1a",
+          "belly": "#c8a060"
+        }
+      },
+      "reward": {
+        "coins": [
+          90,
+          108
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Mitternacht",
+        "desc": "Die Zeiger rasen – alles wird schneller",
+        "speed": 0.65,
+        "atkMult": 1.2,
+        "windupMult": 0.85
+      }
+    },
+    {
+      "id": "geier",
+      "name": "Gewitter-Geier Grollo",
+      "title": "Herr des Wolkenhafens",
+      "style": "wuchtig",
+      "element": "wind",
+      "desc": "Stürzt aus den Wolken und trifft hart.",
+      "taunt": "Landung kostenlos. Absturz inklusive!",
+      "sprite": "geier",
+      "xp": 90,
+      "stats": {
+        "hp": 1000,
+        "atk": 29,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Gewittersturz",
+        "hits": 2,
+        "mult": 1.5,
+        "stun": 0.9,
+        "color": "#9fe3ff"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#5a5060",
+        "belly": "#e8d8d0",
+        "wings": "bird",
+        "wingC": "#3a3040",
+        "snout": "beak",
+        "beakC": "#e8c070",
+        "legC": "#e8c070",
+        "ears": "none",
+        "tail": "feathers",
+        "crest": "#ff8aa0",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          83,
+          100
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "ziege",
+      "name": "Donnerziege Zerka",
+      "title": "Wächterin der Donnerbrücke",
+      "style": "stur",
+      "element": "wind",
+      "desc": "Rammt mit Hörnern voller Blitze.",
+      "taunt": "Meck! Hier kommt keiner durch!",
+      "sprite": "ziege",
+      "xp": 94,
+      "stats": {
+        "hp": 1040,
+        "atk": 30,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.3,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Donnerramme",
+        "hits": 3,
+        "mult": 1.2,
+        "stun": 1.1,
+        "color": "#ffd35c"
+      },
+      "critter": {
+        "body": "#e8e4dc",
+        "belly": "#ffffff",
+        "horns": true,
+        "hornC": "#8a7a5a",
+        "ears": "small",
+        "snout": "short",
+        "tail": "thin",
+        "mean": true,
+        "eyeC": "#ffd35c"
+      },
+      "reward": {
+        "coins": [
+          86,
+          104
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "falke",
+      "name": "Pfeilfalke Falko",
+      "title": "Jäger des Himmels",
+      "style": "schnell",
+      "element": "wind",
+      "desc": "Blitzschnelle Angriffe aus allen Richtungen.",
+      "taunt": "Ich bin schneller als dein Blinzeln!",
+      "sprite": "falke",
+      "xp": 90,
+      "stats": {
+        "hp": 1000,
+        "atk": 31,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          1.3,
+          2.0
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.22,
+        "block": 0.2,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Sturzflug-Salve",
+        "hits": 5,
+        "mult": 0.8,
+        "color": "#ffb347"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#8a5a3a",
+        "belly": "#f0e0c8",
+        "wings": "bird",
+        "wingC": "#5a3a22",
+        "snout": "beak",
+        "beakC": "#ffd35c",
+        "legC": "#ffd35c",
+        "ears": "none",
+        "tail": "feathers",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          83,
+          100
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "qualle",
+      "name": "Nebelqualle Qualmi",
+      "title": "Geist des Nebelmeers",
+      "style": "giftig",
+      "element": "water",
+      "desc": "Nebel und Gift lassen deine Kraft schwinden.",
+      "taunt": "Blubb … verlier dich im Nebel.",
+      "sprite": "qualle",
+      "xp": 96,
+      "stats": {
+        "hp": 1060,
+        "atk": 30,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2,
+        "drain": 0.2
+      },
+      "ulti": {
+        "name": "Giftnebel",
+        "hits": 4,
+        "mult": 0.9,
+        "color": "#c8a0e8"
+      },
+      "critter": {
+        "type": "fish",
+        "body": "#c8a0e8",
+        "belly": "#f0e0ff",
+        "finC": "#a070d0",
+        "mean": true,
+        "eyeC": "#7cf0c8"
+      },
+      "reward": {
+        "coins": [
+          88,
+          106
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaefer",
+      "name": "Panzerkäfer Titanus",
+      "title": "Schmied des Grafen",
+      "style": "Endboss",
+      "element": "fire",
+      "desc": "Glühender Panzer – in Phase 2 schlägt er mit dem Amboss zu.",
+      "taunt": "Neun Splitter glühen schon. Du bist der Hammer, ich bin der Amboss!",
+      "sprite": "kaefer",
+      "xp": 107,
+      "stats": {
+        "hp": 1180,
+        "atk": 31,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.3,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Ambossschlag",
+        "hits": 2,
+        "mult": 1.7,
+        "stun": 1.2,
+        "color": "#ff8a3a"
+      },
+      "critter": {
+        "body": "#2a4a3a",
+        "belly": "#6a8a5a",
+        "shell": "#3a7a5a",
+        "horns": true,
+        "hornC": "#ffb347",
+        "ears": "none",
+        "snout": "flat",
+        "fat": 1.2,
+        "tail": "none",
+        "mean": true,
+        "eyeC": "#ff6a3d",
+        "p2": {
+          "body": "#4a2a1a",
+          "belly": "#a05a2a"
+        }
+      },
+      "reward": {
+        "coins": [
+          98,
+          118
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Glühender Panzer",
+        "desc": "Der Panzer glüht – Schläge werden härter",
+        "speed": 0.7,
+        "atkMult": 1.25,
+        "windupMult": 0.9
+      }
+    },
+    {
+      "id": "skorpion",
+      "name": "Kristallskorpion Skorr",
+      "title": "Lauerer der Schlucht",
+      "style": "giftig",
+      "element": "ice",
+      "desc": "Stachel aus Splitterglas, Gift und Betäubung.",
+      "taunt": "Klick-klack. Ein Stich genügt.",
+      "sprite": "skorpion",
+      "xp": 101,
+      "stats": {
+        "hp": 1120,
+        "atk": 31,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2,
+        "drain": 0.15
+      },
+      "ulti": {
+        "name": "Kristallstich",
+        "hits": 3,
+        "mult": 1.1,
+        "stun": 1.0,
+        "color": "#c8a0ff"
+      },
+      "critter": {
+        "type": "crab",
+        "body": "#a070e0",
+        "belly": "#e0c8ff",
+        "mean": true,
+        "eyeC": "#7cf0c8"
+      },
+      "reward": {
+        "coins": [
+          93,
+          112
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "kobra",
+      "name": "Leere-Kobra Vex",
+      "title": "Hüterin des Leerentors",
+      "style": "würgend",
+      "element": "neutral",
+      "desc": "Saugt Kraft aus dem Nichts.",
+      "taunt": "Ssss … hinter mir ist nichts. Auch für dich.",
+      "sprite": "kobra",
+      "xp": 104,
+      "stats": {
+        "hp": 1150,
+        "atk": 32,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.2,
+        "drain": 0.25
+      },
+      "ulti": {
+        "name": "Leeresog",
+        "hits": 4,
+        "mult": 1.0,
+        "color": "#7b5ab0"
+      },
+      "critter": {
+        "type": "snake",
+        "body": "#2a1a3a",
+        "belly": "#b48cff"
+      },
+      "reward": {
+        "coins": [
+          95,
+          115
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "nashorn",
+      "name": "Ritter-Nashorn Rhokar",
+      "title": "Der Wall vor dem Herzen",
+      "style": "wuchtig",
+      "element": "fire",
+      "desc": "Ein Panzer auf vier Beinen. Langsam, aber brutal.",
+      "taunt": "Kein Held ist je an mir vorbeigekommen.",
+      "sprite": "nashorn",
+      "xp": 113,
+      "stats": {
+        "hp": 1250,
+        "atk": 32,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          2.0,
+          2.8
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.35,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Wall-Ansturm",
+        "hits": 2,
+        "mult": 1.8,
+        "stun": 1.3,
+        "color": "#ff6a3d"
+      },
+      "critter": {
+        "body": "#8a8a96",
+        "belly": "#b8b8c4",
+        "horns": true,
+        "hornC": "#f0e8d8",
+        "ears": "small",
+        "snout": "flat",
+        "fat": 1.3,
+        "tail": "thin",
+        "mean": true,
+        "cape": "#7a2a3a"
+      },
+      "reward": {
+        "coins": [
+          104,
+          125
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "luchs",
+      "name": "Phantomluchs Lyra",
+      "title": "Wächterin der Vorkammer",
+      "style": "unsichtbar",
+      "element": "wind",
+      "desc": "Verschwindet und schlägt aus dem Nichts zu.",
+      "taunt": "Du siehst mich erst, wenn es zu spät ist.",
+      "sprite": "luchs",
+      "xp": 107,
+      "stats": {
+        "hp": 1180,
+        "atk": 33,
+        "def": 12
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.25,
+        "block": 0.2,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Phantomkrallen",
+        "hits": 5,
+        "mult": 0.85,
+        "color": "#c8a0ff"
+      },
+      "critter": {
+        "body": "#9a7ab8",
+        "belly": "#e8d8f8",
+        "ears": "pointy",
+        "tail": "thin",
+        "pattern": "spots",
+        "patC": "#5a3a7a",
+        "mean": true,
+        "eyeC": "#7cf0c8"
+      },
+      "reward": {
+        "coins": [
+          98,
+          118
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "nocturn",
+      "name": "Graf Nocturn",
+      "title": "Die Schattenkrähe",
+      "style": "Endboss",
+      "element": "neutral",
+      "desc": "Der Herr der Schatten. In Phase 2 entfesselt er die Macht der Splitter.",
+      "taunt": "Zehn Splitter. Ein Herz. Ein Herrscher: ICH!",
+      "sprite": "nocturn",
+      "xp": 136,
+      "stats": {
+        "hp": 1500,
+        "atk": 34,
+        "def": 12
+      },
+      "pattern": {
+        "interval": [
+          1.6,
+          2.4
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.14,
+        "block": 0.2,
+        "counter": 0.25,
+        "drain": 0.2
+      },
+      "ulti": {
+        "name": "Splittersturm",
+        "hits": 6,
+        "mult": 0.9,
+        "stun": 1.2,
+        "color": "#ff5aa0"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#1a1428",
+        "belly": "#3a2a5a",
+        "wings": "bird",
+        "wingC": "#0a0814",
+        "snout": "beak",
+        "bigBeak": true,
+        "beakC": "#c8b0e8",
+        "legC": "#c8b0e8",
+        "ears": "none",
+        "tail": "feathers",
+        "acc": "#ff5aa0",
+        "cape": "#4a0a3a",
+        "crown": "#b48cff",
+        "orb": "#ff5aa0",
+        "mean": true,
+        "eyeC": "#ff5aa0",
+        "p2": {
+          "body": "#2a0a3a",
+          "belly": "#ff5aa0",
+          "wingC": "#5a1a6a"
+        }
+      },
+      "reward": {
+        "coins": [
+          125,
+          150
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.06
+          },
+          {
+            "item": "emblem",
+            "chance": 0.04
+          }
+        ]
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Macht der Splitter",
+        "desc": "Nocturn entfesselt alle Splitter – alles wird finster",
+        "speed": 0.6,
+        "atkMult": 1.25,
+        "windupMult": 0.85,
+        "dark": true
+      }
     }
   ],
   "items": [
@@ -5181,6 +6411,27 @@ h4{margin:12px 0 6px;font-size:15px}
       "desc": "Schließe Kapitel 7 ab",
       "icon": "hero",
       "color": "#7cf0c8"
+    },
+    {
+      "id": "st_story8",
+      "name": "Licht der Stadt",
+      "desc": "Schließe Kapitel 8 ab",
+      "icon": "hero",
+      "color": "#6a4ab0"
+    },
+    {
+      "id": "st_story9",
+      "name": "Wolkenstürmer",
+      "desc": "Schließe Kapitel 9 ab",
+      "icon": "hero",
+      "color": "#4b8fd6"
+    },
+    {
+      "id": "st_story10",
+      "name": "Hüter des Herzens",
+      "desc": "Schließe die Saga ab",
+      "icon": "hero",
+      "color": "#ff5aa0"
     }
   ],
   "revenge": {
@@ -6153,13 +7404,484 @@ h4{margin:12px 0 6px;font-size:15px}
           "ground": "jungle",
           "seed": "ab"
         }
+      },
+      {
+        "id": "schattenmarkt",
+        "name": "Schattenmarkt",
+        "desc": "Der Wochenmarkt liegt im Dunkeln. Rabe Rabatz regiert.",
+        "rival": "rabe",
+        "bg": "schattenmarkt",
+        "pos": [
+          0.12,
+          0.62
+        ],
+        "par": 85,
+        "chapter": 8,
+        "scene": {
+          "sky": [
+            "#0a0a2a",
+            "#1a1a4a",
+            "#3a2a6a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "skyline"
+            ],
+            [
+              "glow",
+              "rgba(180,140,255,.8)"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "sm"
+        }
+      },
+      {
+        "id": "kanalwelt",
+        "name": "Kanalwelt",
+        "desc": "Unter der Stadt gräbt Maulwurf Murks Schattengänge.",
+        "rival": "maulwurf",
+        "bg": "kanalwelt",
+        "pos": [
+          0.3,
+          0.38
+        ],
+        "par": 85,
+        "chapter": 8,
+        "scene": {
+          "sky": [
+            "#1a1a1a",
+            "#2a2a3a",
+            "#3a3a4a"
+          ],
+          "back": [
+            [
+              "cave"
+            ],
+            [
+              "glow",
+              "rgba(120,255,180,.7)"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "kw"
+        }
+      },
+      {
+        "id": "spiegelkabinett",
+        "name": "Spiegelkabinett",
+        "desc": "Spiegelfuchs Specula zeigt jedem seine größte Angst.",
+        "rival": "spiegelfuchs",
+        "bg": "spiegelkabinett",
+        "pos": [
+          0.5,
+          0.6
+        ],
+        "par": 88,
+        "chapter": 8,
+        "scene": {
+          "sky": [
+            "#2a1a4a",
+            "#4a2a7a",
+            "#7a4aa0"
+          ],
+          "back": [
+            [
+              "mirrors"
+            ],
+            [
+              "glow",
+              "rgba(255,255,255,.8)"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "sk"
+        }
+      },
+      {
+        "id": "mondpark",
+        "name": "Mondpark",
+        "desc": "Im Mondpark heult Nachtzahn, der verlorene Wolf.",
+        "rival": "nachtzahn",
+        "bg": "mondpark",
+        "pos": [
+          0.7,
+          0.36
+        ],
+        "par": 88,
+        "chapter": 8,
+        "scene": {
+          "sky": [
+            "#0a1030",
+            "#1a2a5a",
+            "#2a3a6a"
+          ],
+          "stars": 1,
+          "sun": [
+            1250,
+            160
+          ],
+          "sunC": "rgba(230,240,255,.95)",
+          "back": [
+            [
+              "trees",
+              "#1a3a3a"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "mp"
+        }
+      },
+      {
+        "id": "uhrturm",
+        "name": "Nocturns Uhrturm",
+        "desc": "Tick-Tack, die Uhrwerk-Eule, bewacht den Turm des Grafen.",
+        "rival": "uhreule",
+        "bg": "uhrturm",
+        "pos": [
+          0.88,
+          0.55
+        ],
+        "par": 90,
+        "chapter": 8,
+        "scene": {
+          "sky": [
+            "#1a0a2a",
+            "#3a1a4a",
+            "#6a2a5a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "clocktower"
+            ],
+            [
+              "glow",
+              "rgba(255,200,120,.8)"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "ut"
+        }
+      },
+      {
+        "id": "wolkenhafen",
+        "name": "Wolkenhafen",
+        "desc": "Gewitter-Geier Grollo kontrolliert den Hafen über den Wolken.",
+        "rival": "geier",
+        "bg": "wolkenhafen",
+        "pos": [
+          0.12,
+          0.45
+        ],
+        "par": 90,
+        "chapter": 9,
+        "scene": {
+          "sky": [
+            "#6ab0f0",
+            "#9ad0ff",
+            "#d8f0ff"
+          ],
+          "clouds": 1,
+          "back": [
+            [
+              "cloudisles"
+            ]
+          ],
+          "ground": "cloud",
+          "seed": "wh"
+        }
+      },
+      {
+        "id": "donnerbruecke",
+        "name": "Donnerbrücke",
+        "desc": "Donnerziege Zerka lässt niemanden über die Brücke.",
+        "rival": "ziege",
+        "bg": "donnerbruecke",
+        "pos": [
+          0.32,
+          0.66
+        ],
+        "par": 92,
+        "chapter": 9,
+        "scene": {
+          "sky": [
+            "#2a3a5a",
+            "#4a5a7a",
+            "#8a9ab0"
+          ],
+          "clouds": 1,
+          "back": [
+            [
+              "bridge"
+            ],
+            [
+              "lightning"
+            ]
+          ],
+          "ground": "cloud",
+          "seed": "db"
+        }
+      },
+      {
+        "id": "falkenhorst",
+        "name": "Falkenhorst",
+        "desc": "Pfeilfalke Falko bewacht den gefangenen Adler.",
+        "rival": "falke",
+        "bg": "falkenhorst",
+        "pos": [
+          0.52,
+          0.34
+        ],
+        "par": 92,
+        "chapter": 9,
+        "scene": {
+          "sky": [
+            "#4a8ad0",
+            "#8ac0f0",
+            "#c8e8ff"
+          ],
+          "clouds": 1,
+          "sun": [
+            300,
+            150
+          ],
+          "back": [
+            [
+              "rocks"
+            ],
+            [
+              "cloudisles"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "fh"
+        }
+      },
+      {
+        "id": "nebelmeer",
+        "name": "Nebelmeer",
+        "desc": "Im Nebelmeer lauert die Nebelqualle Qualmi.",
+        "rival": "qualle",
+        "bg": "nebelmeer",
+        "pos": [
+          0.7,
+          0.62
+        ],
+        "par": 95,
+        "chapter": 9,
+        "scene": {
+          "sky": [
+            "#8a9ab0",
+            "#b0bccc",
+            "#d8e0e8"
+          ],
+          "clouds": 1,
+          "back": [
+            [
+              "bubbles"
+            ],
+            [
+              "glow",
+              "rgba(255,255,255,.9)"
+            ]
+          ],
+          "ground": "cloud",
+          "seed": "nm"
+        }
+      },
+      {
+        "id": "sternenschmiede",
+        "name": "Sternenschmiede",
+        "desc": "Panzerkäfer Titanus schmiedet die Splitter zusammen.",
+        "rival": "kaefer",
+        "bg": "sternenschmiede",
+        "pos": [
+          0.88,
+          0.42
+        ],
+        "par": 95,
+        "chapter": 9,
+        "scene": {
+          "sky": [
+            "#1a1030",
+            "#3a2050",
+            "#7a3a3a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "anvil"
+            ],
+            [
+              "glow",
+              "rgba(255,180,90,.9)"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "ss"
+        }
+      },
+      {
+        "id": "kristallschlucht",
+        "name": "Kristallschlucht",
+        "desc": "Kristallskorpion Skorr lauert zwischen leuchtenden Felsen.",
+        "rival": "skorpion",
+        "bg": "kristallschlucht",
+        "pos": [
+          0.12,
+          0.58
+        ],
+        "par": 95,
+        "chapter": 10,
+        "scene": {
+          "sky": [
+            "#2a1040",
+            "#4a2070",
+            "#8a4ab0"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "crystals"
+            ],
+            [
+              "glow",
+              "rgba(200,150,255,.9)"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "ks"
+        }
+      },
+      {
+        "id": "leerentor",
+        "name": "Leerentor",
+        "desc": "Leere-Kobra Vex bewacht das Tor ins Nichts.",
+        "rival": "kobra",
+        "bg": "leerentor",
+        "pos": [
+          0.3,
+          0.36
+        ],
+        "par": 98,
+        "chapter": 10,
+        "scene": {
+          "sky": [
+            "#05050a",
+            "#10101a",
+            "#20102a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "portal"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "lt"
+        }
+      },
+      {
+        "id": "herzwall",
+        "name": "Herzwall",
+        "desc": "Ritter-Nashorn Rhokar ist der Wall vor dem Herzen.",
+        "rival": "nashorn",
+        "bg": "herzwall",
+        "pos": [
+          0.5,
+          0.62
+        ],
+        "par": 98,
+        "chapter": 10,
+        "scene": {
+          "sky": [
+            "#3a1030",
+            "#6a2050",
+            "#a04a6a"
+          ],
+          "back": [
+            [
+              "crystals"
+            ],
+            [
+              "rocks"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "hw"
+        }
+      },
+      {
+        "id": "herzvorraum",
+        "name": "Vorkammer",
+        "desc": "Phantomluchs Lyra hält die Ewige Flamme gefangen.",
+        "rival": "luchs",
+        "bg": "herzvorraum",
+        "pos": [
+          0.7,
+          0.38
+        ],
+        "par": 100,
+        "chapter": 10,
+        "scene": {
+          "sky": [
+            "#2a0a2a",
+            "#5a1a4a",
+            "#a03a5a"
+          ],
+          "back": [
+            [
+              "heartcore"
+            ],
+            [
+              "glow",
+              "rgba(255,170,90,.9)"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "hv"
+        }
+      },
+      {
+        "id": "herzkammer",
+        "name": "Herzkammer",
+        "desc": "Graf Nocturn will das Anima-Herz für sich allein.",
+        "rival": "nocturn",
+        "bg": "herzkammer",
+        "pos": [
+          0.88,
+          0.55
+        ],
+        "par": 110,
+        "chapter": 10,
+        "scene": {
+          "sky": [
+            "#0a0418",
+            "#2a0a3a",
+            "#6a1a5a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "heartcore"
+            ],
+            [
+              "glow",
+              "rgba(255,120,200,.9)"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "hk"
+        }
       }
     ],
     "chapters": [
       {
         "id": 1,
         "name": "Kapitel 1",
-        "title": "Die Kiosk-Liga",
+        "title": "Das zerbrochene Herz",
         "bg": "map"
       },
       {
@@ -6177,7 +7899,7 @@ h4{margin:12px 0 6px;font-size:15px}
       {
         "id": 4,
         "name": "Kapitel 4",
-        "title": "Die Anima-Kristalle",
+        "title": "Das Geheimnis der Splitter",
         "bg": "map4"
       },
       {
@@ -6208,6 +7930,39 @@ h4{margin:12px 0 6px;font-size:15px}
         "tint": "rgba(30,90,50,.38)",
         "decor": [
           "vines",
+          "glow"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Kapitel 8",
+        "title": "Die Schattenstadt",
+        "bg": "map8",
+        "tint": "rgba(20,10,60,.55)",
+        "decor": [
+          "skyline",
+          "glow"
+        ]
+      },
+      {
+        "id": 9,
+        "name": "Kapitel 9",
+        "title": "Die Himmelsfestung",
+        "bg": "map9",
+        "tint": "rgba(110,170,240,.35)",
+        "decor": [
+          "cloudisles",
+          "glow"
+        ]
+      },
+      {
+        "id": 10,
+        "name": "Kapitel 10",
+        "title": "Das Anima-Herz",
+        "bg": "map10",
+        "tint": "rgba(90,20,100,.45)",
+        "decor": [
+          "heartcore",
           "glow"
         ]
       }
@@ -6429,7 +8184,10 @@ h4{margin:12px 0 6px;font-size:15px}
       "after:tempel": "elli",
       "after:wasserfall": "tigo",
       "after:vulkanhoehle": "pandy",
-      "after:animabaum": "leo"
+      "after:animabaum": "leo",
+      "after:mondpark": "luna",
+      "after:falkenhorst": "aero",
+      "after:herzvorraum": "nova"
     },
     "chapterStart": {
       "after:markt": 2,
@@ -6437,7 +8195,10 @@ h4{margin:12px 0 6px;font-size:15px}
       "after:rathaus": 4,
       "after:sternwarte": 5,
       "after:regenbogen": 6,
-      "after:vulkaninsel": 7
+      "after:vulkaninsel": 7,
+      "after:animabaum": 8,
+      "after:uhrturm": 9,
+      "after:sternenschmiede": 10
     },
     "endStamp": {
       "after:eispalast": "st_story2",
@@ -6445,27 +8206,42 @@ h4{margin:12px 0 6px;font-size:15px}
       "after:sternwarte": "st_story4",
       "after:regenbogen": "st_story5",
       "after:vulkaninsel": "st_story6",
-      "after:animabaum": "st_story7"
+      "after:animabaum": "st_story7",
+      "after:uhrturm": "st_story8",
+      "after:sternenschmiede": "st_story9",
+      "after:herzkammer": "st_story10"
     },
     "scenes": {
       "before:park": {
-        "title": "Kapitel 1 · Die Kiosk-Liga",
+        "title": "Kapitel 1 · Das zerbrochene Herz",
         "lines": [
           {
+            "who": "narrator",
+            "text": "Seit tausend Jahren schlug über der Stadt das Anima-Herz – ein Kristall, der allen Tieren Mut, Wärme und Kraft schenkt."
+          },
+          {
+            "who": "narrator",
+            "text": "Doch in einer Winternacht zerschlug Graf Nocturn, die Schattenkrähe, das Herz in zehn Splitter."
+          },
+          {
+            "who": "narrator",
+            "text": "Ein Splitter stürzte mitten in Opa Kurts kleinen Kiosk – und traf Bello, den Brezelbäcker."
+          },
+          {
+            "who": "kurt",
+            "text": "Bello, hör mir gut zu. Der Splitter hat dich gewählt. Ab heute bist du der Brezelblitz."
+          },
+          {
+            "who": "kurt",
+            "text": "Unter dem Kiosk liegt die alte Helden-Basis. Außen Brezeln, innen Hauptquartier. Niemand darf davon erfahren!"
+          },
+          {
             "who": "hero",
-            "text": "Brezel-Alarm! Jemand plündert den Kiosk im Stadtpark!"
+            "text": "Und da draußen plündert gerade jemand den Stadtpark-Stand …"
           },
           {
             "who": "cat",
-            "text": "Miau. Die Brezeln gehören jetzt mir – Befehl von ganz oben."
-          },
-          {
-            "who": "hero",
-            "text": "Von ganz oben? Wer gibt dir Befehle?"
-          },
-          {
-            "who": "cat",
-            "text": "Das findest du nie heraus, Kiosk-Held!"
+            "text": "Miau. Befehl von ganz oben: Sucht den leuchtenden Splitter. Und die Brezeln nehm ich auch."
           }
         ]
       },
@@ -6473,15 +8249,19 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "cat",
-            "text": "Pff … ihr haltet sie nicht auf. Der Winter wird ewig!"
-          },
-          {
-            "who": "narrator",
-            "text": "Mieze Maske flüchtet. Zurück bleibt ein eisblauer Brief mit Krönchen-Siegel."
+            "text": "Pfff … Der Graf wird nicht erfreut sein. Er sieht alles aus den Schatten."
           },
           {
             "who": "hero",
-            "text": "Ein Krönchen? Das riecht nach Ärger. Weiter zum Bahnhof!"
+            "text": "Der Graf? Wer ist dieser Graf?"
+          },
+          {
+            "who": "kurt",
+            "text": "Graf Nocturn. Er will alle zehn Splitter. Wer das ganze Herz besitzt, befiehlt jedem Tier."
+          },
+          {
+            "who": "kurt",
+            "text": "Allein schaffst du das nicht, Junge. Wir brauchen ein Team. Die Kiosk-Liga muss neu entstehen."
           }
         ]
       },
@@ -6489,23 +8269,31 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "weasel",
-            "text": "Pakete? Welche Pakete? Die gehen ab heute alle an den Eispalast!"
+            "text": "Psst. Gerüchte am Bahnhof: Ein Kiosk-Wicht trägt ein Stück vom Herzen …"
           },
           {
             "who": "hero",
-            "text": "Eispalast? So was gibt's in unserer Stadt doch gar nicht."
+            "text": "Woher weiß das schon die halbe Stadt?"
+          },
+          {
+            "who": "weasel",
+            "text": "Wiesel wissen alles. Und wir verkaufen es an den Meistbietenden!"
           }
         ]
       },
       "after:bahnhof": {
         "lines": [
           {
-            "who": "narrator",
-            "text": "In den Paketen: Thermoskannen, Wolldecken, Kakao. Jemand hortet alles Warme der Stadt."
+            "who": "weasel",
+            "text": "Na gut, na gut! Die Schatten zahlen gut. Nocturn sammelt Gauner in der ganzen Stadt."
           },
           {
-            "who": "hero",
-            "text": "Wer friert lieber, als zu teilen? Das ergibt keinen Sinn …"
+            "who": "kurt",
+            "text": "Dann sammeln wir Helden. In der Basis warten schon Frostpranke, Nachtfeder und Knusperpanzer auf ihre Chance."
+          },
+          {
+            "who": "narrator",
+            "text": "Tipp: Unter „Helden“ kannst du neue Mitglieder für die Kiosk-Liga rekrutieren."
           }
         ]
       },
@@ -6513,27 +8301,31 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "raccoon",
-            "text": "Arr! Mein Leergut, mein Hafen – und mein Gefangener!"
+            "text": "Pfandflaschen, Splitter, alles meins! Der Hafen gehört Kapitän Klau!"
+          },
+          {
+            "who": "otto",
+            "text": "Lass den Otter-Steg in Ruhe! Hier wird nicht geklaut!"
           },
           {
             "who": "hero",
-            "text": "Gefangener?! Lass ihn sofort frei!"
+            "text": "Keine Sorge, wir helfen dir!"
           }
         ]
       },
       "after:hafen": {
         "lines": [
           {
-            "who": "otto",
-            "text": "Danke! Ich bin Otto. Der Pirat hat mich in den Pfandautomaten gesperrt."
+            "who": "raccoon",
+            "text": "Ich wollte doch nur … einen kleinen Teil vom Glanz."
           },
           {
             "who": "otto",
-            "text": "Ab jetzt kämpfe ich mit euch – für warmen Kakao und offene Kioske!"
+            "text": "Ihr kämpft für die ganze Stadt, oder? Dann kämpfe ich mit. Nennt mich Wellenbrecher!"
           },
           {
             "who": "narrator",
-            "text": "Otto Otter tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Otto „Wellenbrecher“ tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
           }
         ]
       },
@@ -6541,23 +8333,31 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "owl",
-            "text": "Huu-huu … alle Bücher über den Sommer habe ich verschwinden lassen."
+            "text": "Ruhe in der Bibliothek! Das Buch der Anima verlässt dieses Haus nicht."
           },
           {
             "who": "hero",
-            "text": "Ohne Sommer-Bücher vergessen alle, wie Wärme sich anfühlt. Fieser Plan!"
+            "text": "Das Buch der Anima? Darin steht, wo die Splitter liegen!"
+          },
+          {
+            "who": "owl",
+            "text": "Und genau deshalb hat Graf Nocturn es mir anvertraut. Schhh!"
           }
         ]
       },
       "after:bibliothek": {
         "lines": [
           {
-            "who": "owl",
-            "text": "Ich verrate nur so viel: Ihre Majestät erwacht, wenn der Weihnachtsmarkt gefriert."
+            "who": "kurt",
+            "text": "Zeig her … Hier steht es: Zehn Splitter, verstreut über Stadt, Eis, Feuer, Himmel und Meer."
+          },
+          {
+            "who": "kurt",
+            "text": "Und hier: „Nur wer das Herz teilt, kann es heilen.“ Der Graf hat diese Zeile durchgestrichen."
           },
           {
             "who": "hero",
-            "text": "Ihre Majestät? Dann müssen wir zum Markt, bevor es zu spät ist!"
+            "text": "Dann kennt er das Geheimnis – und fürchtet es."
           }
         ]
       },
@@ -6565,35 +8365,31 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "sloth",
-            "text": "Mmh … zu müde … zum … Böse-Sein …"
+            "text": "Gääähn … Ich bewache den Splitter hier. Langsam. Sehr … langsam."
+          },
+          {
+            "who": "hero",
+            "text": "Ein Faultier als Wächter? Das wird schnell gehen."
           },
           {
             "who": "sloth",
-            "text": "… aber nicht zu müde, um euch einzuschläfern. Gääähn."
+            "text": "Unterschätz nie … den Schlaf."
           }
         ]
       },
       "after:freibad": {
         "lines": [
           {
-            "who": "sloth",
-            "text": "Okay … ihr seid ganz okay. Böse sein ist ehrlich gesagt ziemlich anstrengend."
+            "who": "erhard",
+            "text": "Uff. Der Schatten des Grafen hat mich eingelullt. Jetzt bin ich wach – richtig wach."
           },
           {
             "who": "erhard",
-            "text": "Wisst ihr was? Ich mach lieber bei euch mit. Nach einem kleinen Nickerchen."
-          },
-          {
-            "who": "hero",
-            "text": "Willkommen in der Kiosk-Liga, Erhardowitsch!"
+            "text": "Ich bin Erhardowitsch. Wer schläft, sündigt nicht – aber wer wacht, beschützt. Ich bin dabei."
           },
           {
             "who": "narrator",
-            "text": "Erhardowitsch tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
-          },
-          {
-            "who": "narrator",
-            "text": "Am Horizont glitzert der Weihnachtsmarkt – viel zu eisig. Der Schneemann wartet."
+            "text": "Erhardowitsch „Der Schlafwächter“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -6601,39 +8397,36 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "snowman",
-            "text": "Der Weihnachtsmarkt wird ein einziger Eisblock – für meine Königin!"
+            "text": "Ho ho hooo! Der Weihnachtsmarkt friert ein, bis ihr mir den Splitter gebt!"
           },
           {
             "who": "hero",
-            "text": "Dann taut dich die Kiosk-Liga jetzt auf!"
+            "text": "Kiosk-Liga, aufstellen! Diesmal sind wir nicht allein."
           }
         ]
       },
       "after:markt": {
+        "fx": "fireworks",
         "lines": [
           {
             "who": "snowman",
-            "text": "Ihr … habt mich … geschmolzen …"
+            "text": "Ich schmelze … aber der Graf … ist schon hier."
+          },
+          {
+            "who": "nocturn",
+            "text": "Hübsch, eure kleine Liga. Behaltet eure zwei Splitter – vorerst."
+          },
+          {
+            "who": "nocturn",
+            "text": "Die Frostkönigin trägt bereits einen. Und ihr Winter wird ewig dauern."
+          },
+          {
+            "who": "kurt",
+            "text": "Graf Nocturn persönlich … Bello, ab jetzt wird es ernst."
           },
           {
             "who": "narrator",
-            "text": "Ein eisiger Wind fegt über den Markt. Eine Stimme hallt durch die ganze Stadt:"
-          },
-          {
-            "who": "fox",
-            "text": "Wie niedlich. Die Kiosk-Liga. Ich bin Fuchsia, die Frostkönigin."
-          },
-          {
-            "who": "fox",
-            "text": "Diese Stadt gehört dem ewigen Winter. Kommt doch in meinen Eispalast – wenn ihr euch traut."
-          },
-          {
-            "who": "hero",
-            "text": "Solange der Kiosk offen hat, gibt niemand auf!"
-          },
-          {
-            "who": "narrator",
-            "text": "Kapitel 2 beginnt: Auf der Karte ist jetzt die Altstadt frei."
+            "text": "Ende von Kapitel 1. Zwei Splitter sind in der Kiosk-Basis in Sicherheit."
           }
         ]
       },
@@ -6641,16 +8434,16 @@ h4{margin:12px 0 6px;font-size:15px}
         "title": "Kapitel 2 · Der ewige Winter",
         "lines": [
           {
-            "who": "bat",
-            "text": "Willkommen, Gäste. Ein Schlückchen Glühwein?"
+            "who": "narrator",
+            "text": "Seit dem Weihnachtsmarkt hört es nicht mehr auf zu schneien. Die Altstadt versinkt im Eis."
           },
           {
             "who": "bat",
-            "text": "Er schmeckt nach … eurer Lebenskraft. Hehehe."
+            "text": "Glühwein? Nur gegen Splitter. Der Graf hat mir den Wintermarkt versprochen!"
           },
           {
             "who": "hero",
-            "text": "Achtung: Jeder seiner Treffer heilt ihn. Gut blocken!"
+            "text": "Graf Glühwein … Nocturn kauft wirklich jeden."
           }
         ]
       },
@@ -6658,15 +8451,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "bat",
-            "text": "Mein Glühwein … kalt geworden …"
+            "text": "Mein schöner Glühwein … Die Königin im Eispalast trägt den Splitter. Er hat ihr Herz eingefroren."
           },
           {
-            "who": "bat",
-            "text": "Na gut. Der Weg zum Eispalast führt durch die alten U-Bahn-Tunnel."
-          },
-          {
-            "who": "hero",
-            "text": "Dann ab in den Untergrund!"
+            "who": "kurt",
+            "text": "Ein Splitter verstärkt, was in dir steckt. Bei Fuchsia war es Kälte. Wir müssen sie befreien, nicht besiegen."
           }
         ]
       },
@@ -6674,27 +8463,27 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "rat",
-            "text": "Pssst! Tunnelzoll! Deine Superkraft, bitte – schön langsam."
+            "text": "Hier unten regiert Ratten-Rudi! Und meine Ratten tragen Schattenpost für den Grafen."
           },
           {
-            "who": "narrator",
-            "text": "Vorsicht: Ratten-Rudi klaut bei jedem Treffer Superkraft-Energie."
+            "who": "mira",
+            "text": "Nicht mehr lange, Rudi! Die Münzen der Pendler gehören dir auch nicht!"
           }
         ]
       },
       "after:ubahn": {
         "lines": [
           {
-            "who": "mira",
-            "text": "Hey! Ihr habt Rudi verjagt! Ich bin Mira, ich wohne hier unten."
+            "who": "rat",
+            "text": "Die Schattenpost … war eh langweilig."
           },
           {
             "who": "mira",
-            "text": "Ich kenne jeden Tunnel bis zum Eispalast – und bin schneller als jede U-Bahn!"
+            "text": "Ich bin Mira. Ich kenne jeden Tunnel und jedes Versteck. Mit mir findet ihr jeden Splitter!"
           },
           {
             "who": "narrator",
-            "text": "Mira Maus tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+            "text": "Mira „Münzschatten“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -6702,43 +8491,35 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "fox",
-            "text": "Ihr seid weit gekommen. Aber hier drin ist es kälter, als ihr denkt."
+            "text": "Kommt nur näher. In meinem Palast wird jedes Herz zu Eis."
           },
           {
             "who": "hero",
-            "text": "Dann haben wir genau das Richtige dabei: heißen Kakao!"
+            "text": "Fuchsia, der Splitter macht dich kalt! Das bist nicht du!"
           },
           {
             "who": "fox",
-            "text": "Wir werden sehen, wie heiß er noch ist, wenn ich mit euch fertig bin."
+            "text": "Was weißt du schon von mir, Brezeljunge?"
           }
         ]
       },
       "after:eispalast": {
         "lines": [
           {
-            "who": "fox",
-            "text": "Mein Winter … er taut …"
-          },
-          {
-            "who": "fox",
-            "text": "Vielleicht war es nur einsam hier oben. Niemand hat mir je einen Kakao gebracht."
-          },
-          {
-            "who": "hero",
-            "text": "Der Kiosk ist für alle offen. Auch für dich, Fuchsia."
+            "who": "fuchsia",
+            "text": "Der Nebel … er ist weg. Ich habe die ganze Stadt eingefroren. Es tut mir so leid."
           },
           {
             "who": "fuchsia",
-            "text": "Darf ich … bei euch mitmachen? Ich kann Eis. Und Kakao genau richtig kühlen."
+            "text": "Nocturn flüsterte mir ein, die Welt sei nur kalt sicher. Er lügt. Ich helfe euch, das wieder gutzumachen."
+          },
+          {
+            "who": "kurt",
+            "text": "Willkommen, Polarkrone. Drei Splitter – und eine Königin, die wieder lächelt."
           },
           {
             "who": "narrator",
-            "text": "Fuchsia tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
-          },
-          {
-            "who": "narrator",
-            "text": "Doch zwei Tage vor Silvester bleibt die große Rathausuhr stehen … Kapitel 3 ist frei!"
+            "text": "Fuchsia „Polarkrone“ tritt der Kiosk-Liga bei! Ende von Kapitel 2."
           }
         ]
       },
@@ -6746,16 +8527,16 @@ h4{margin:12px 0 6px;font-size:15px}
         "title": "Kapitel 3 · Das Silvester-Chaos",
         "lines": [
           {
-            "who": "hero",
-            "text": "Die Rathausuhr steht still – und aus der Feuerwerksfabrik qualmt es!"
+            "who": "narrator",
+            "text": "Das Eis taut. Doch zu Silvester will Nocturn den nächsten Splitter mit einem Feuerwerk in den Himmel schießen."
           },
           {
             "who": "beaver",
-            "text": "Bruno Böller hier! Ich zünde das ganze Feuerwerk JETZT. Wer braucht schon Mitternacht?"
+            "text": "Bruno Böller baut die größte Rakete aller Zeiten! Mit Splitter-Antrieb!"
           },
           {
-            "who": "fuchsia",
-            "text": "Vorsicht, seine Böller brennen nach. Gut blocken!"
+            "who": "hero",
+            "text": "Die Rakete würde die halbe Stadt in Brand setzen!"
           }
         ]
       },
@@ -6763,15 +8544,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "beaver",
-            "text": "Menno … Der Chef hat gesagt: Wenn Mitternacht nie kommt, ist für immer Party."
+            "text": "Okay, okay! Die Zündkapsel liegt nicht hier. Die Krake im Aquarium hat sie."
           },
           {
-            "who": "hero",
-            "text": "Schon wieder ein Chef! Wer steckt diesmal dahinter?"
-          },
-          {
-            "who": "narrator",
-            "text": "Eine Spur aus Konfetti führt zum Stadt-Aquarium."
+            "who": "kurt",
+            "text": "Nocturn verteilt die Arbeit auf viele Gauner. So bleibt er selbst im Schatten. Clever."
           }
         ]
       },
@@ -6779,11 +8556,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "octo",
-            "text": "Acht Arme, ein Pinsel – und gleich seht ihr gar nichts mehr!"
+            "text": "Acht Arme, acht Pläne. Und alle gehören dem Grafen!"
           },
           {
-            "who": "narrator",
-            "text": "Achtung: Kalinkas Tinte verdeckt dir die Sicht. Achte auf das Warnsignal!"
+            "who": "hero",
+            "text": "Wir haben nur einen Plan: dich stoppen."
           }
         ]
       },
@@ -6791,15 +8568,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "octo",
-            "text": "Blubb. Na gut. Der große Uhrzeiger liegt im Rathausturm – bewacht vom Chrono-Chamäleon."
+            "text": "Blubb … Die Kapsel ist beim Chamäleon im Rathausturm. Um Mitternacht zündet es!"
           },
           {
             "who": "hero",
-            "text": "Ein Chamäleon? Das sieht man doch gar nicht!"
-          },
-          {
-            "who": "fuchsia",
-            "text": "Dann hören wir eben genau hin. Auf zum Rathaus!"
+            "text": "Dann bleibt uns keine Zeit. Kiosk-Liga, zum Rathaus!"
           }
         ]
       },
@@ -6807,15 +8580,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "chamel",
-            "text": "Tick … tack … Ich habe die Zeit angehalten."
-          },
-          {
-            "who": "chamel",
-            "text": "Ohne Mitternacht kein neues Jahr – und ohne neues Jahr bleibe ich für immer der Star!"
+            "text": "Du siehst mich nicht, du hörst mich nicht. Noch zehn Sekunden bis Mitternacht …"
           },
           {
             "who": "hero",
-            "text": "Dein Zeitstopp endet jetzt!"
+            "text": "Aber ich rieche dich. Nach Schwefel und Schatten!"
           }
         ]
       },
@@ -6824,48 +8593,40 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "chamel",
-            "text": "Die Uhr … sie tickt wieder …"
+            "text": "Mein schöner Plan … geplatzt wie ein Knallfrosch."
           },
           {
             "who": "narrator",
-            "text": "Zehn, neun, acht … Die ganze Stadt zählt mit."
+            "text": "Um Punkt Mitternacht leuchtet statt der Rakete der vierte Splitter über dem Rathaus."
           },
           {
-            "who": "fuchsia",
-            "text": "Drei … zwei … eins …"
+            "who": "kurt",
+            "text": "Vier Splitter. Ein frohes neues Jahr, Kiosk-Liga."
           },
           {
-            "who": "hero",
-            "text": "FROHES NEUES, KIOSK-STADT!"
-          },
-          {
-            "who": "chamel",
-            "text": "Na gut … ein bisschen Applaus kriegt jeder. Frohes Neues."
+            "who": "nocturn",
+            "text": "(aus der Ferne) Genießt euer Feuerwerk. Ich sammle die Splitter, die ihr nie finden werdet."
           },
           {
             "who": "narrator",
-            "text": "Doch als das Feuerwerk verglüht, fallen funkelnde Kristalle vom Himmel … Kapitel 4 ist frei!"
+            "text": "Ende von Kapitel 3."
           }
         ]
       },
       "before:zirkus": {
-        "title": "Kapitel 4 · Die Anima-Kristalle",
+        "title": "Kapitel 4 · Das Geheimnis der Splitter",
         "lines": [
           {
             "who": "narrator",
-            "text": "Seit Neujahr leuchten überall in der Stadt seltsame Kristalle. Wer sie berührt, spürt eine uralte Tierkraft: Anima."
-          },
-          {
-            "who": "hero",
-            "text": "Jemand sammelt die Kristalle ein – die Spur führt in den Winterzirkus!"
+            "text": "Im Winterzirkus verschwinden Tiere. Gerüchte sagen, ein Zauberer spiele mit leuchtenden Kristallen."
           },
           {
             "who": "hokus",
-            "text": "Simsalabim! Der Kristall ist weg … und gleich seid ihr es auch!"
+            "text": "Hereinspaziert! Sehen Sie, wie ich einen Helden – verschwinden lasse!"
           },
           {
-            "who": "narrator",
-            "text": "Vorsicht: Hokus' Zauberspiegel wirft manche Treffer auf dich zurück."
+            "who": "hero",
+            "text": "Der einzige Trick heute: Wir holen die Tiere zurück."
           }
         ]
       },
@@ -6873,15 +8634,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "hokus",
-            "text": "Mein schönster Trick … ruiniert!"
+            "text": "Abrakadabra … aua. Die Tiere sind im Glashaus. Der Kristall dort lässt Pflanzen wild wachsen."
           },
           {
-            "who": "hokus",
-            "text": "Ich hab den Kristall doch nur geliehen! Für den großen Grauen aus der Sternwarte."
-          },
-          {
-            "who": "hero",
-            "text": "Ein großer Grauer? Wir finden ihn. Aber erst holen wir den nächsten Kristall."
+            "who": "kurt",
+            "text": "Splitter verstärken alles Lebendige. Auch das Unkraut."
           }
         ]
       },
@@ -6889,27 +8646,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "flytrap",
-            "text": "Schnapp! Mein Kristall lässt meine Ranken wachsen und wachsen …"
+            "text": "Schnapp! Schnapp! Mehr Licht! Mehr Splitter! Mehr Futter!"
           },
           {
-            "who": "narrator",
-            "text": "Achtung: Ihre Ranken verwurzeln dich – blocken lohnt sich doppelt!"
+            "who": "hero",
+            "text": "Eine Fliegenfalle mit Splitter-Hunger. Na super."
           }
         ]
       },
       "after:glashaus": {
         "lines": [
           {
-            "who": "flytrap",
-            "text": "Na gut … ich lass los. Aber Nimbus wird euch das nie verzeihen."
+            "who": "narrator",
+            "text": "Die gefangenen Tiere sind frei. Zwischen den Wurzeln liegt ein alter Sternenatlas."
           },
           {
-            "who": "fuchsia",
-            "text": "Nimbus? Den kenne ich. Er war früher mein Wächter – bevor er die Dunkelheit lieben lernte."
-          },
-          {
-            "who": "hero",
-            "text": "Dann auf zur Sternwarte, bevor er alle Kristalle hat!"
+            "who": "kurt",
+            "text": "Die Sternwarte! Dort wurde das Anima-Herz einst gehütet. Dort hat Nocturn es zerschlagen."
           }
         ]
       },
@@ -6917,40 +8670,39 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "nimbus",
-            "text": "Die Anima-Kristalle gehören mir. Mit ihrer Kraft heule ich den Mond vom Himmel!"
+            "text": "Die Sterne gehören dem Grafen. Und die Wahrheit auch."
           },
           {
             "who": "hero",
-            "text": "Die Anima gehört allen Tieren der Stadt – nicht nur dir!"
+            "text": "Welche Wahrheit?"
           },
           {
             "who": "nimbus",
-            "text": "Dann zeigt mir, was eure Anima wert ist."
+            "text": "Dass ihr nur Figuren in seinem Spiel seid."
           }
         ]
       },
       "after:sternwarte": {
-        "fx": "fireworks",
         "lines": [
           {
-            "who": "nimbus",
-            "text": "Der Mond … er leuchtet wieder …"
+            "who": "narrator",
+            "text": "Im Teleskop leuchtet eine Karte: Die übrigen Splitter liegen im Blütenwald, am Meer und tief im Dschungel."
           },
           {
-            "who": "nimbus",
-            "text": "Ich wollte nur, dass mich jemand sieht. In der Dunkelheit sieht einen niemand."
+            "who": "kurt",
+            "text": "Ich muss euch etwas gestehen. Ich war einst der Hüter des Herzens. Nocturn war mein Schüler."
           },
           {
-            "who": "fuchsia",
-            "text": "Wir sehen dich, Nimbus. Komm mit uns – im Kiosk ist es hell und warm."
+            "who": "kurt",
+            "text": "Er wollte die Anima besitzen, statt sie zu teilen. Ich habe ihn aufgehalten – nicht für immer."
+          },
+          {
+            "who": "hero",
+            "text": "Dann beenden wir es jetzt. Zusammen."
           },
           {
             "who": "narrator",
-            "text": "Die Anima-Kristalle kehren zu den Tieren der Stadt zurück. Jeder Held spürt neue Kraft."
-          },
-          {
-            "who": "narrator",
-            "text": "Doch Nimbus flüstert noch: „Ich war nicht der Einzige … aus dem fernen Dschungel ruft eine Schatten-Anima.“ Kapitel 5 ist frei!"
+            "text": "Ende von Kapitel 4. Fünf Splitter sind in der Kiosk-Basis."
           }
         ]
       },
@@ -6959,31 +8711,27 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "narrator",
-            "text": "Der Schnee schmilzt, die Stadt blüht auf. Doch in manchen Tieren glimmt eine dunkle Kraft: Schatten-Anima."
-          },
-          {
-            "who": "hero",
-            "text": "Der Blütenwald ist ja kahl gefressen!"
+            "text": "Der Frühling kommt – doch im Blütenwald welken die Blumen. Ein Splitter trinkt ihre Farben."
           },
           {
             "who": "raupe",
-            "text": "Mampf! Der Frühling schmeckt soooo gut. Und ihr seid der Nachtisch!"
+            "text": "Mampf! Diese Blätter sind köstlich. Und bald fresse ich den ganzen Wald!"
+          },
+          {
+            "who": "hero",
+            "text": "Nicht mit uns, Rosi."
           }
         ]
       },
       "after:bluetenwald": {
         "lines": [
           {
-            "who": "raupe",
-            "text": "Uff … mir ist schlecht. Dieser dunkle Kristall hat mich so hungrig gemacht."
-          },
-          {
             "who": "emil",
-            "text": "Danke! Ich bin Emil. Rosi hat meinen ganzen Nussvorrat gefressen – ich helfe euch!"
+            "text": "Endlich! Ich bin Emil. Ich sammle Nüsse – und jetzt auch Schurken. Nehmt mich mit!"
           },
           {
             "who": "narrator",
-            "text": "Emil tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Emil „Nussläufer“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -6991,11 +8739,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "hornisse",
-            "text": "Bzzz! Der Honig gehört jetzt mir – und euer Stich gleich auch!"
+            "text": "Bzzz! Der Honig gehört dem Schattenschwarm! Der Graf hat es befohlen!"
           },
           {
-            "who": "narrator",
-            "text": "Vorsicht: Seine Stiche vergiften dich für kurze Zeit."
+            "who": "hero",
+            "text": "Der Schattenschwarm? Nocturn hat sogar eine Armee …"
           }
         ]
       },
@@ -7003,15 +8751,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "bea",
-            "text": "Summ-summ-danke! Ich bin Bea. Horst hatte auch so einen dunklen Kristall."
-          },
-          {
-            "who": "bea",
-            "text": "Ich fliege mit euch – von oben sehe ich jeden Schurken!"
+            "text": "Danke! Die Hornissen haben unsere Königin eingesperrt. Ich bin Bea – und mein Stachel gehört ab jetzt euch."
           },
           {
             "who": "narrator",
-            "text": "Bea tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+            "text": "Bea „Stachelfunke“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7019,27 +8763,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "kroko",
-            "text": "Hereinspaziert! Das Wasser ist herrlich … für mich jedenfalls."
+            "text": "Der Bach gehört mir. Wer hier trinken will, zahlt mit Splittern!"
           },
           {
             "who": "hero",
-            "text": "Gut blocken – jeder Biss heilt ihn!"
+            "text": "Wasser gehört allen."
           }
         ]
       },
       "after:muehlenbach": {
         "lines": [
           {
-            "who": "kroko",
-            "text": "Schon gut, schon gut. Die Mühle dreht sich wieder."
-          },
-          {
             "who": "fritz",
-            "text": "Quak! Ich bin Fritz. Kasimir hat meinen Teich besetzt. Ich spring mit euch mit!"
+            "text": "Quak! Ihr habt den Bach befreit. Ich bin Fritz – schneller als jeder Blitz im Teich!"
           },
           {
             "who": "narrator",
-            "text": "Fritz tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Fritz „Teichblitz“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7047,11 +8787,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "pilz",
-            "text": "Atmet tief ein … meine Sporen sind herrlich giftig!"
+            "text": "Hihi … Meine Sporen machen alle schläfrig. Auch neugierige Helden."
           },
           {
-            "who": "narrator",
-            "text": "Achtung: Die Sporen vernebeln dir die Sicht."
+            "who": "hero",
+            "text": "Erhardowitsch, du kennst dich mit Schlaf aus. Bleib wach!"
           }
         ]
       },
@@ -7059,15 +8799,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "ivo",
-            "text": "Huch! Ich bin Ivo. Ich hab mich vor Plumm in der Grotte eingerollt."
-          },
-          {
-            "who": "ivo",
-            "text": "Ein Stachel-Igel kann euch sicher gebrauchen!"
+            "text": "Danke fürs Aufwecken! Ich bin Ivo. Mich kriegt keiner – ich bin eine Wand aus Stacheln!"
           },
           {
             "who": "narrator",
-            "text": "Ivo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Ivo „Stachelwall“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7075,11 +8811,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "hirsch",
-            "text": "Niemand überquert meine Brücke. Spürt die Kraft der Schatten-Anima!"
+            "text": "Diese Brücke führt zum Splitter. Und ich lasse niemanden passieren."
           },
           {
             "who": "hero",
-            "text": "Die Kraft gehört nicht dir, Thorwald. Wir holen sie zurück!"
+            "text": "Dann gehen wir eben gemeinsam drüber."
           }
         ]
       },
@@ -7087,24 +8823,20 @@ h4{margin:12px 0 6px;font-size:15px}
         "fx": "fireworks",
         "lines": [
           {
-            "who": "hirsch",
-            "text": "Der Donner … verstummt. Ich war nicht ich selbst."
-          },
-          {
-            "who": "hirsch",
-            "text": "Die dunklen Kristalle kamen übers Meer. Sucht an der Küste!"
-          },
-          {
             "who": "lotte",
-            "text": "Mäh! Ich bin Lotte. Ich hab mich unter der Brücke versteckt. Ich komme mit – mit Kuschelwolle!"
+            "text": "Määh! Ihr habt den Regenbogen gerettet! Ich bin Lotte – meine Wolle heilt jede Wunde."
           },
           {
             "who": "narrator",
-            "text": "Lotte tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+            "text": "Lotte „Wolkenwolle“ tritt der Kiosk-Liga bei! Der sechste Splitter leuchtet in allen Farben."
+          },
+          {
+            "who": "kurt",
+            "text": "Sechs von zehn. Nocturn wird nervös. Und nervöse Schurken machen Fehler."
           },
           {
             "who": "narrator",
-            "text": "Ende von Kapitel 5. Die Spur führt ans Meer – Kapitel 6 ist frei!"
+            "text": "Ende von Kapitel 5."
           }
         ]
       },
@@ -7113,27 +8845,27 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "narrator",
-            "text": "Sommer an der Küste. Doch die Möwen sind seltsam gierig geworden …"
+            "text": "Sommer! Die Kiosk-Liga folgt der Sternenkarte ans Meer. Doch auch hier warten Nocturns Handlanger."
           },
           {
             "who": "moewe",
-            "text": "Kreisch! Deine Pommes … äh, deine Superkraft gehört jetzt mir!"
+            "text": "Pommes! Eis! Splitter! Alles meins, kreisch!"
+          },
+          {
+            "who": "hero",
+            "text": "Möwen. Die schlimmsten Diebe am Strand."
           }
         ]
       },
       "after:promenade": {
         "lines": [
           {
-            "who": "moewe",
-            "text": "Kreisch … ich wollte doch nur ein paar Pommes."
-          },
-          {
             "who": "sepp",
-            "text": "Servus! Ich bin Sepp. Mampf hat meinen Muschelschatz geklaut. Ich tauch mit euch!"
+            "text": "Ahoi! Ich bin Sepp. Ich kenne jede Muschel am Meer – und ich weiß, wo der Splitter liegt!"
           },
           {
             "who": "narrator",
-            "text": "Sepp tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Sepp „Muschelmeister“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7141,27 +8873,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "krabbe",
-            "text": "Kneif! Hier kommt keiner vorbei!"
+            "text": "Der Leuchtturm leuchtet nur noch für den Grafen! Klack-klack!"
           },
           {
-            "who": "narrator",
-            "text": "Achtung: Ihr Panzer wirft manche Treffer zurück."
+            "who": "hero",
+            "text": "Dann schalten wir das Licht wieder für alle ein."
           }
         ]
       },
       "after:leuchtturm": {
         "lines": [
           {
-            "who": "krabbe",
-            "text": "Na gut, das Licht darf wieder leuchten."
-          },
-          {
             "who": "flora",
-            "text": "Wie elegant ihr gekämpft habt! Ich bin Flora. Ich tanze mit euch – pink und schnell!"
+            "text": "Darling, das war fabelhaft! Ich bin Flora – pink, schnell und gefährlich."
           },
           {
             "who": "narrator",
-            "text": "Flora tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+            "text": "Flora „Pinkwirbel“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7169,27 +8897,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "hai",
-            "text": "Frischer Fisch? Nein – frische Helden!"
+            "text": "Im Riff bin ich der König. Und Splitter-Diebe sind mein Mittagessen."
           },
           {
             "who": "hero",
-            "text": "Gut blocken, jeder Biss heilt ihn!"
+            "text": "Wir sind keine Diebe. Wir sind die, die zurückbringen."
           }
         ]
       },
       "after:riff": {
         "lines": [
           {
-            "who": "hai",
-            "text": "Blubb … ich hab nur einen dunklen Kristall verschluckt."
-          },
-          {
             "who": "dori",
-            "text": "Hallo! Ich bin Dori. Das Riff ist wieder frei – ich schwimm mit euch!"
+            "text": "Ihr habt das Riff gerettet! Ich bin Dori. Mein Licht führt euch durch jede Tiefe."
           },
           {
             "who": "narrator",
-            "text": "Dori tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+            "text": "Dori „Tidenlicht“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7197,27 +8921,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "papagei",
-            "text": "Arrr! Polly will Gold, Polly will Kristalle!"
+            "text": "Arrr! Splitter an Bord! Der Graf zahlt in Gold, haha!"
           },
           {
-            "who": "narrator",
-            "text": "Vorsicht: Kapitän Polly verschwindet in Nebelbomben."
+            "who": "hero",
+            "text": "Gold kann man nicht essen. Brezeln schon."
           }
         ]
       },
       "after:wrack": {
         "lines": [
           {
-            "who": "papagei",
-            "text": "Arrr … Polly gibt auf. Die Kristalle kamen von der Vulkaninsel!"
-          },
-          {
             "who": "pino",
-            "text": "Watschel-watschel! Ich bin Pino, Polly hat mich als Schiffskoch gefangen. Ich komme mit!"
+            "text": "Ihr habt mich aus dem Eiskeller des Wracks befreit! Ich bin Pino – und ich rutsche schneller als der Wind!"
           },
           {
             "who": "narrator",
-            "text": "Pino tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Pino „Gleitfrost“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7225,11 +8945,11 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "leguan",
-            "text": "Ich bade in Lava. Und ihr gleich auch!"
+            "text": "Die Insel bebt, weil der Splitter im Vulkan schläft. Weckt ihn – und alles explodiert!"
           },
           {
             "who": "hero",
-            "text": "Dann bringen wir eben eine Abkühlung mit!"
+            "text": "Dann holen wir ihn ganz vorsichtig."
           }
         ]
       },
@@ -7237,20 +8957,20 @@ h4{margin:12px 0 6px;font-size:15px}
         "fx": "fireworks",
         "lines": [
           {
-            "who": "leguan",
-            "text": "Die Glut … erlischt. Der Drache im Dschungel hat mir die Kristalle gegeben."
-          },
-          {
             "who": "theo",
-            "text": "Langsam, aber sicher: Ich bin Theo. 200 Jahre hab ich auf Helden wie euch gewartet!"
+            "text": "Hundert Jahre habe ich diese Insel bewacht. Ich bin Theo. Lasst mich euer Schild sein."
           },
           {
             "who": "narrator",
-            "text": "Theo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Theo „Urgestein“ tritt der Kiosk-Liga bei! Der siebte Splitter glüht."
+          },
+          {
+            "who": "kurt",
+            "text": "Der letzte Splitter liegt im Dschungel der Anima – dort, wo das Herz einst wuchs."
           },
           {
             "who": "narrator",
-            "text": "Ende von Kapitel 6. Die letzte Spur führt in den Dschungel – Kapitel 7 ist frei!"
+            "text": "Ende von Kapitel 6."
           }
         ]
       },
@@ -7259,27 +8979,27 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "narrator",
-            "text": "Tief im Dschungel steht der Anima-Baum – die Quelle aller Tierkraft. Er ist von Schatten umhüllt."
+            "text": "Tief im Dschungel steht der Anima-Baum. Aus seinem Samen wuchs einst das Herz."
           },
           {
             "who": "schlange",
-            "text": "Sssso, ihr wollt in den Dschungel? Ich halte euch fessst."
+            "text": "Sssso viele Helden … und so wenige Wege zurück."
+          },
+          {
+            "who": "hero",
+            "text": "Wir gehen nicht zurück. Wir gehen nach vorne."
           }
         ]
       },
       "after:lianenpfad": {
         "lines": [
           {
-            "who": "schlange",
-            "text": "Sssschon gut … ich lass euch durch."
-          },
-          {
             "who": "tuki",
-            "text": "Krah! Ich bin Tuki. Mit meinem Schnabel finde ich jeden Weg durch den Dschungel!"
+            "text": "Kraaah! Ich bin Tuki! Von oben sehe ich alles – auch den Weg zum Baum!"
           },
           {
             "who": "narrator",
-            "text": "Tuki tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Tuki „Schnabelkomet“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7287,27 +9007,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "gorilla",
-            "text": "GRUMMEL! Niemand betritt den Tempel!"
+            "text": "Der Tempel bleibt verschlossen. Der Graf hat es so gewollt."
           },
           {
-            "who": "narrator",
-            "text": "Vorsicht: Seine Schläge sind selten, aber gewaltig. Gut blocken!"
+            "who": "hero",
+            "text": "Dann klopfen wir eben ganz laut."
           }
         ]
       },
       "after:tempel": {
         "lines": [
           {
-            "who": "gorilla",
-            "text": "Grummel … ihr seid stark. Der Tempel gehört euch."
-          },
-          {
             "who": "elli",
-            "text": "Törööö! Ich bin Elli. Ich habe den Tempel bewacht, bis Grummel kam. Ich vergesse nie einen Freund!"
+            "text": "Törööö! Ich war im Tempel gefangen. Ich bin Elli – und ich stampfe jeden Schatten weg!"
           },
           {
             "who": "narrator",
-            "text": "Elli tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+            "text": "Elli „Stampfkoloss“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7315,27 +9031,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "jaguar",
-            "text": "Ihr seht mich nicht … aber ich sehe euch."
+            "text": "Du siehst mich nicht kommen, Held. Niemand sieht mich kommen."
           },
           {
-            "who": "narrator",
-            "text": "Achtung: Jago taucht immer wieder unter – viele Treffer gehen ins Leere."
+            "who": "hero",
+            "text": "Aber das ganze Team hört dich."
           }
         ]
       },
       "after:wasserfall": {
         "lines": [
           {
-            "who": "jaguar",
-            "text": "Gut gejagt. Ich verschwinde."
-          },
-          {
             "who": "tigo",
-            "text": "Grrr-oar! Ich bin Tigo. Ich wollte Jago schon lange mal zeigen, wer hier der Schnellste ist!"
+            "text": "Respekt. Ich bin Tigo. Ich jage Schatten – und ab heute an eurer Seite."
           },
           {
             "who": "narrator",
-            "text": "Tigo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Tigo „Krallenfeuer“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7343,27 +9055,23 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "salamander",
-            "text": "Hier unten ist es gemütlich warm. Für mich jedenfalls!"
+            "text": "Feuer und Schatten, Schatten und Feuer. Hier unten verbrennt jede Hoffnung."
           },
           {
             "who": "hero",
-            "text": "Schnell durch – der Anima-Baum ist ganz nah!"
+            "text": "Unsere nicht."
           }
         ]
       },
       "after:vulkanhoehle": {
         "lines": [
           {
-            "who": "salamander",
-            "text": "Zisch … ihr seid zäher als Lava."
-          },
-          {
             "who": "pandy",
-            "text": "Mampf-mampf … oh, Hallo! Ich bin Pandy. Ich hab hier nur Bambus gesnackt. Darf ich mit?"
+            "text": "Ruhig, ruhig. Ich bin Pandy. Ich meditiere seit Jahren hier unten. Zeit, endlich zu kämpfen."
           },
           {
             "who": "narrator",
-            "text": "Pandy tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Pandy „Bambusmeister“ tritt der Kiosk-Liga bei!"
           }
         ]
       },
@@ -7371,44 +9079,489 @@ h4{margin:12px 0 6px;font-size:15px}
         "lines": [
           {
             "who": "drache",
-            "text": "Die Anima der ganzen Welt gehört MIR. Ihr seid nur ein Funke!"
-          },
-          {
-            "who": "fuchsia",
-            "text": "Ein Funke kann ein Feuer entfachen, Umbra."
+            "text": "Ich bin Umbra, Nocturns Wächter. Der achte Splitter brennt in meinem Herzen."
           },
           {
             "who": "hero",
-            "text": "Kiosk-Liga – alle zusammen!"
+            "text": "Dann befreien wir dich von ihm. Kiosk-Liga – alle zusammen!"
           }
         ]
       },
       "after:animabaum": {
-        "fx": "fireworks",
         "lines": [
           {
             "who": "drache",
-            "text": "Die Schatten … weichen. Ich … ich wollte nur, dass die Anima mir gehorcht."
+            "text": "Die Schatten … weichen. Ich wollte nur, dass die Anima mir gehorcht."
           },
           {
             "who": "leo",
-            "text": "Anima gehorcht niemandem. Sie wächst, wenn man sie teilt. Ich bin Leo, Hüter dieses Baumes."
-          },
-          {
-            "who": "leo",
-            "text": "Ihr habt bewiesen, was echte Helden ausmacht. Ich schließe mich euch an."
+            "text": "Anima gehorcht niemandem. Sie wächst, wenn man sie teilt. Ich bin Leo, Hüter dieses Baumes. Ich kämpfe mit euch."
           },
           {
             "who": "narrator",
-            "text": "Leo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+            "text": "Leo „Sonnenmähne“ tritt der Kiosk-Liga bei!"
+          },
+          {
+            "who": "mira",
+            "text": "Leute! Nachricht aus der Kiosk-Basis! Die Tresortür … sie steht offen!"
+          },
+          {
+            "who": "nocturn",
+            "text": "Danke, Helden. Ihr habt die Splitter für mich gesammelt. Acht davon gehören jetzt mir."
+          },
+          {
+            "who": "kurt",
+            "text": "Er hat uns weggelockt! Während ihr im Dschungel wart, hat er die Basis geplündert!"
           },
           {
             "who": "narrator",
-            "text": "Der Anima-Baum erstrahlt. Alle Tiere spüren ihre Kraft zurückkehren."
+            "text": "Ende von Kapitel 7. Ein dunkler Schatten fällt über die Stadt …"
+          }
+        ]
+      },
+      "before:schattenmarkt": {
+        "title": "Kapitel 8 · Die Schattenstadt",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Mit acht Splittern hüllt Graf Nocturn die Stadt in ewige Nacht. Kein Tier wagt sich mehr auf die Straße."
+          },
+          {
+            "who": "kurt",
+            "text": "Die Basis ist leer, aber wir sind noch da. Holt euch die Stadt zurück – Straße für Straße."
+          },
+          {
+            "who": "rabe",
+            "text": "Krah! Der Markt gehört den Schatten! Der Graf ist jetzt König!"
+          },
+          {
+            "who": "hero",
+            "text": "Diese Stadt hat schon einen König. Er heißt Zusammenhalt."
+          }
+        ]
+      },
+      "after:schattenmarkt": {
+        "lines": [
+          {
+            "who": "rabe",
+            "text": "Krah … Der Graf hat die Splitter in seinem Uhrturm. Aber den erreicht ihr nie!"
+          },
+          {
+            "who": "hero",
+            "text": "Wir haben schon ganz andere Türme geschafft."
+          }
+        ]
+      },
+      "before:kanalwelt": {
+        "lines": [
+          {
+            "who": "maulwurf",
+            "text": "Unter der Stadt grabe ich Schattengänge. Bald ist alles hohl wie Käse!"
+          },
+          {
+            "who": "mira",
+            "text": "Die Tunnel kenne ich auswendig. Hinterher!"
+          }
+        ]
+      },
+      "after:kanalwelt": {
+        "lines": [
+          {
+            "who": "maulwurf",
+            "text": "Ich … grabe ab jetzt nur noch Beete. Versprochen."
+          },
+          {
+            "who": "kurt",
+            "text": "Die Gänge führen zum Spiegelkabinett. Nocturns Spiegelfuchs zeigt jedem seine größte Angst."
+          }
+        ]
+      },
+      "before:spiegelkabinett": {
+        "lines": [
+          {
+            "who": "spiegelfuchs",
+            "text": "Schau in den Spiegel, Held. Siehst du? Ohne dein Team bist du nichts."
+          },
+          {
+            "who": "hero",
+            "text": "Genau. Und deshalb bin ich nie ohne mein Team."
+          }
+        ]
+      },
+      "after:spiegelkabinett": {
+        "lines": [
+          {
+            "who": "spiegelfuchs",
+            "text": "Die Spiegel … zerspringen. Im Mondpark heult ein Wolf. Er gehört zu Nocturn – oder doch nicht?"
+          },
+          {
+            "who": "hero",
+            "text": "Das finden wir raus."
+          }
+        ]
+      },
+      "before:mondpark": {
+        "lines": [
+          {
+            "who": "nachtzahn",
+            "text": "Ich bin Nachtzahn. Der Schatten hat mich stark gemacht. Stärker als meine Schwester."
+          },
+          {
+            "who": "luna",
+            "text": "Bruder, bitte! Das ist nicht der Mond, das ist Nocturns Licht. Helden – helft mir, ihn zu befreien!"
+          }
+        ]
+      },
+      "after:mondpark": {
+        "lines": [
+          {
+            "who": "nachtzahn",
+            "text": "Luna … es tut mir leid. Ich habe nur Dunkelheit gesehen."
+          },
+          {
+            "who": "luna",
+            "text": "Ich bin Luna, die Mondheulerin. Mein Bruder ist frei – jetzt befreie ich eure Stadt. Ich bin dabei."
           },
           {
             "who": "narrator",
-            "text": "Ende von Kapitel 7 – das große Finale von TaleOfAnima! Danke fürs Spielen, Held."
+            "text": "Luna „Mondheulerin“ tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+          }
+        ]
+      },
+      "before:uhrturm": {
+        "lines": [
+          {
+            "who": "uhreule",
+            "text": "Tick. Tack. Jede Sekunde gehört dem Grafen. Der Uhrturm schlägt Mitternacht – für immer."
+          },
+          {
+            "who": "hero",
+            "text": "Dann drehen wir die Zeit zurück. Kiosk-Liga, angreifen!"
+          }
+        ]
+      },
+      "after:uhrturm": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Der Uhrturm schlägt – und die Sonne geht zum ersten Mal seit Wochen wieder auf."
+          },
+          {
+            "who": "uhreule",
+            "text": "Der Graf … ist längst weg. Er ist mit den Splittern in den Himmel geflogen. Zu seiner Festung über den Wolken."
+          },
+          {
+            "who": "kurt",
+            "text": "Die Himmelsfestung. Dort will er das Herz neu zusammensetzen – als seins."
+          },
+          {
+            "who": "narrator",
+            "text": "Ende von Kapitel 8. Die Stadt ist frei, doch der Himmel verdunkelt sich."
+          }
+        ]
+      },
+      "before:wolkenhafen": {
+        "title": "Kapitel 9 · Die Himmelsfestung",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Mit einem alten Zeppelin aus der Kiosk-Basis fliegt die Liga hinauf in die Wolken."
+          },
+          {
+            "who": "kurt",
+            "text": "Seid vorsichtig. Hier oben gelten Nocturns Regeln."
+          },
+          {
+            "who": "geier",
+            "text": "Willkommen im Wolkenhafen. Die Landung ist kostenlos. Der Absturz auch!"
+          },
+          {
+            "who": "hero",
+            "text": "Wir sind nicht zum Abstürzen hier."
+          }
+        ]
+      },
+      "after:wolkenhafen": {
+        "lines": [
+          {
+            "who": "geier",
+            "text": "Grrr … Über die Donnerbrücke kommt ihr nie. Zerka lässt niemanden durch."
+          },
+          {
+            "who": "hero",
+            "text": "Zerka hat noch nie die Kiosk-Liga getroffen."
+          }
+        ]
+      },
+      "before:donnerbruecke": {
+        "lines": [
+          {
+            "who": "ziege",
+            "text": "Meck! Diese Brücke hält nur einen. Und das bin ICH!"
+          },
+          {
+            "who": "elli",
+            "text": "Ich stampfe trotzdem rüber."
+          }
+        ]
+      },
+      "after:donnerbruecke": {
+        "lines": [
+          {
+            "who": "ziege",
+            "text": "Meeeck … Der Falkenhorst ist gleich da oben. Dort sitzt Nocturns gefangener Adler."
+          },
+          {
+            "who": "kurt",
+            "text": "Ein Adler? Das muss Aero sein – der letzte Himmelswächter!"
+          }
+        ]
+      },
+      "before:falkenhorst": {
+        "lines": [
+          {
+            "who": "falke",
+            "text": "Der Adler gehört dem Grafen. Und ihr auch – bald!"
+          },
+          {
+            "who": "hero",
+            "text": "Niemand gehört irgendwem. Lass ihn frei!"
+          }
+        ]
+      },
+      "after:falkenhorst": {
+        "lines": [
+          {
+            "who": "aero",
+            "text": "Der Käfig ist offen … Danke. Ich bin Aero. Nocturn hat mich gefangen, weil ich der schnellste Flieger bin."
+          },
+          {
+            "who": "aero",
+            "text": "Ich zeige euch den Weg zur Sternenschmiede. Dort schmiedet er die Splitter zusammen!"
+          },
+          {
+            "who": "narrator",
+            "text": "Aero „Himmelsklinge“ tritt der Kiosk-Liga bei!"
+          }
+        ]
+      },
+      "before:nebelmeer": {
+        "lines": [
+          {
+            "who": "qualle",
+            "text": "Blubb … im Nebelmeer verliert jeder die Orientierung. Und den Mut."
+          },
+          {
+            "who": "dori",
+            "text": "Mein Licht leuchtet auch im dichtesten Nebel. Folgt mir!"
+          }
+        ]
+      },
+      "after:nebelmeer": {
+        "lines": [
+          {
+            "who": "qualle",
+            "text": "Der Nebel … lichtet sich. Die Schmiede ist direkt vor euch."
+          },
+          {
+            "who": "hero",
+            "text": "Kiosk-Liga, letzter Halt vor dem Herzen!"
+          }
+        ]
+      },
+      "before:sternenschmiede": {
+        "lines": [
+          {
+            "who": "kaefer",
+            "text": "Ich bin Titanus, Schmied des Grafen. Neun Splitter glühen bereits im Amboss!"
+          },
+          {
+            "who": "hero",
+            "text": "Neun? Dann fehlt ihm nur noch einer …"
+          },
+          {
+            "who": "kaefer",
+            "text": "Und den holt er sich gerade. Im Herzen der Welt."
+          }
+        ]
+      },
+      "after:sternenschmiede": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "kaefer",
+            "text": "Mein Amboss … zerbrochen. Der Graf ist durch das Leerentor zur Herzkammer gegangen."
+          },
+          {
+            "who": "kurt",
+            "text": "Die Herzkammer liegt unter der alten Sternwarte. Dort, wo alles begann."
+          },
+          {
+            "who": "kurt",
+            "text": "Ruft alle. Jeden Helden, den wir haben. Die letzte Schlacht beginnt."
+          },
+          {
+            "who": "narrator",
+            "text": "Ende von Kapitel 9."
+          }
+        ]
+      },
+      "before:kristallschlucht": {
+        "title": "Kapitel 10 · Das Anima-Herz",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Der Weg zur Herzkammer führt durch eine Schlucht aus lebendem Kristall."
+          },
+          {
+            "who": "skorpion",
+            "text": "Klick-klack. Mein Stachel ist aus Splitter-Glas. Ein Stich, und eure Kraft gehört dem Grafen."
+          },
+          {
+            "who": "hero",
+            "text": "Dann fangen wir gar nicht erst an, uns stechen zu lassen."
+          }
+        ]
+      },
+      "after:kristallschlucht": {
+        "lines": [
+          {
+            "who": "skorpion",
+            "text": "Klick … Hinter dem Leerentor wartet nur Dunkelheit."
+          },
+          {
+            "who": "luna",
+            "text": "Dunkelheit kenne ich. Und ich weiß, wie man in ihr den Mond findet."
+          }
+        ]
+      },
+      "before:leerentor": {
+        "lines": [
+          {
+            "who": "kobra",
+            "text": "Ssss … Ich bin Vex, Hüterin des Leerentors. Hinter mir: nichts. Vor mir: euer Ende."
+          },
+          {
+            "who": "hero",
+            "text": "Vor dir: die Kiosk-Liga."
+          }
+        ]
+      },
+      "after:leerentor": {
+        "lines": [
+          {
+            "who": "kobra",
+            "text": "Das Tor … öffnet sich. Geht. Aber ihr werdet nicht zurückkehren."
+          },
+          {
+            "who": "kurt",
+            "text": "Wir kehren zurück. Wir haben noch einen Kiosk aufzumachen."
+          }
+        ]
+      },
+      "before:herzwall": {
+        "lines": [
+          {
+            "who": "nashorn",
+            "text": "Ich bin Rhokar, der Wall vor dem Herzen. Kein Held ist je an mir vorbeigekommen."
+          },
+          {
+            "who": "kalle",
+            "text": "Kein Held. Aber eine ganze Liga."
+          }
+        ]
+      },
+      "after:herzwall": {
+        "lines": [
+          {
+            "who": "nashorn",
+            "text": "Unmöglich … so viele, und alle zusammen."
+          },
+          {
+            "who": "hero",
+            "text": "Genau das ist der Trick."
+          }
+        ]
+      },
+      "before:herzvorraum": {
+        "lines": [
+          {
+            "who": "luchs",
+            "text": "Ich bin Lyra. In der Kammer hinter mir hält der Graf einen Phönix gefangen – das Feuer, das das Herz einst entzündet hat."
+          },
+          {
+            "who": "hero",
+            "text": "Dann holen wir sie da raus!"
+          }
+        ]
+      },
+      "after:herzvorraum": {
+        "lines": [
+          {
+            "who": "nova",
+            "text": "Ich … ich bin frei. Ich bin Nova, die Ewige Flamme. Ich habe das Herz einst zum Schlagen gebracht."
+          },
+          {
+            "who": "nova",
+            "text": "Nur zusammen können wir es heilen. Ich gebe euch mein Feuer."
+          },
+          {
+            "who": "narrator",
+            "text": "Nova „Ewige Flamme“ tritt der Kiosk-Liga bei!"
+          }
+        ]
+      },
+      "before:herzkammer": {
+        "lines": [
+          {
+            "who": "nocturn",
+            "text": "Da seid ihr ja. Zehn Splitter. Ein Herz. Und ein Herrscher."
+          },
+          {
+            "who": "kurt",
+            "text": "Nocturn, mein Schüler. Das Herz lässt sich nicht besitzen. Es lässt sich nur teilen."
+          },
+          {
+            "who": "nocturn",
+            "text": "Teilen ist was für Schwache, alter Mann! Mit dem Herzen befehle ich jedem Tier der Welt!"
+          },
+          {
+            "who": "hero",
+            "text": "Dann musst du erst an uns vorbei. Kiosk-Liga – versammelt euch!"
+          }
+        ]
+      },
+      "after:herzkammer": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "nocturn",
+            "text": "Nein … das Herz … es leuchtet für euch. Nicht für mich."
+          },
+          {
+            "who": "kurt",
+            "text": "Weil es geteilt werden will. Jeder von euch trägt jetzt ein Stück seiner Kraft."
+          },
+          {
+            "who": "nova",
+            "text": "Das Anima-Herz schlägt wieder. Für alle Tiere."
+          },
+          {
+            "who": "nocturn",
+            "text": "Ich … wollte nur nie wieder schwach sein."
+          },
+          {
+            "who": "hero",
+            "text": "Dann komm mit uns. In der Kiosk-Liga ist niemand allein schwach."
+          },
+          {
+            "who": "narrator",
+            "text": "Das Anima-Herz kehrt in die Sternwarte zurück. Und der Kiosk? Verkauft wieder Brezeln. Meistens."
+          },
+          {
+            "who": "narrator",
+            "text": "ENDE der ersten Saga von TaleOfAnima. Doch in der Ferne leuchtet ein neuer, unbekannter Stern …"
           }
         ]
       }
@@ -7861,7 +10014,7 @@ function soldWarm(id) { if (stormOn() && isWarm(id)) awardStamp('st_storm'); }
 
 /* ---------- Geführtes Tutorial (erste Minuten) ---------- */
 const TUT = [
-  { id: 'welcome', text: 'Hi, ich bin Bello, der Blitz-Bäcker! Schurken bedrohen unseren Kiosk. In zwei Minuten zeige ich dir, wie wir sie stoppen.', btn: 'Los geht’s' },
+  { id: 'welcome', text: 'Hi, ich bin Bello – Codename Brezelblitz! Schurken bedrohen unseren Kiosk. In zwei Minuten zeige ich dir, wie wir sie stoppen.', btn: 'Los geht’s' },
   { id: 'nav_fight', text: 'Tippe unten auf „Kampf“ – das öffnet die Stadtkarte.', target: '[data-nav=fight]', done: () => ui.sheet === 'fight' },
   { id: 'pick', text: 'Mieze Maske treibt im Stadtpark ihr Unwesen! Tippe auf „Kämpfen“.', target: '[data-act=mapFight][data-loc=park]', done: () => B && B.mode === 'tutorial' },
   { id: 'attack', text: 'Tippe 3× „Angriff“ – Treffer laden deine Superkraft.', target: '#kAtk', enter: () => { B.tutHold = true; }, done: () => B && B.phase === 'fight' && B.tut.hits >= 3 },
@@ -7956,8 +10109,9 @@ function heroPortrait(id, S0 = 420) {
   g.drawImage(SPR['h_' + id].img, -sz / 2, -sz * 0.55 + sz * CFG.assets.footPad, sz, sz); fxLayer(g, id, 'front', sz, sz * CFG.assets.footPad, 0.4); return c.toDataURL();
 }
 const PORT = {};
+function kurtPortrait() { if (PORT.kurt) return PORT.kurt; const c = mkCanvas(420, 420), g = c.getContext('2d'), k = mkCanvas(512, 512); drawCritter(k.getContext('2d'), { body: '#a8a0a0', belly: '#e8e0dc', ears: 'floppy', snout: 'short', tail: 'thin', dark: '#5a5050', scarf: '#d9443a', hat: '#4a6a8a' }, { live: true }); g.drawImage(k, -40, -20, 500, 500); return (PORT.kurt = c.toDataURL()); }
 function portraitOf(who) {
-  if (who === 'narrator') return null;
+  if (who === 'narrator') return null; if (who === 'kurt') return { url: kurtPortrait(), name: 'Opa Kurt', side: 'l' };
   const hid = who === 'hero' ? S.activeHero : HEROES[who] ? who : null;
   if (hid) { const k = 'h_' + hid + ':' + S.skins.hero; return { url: PORT[k] || (PORT[k] = heroPortrait(hid)), name: HEROES[hid].name, side: 'l' }; }
   const R = RIVALS[who]; if (!R) return null; return { url: PORT[who] || (PORT[who] = SPR[who].img.toDataURL()), name: R.name, side: 'r' };
@@ -7969,6 +10123,7 @@ const Story = {
   seenAny(id) { return ['before:', 'after:'].some(p => this.has(p + id) && S.story.seen[p + id]); },
   play(key, done, replay) {
     const sc = STORY.scenes[key]; if (!sc) { done && done(); return; }
+    if (CINE[key] && this._cine !== key) { this._cine = key; Cine.run(key, () => this.play(key, done, replay)); return; } this._cine = null;
     const el = $('#story'); this.cur = { key, sc, i: -1, done, replay, typing: null };
     el.classList.add('on'); renderHome(); el.querySelectorAll('.sp').forEach(i => { i.className = 'sp ' + (i.classList.contains('l') ? 'l' : 'r'); i.removeAttribute('src'); delete i.dataset.who; });
     const ch = el.querySelector('.stitle'); ch.className = 'stitle'; this.hudWas = $('#hud').classList.contains('hide'); $('#hud').classList.add('hide'); ch.textContent = '';
@@ -9044,7 +11199,7 @@ function sceneBg(g, T) {
   if (T.volcano) { sh(g, '#5d3a3a', POLY(1000, 640, 1250, 220, 1350, 220, 1600, 640), 8); sh(g, '#ff6a3d', POLY(1250, 220, 1350, 220, 1320, 300, 1290, 260, 1270, 310), 5); for (let i = 0; i < 4; i++) { g.save(); g.globalAlpha = 0.5; sh(g, '#9aa0ab', E(1300 + i * 30, 170 - i * 50, 50 + i * 16, 34 + i * 10), 0); g.restore(); } }
   if (T.sea) { const sg = g.createLinearGradient(0, T.sea, 0, 640); sg.addColorStop(0, '#4bb0d8'); sg.addColorStop(1, '#2a6fb0'); g.fillStyle = sg; g.fillRect(0, T.sea, 1600, 640 - T.sea); for (let i = 0; i < 14; i++) { const x = r() * 1600, y = T.sea + 20 + r() * (600 - T.sea); line(g, 'rgba(255,255,255,.6)', 4, [x, y, x + 60, y]); } }
   (T.back || []).forEach(p => BG_PROPS[p[0]] && BG_PROPS[p[0]](g, r, ...p.slice(1)));
-  const gc = { grass: ['#7cc84a', '#5fa83a'], sand: ['#f3d9a0', '#e8c47c'], stone: ['#9aa0ab', '#7a808b'], wood: ['#a07a54', '#8a6a4a'], jungle: ['#3a7a24', '#2a5a1c'], dark: ['#3a3a6a', '#2a2a5a'] }[T.ground || 'grass'];
+  const gc = { grass: ['#7cc84a', '#5fa83a'], sand: ['#f3d9a0', '#e8c47c'], stone: ['#9aa0ab', '#7a808b'], wood: ['#a07a54', '#8a6a4a'], jungle: ['#3a7a24', '#2a5a1c'], dark: ['#3a3a6a', '#2a2a5a'], cloud: ['#f4f8ff', '#dfe8f4'] }[T.ground || 'grass'];
   sh(g, gc[0], c => { c.moveTo(-10, 640); c.quadraticCurveTo(800, 610, 1610, 640); c.lineTo(1610, 910); c.lineTo(-10, 910); c.closePath(); }, 6);
   for (let i = 0; i < 30; i++) { const x = r() * 1600, y = 670 + r() * 220; sh(g, gc[1], E(x, y, 20 + r() * 30, 6 + r() * 6), 0); }
   (T.front || []).forEach(p => BG_PROPS[p[0]] && BG_PROPS[p[0]](g, r, ...p.slice(1)));
@@ -9070,6 +11225,15 @@ const BG_PROPS = {
   waterfall(g, r) { sh(g, '#6a6a5a', RR(1100, 120, 300, 520, 20), 8); const wg = g.createLinearGradient(0, 120, 0, 640); wg.addColorStop(0, '#bfe6f7'); wg.addColorStop(1, '#4b8fd6'); g.fillStyle = wg; g.fillRect(1170, 120, 160, 520); for (let i = 0; i < 10; i++) line(g, 'rgba(255,255,255,.7)', 4, [1180 + i * 15, 130, 1180 + i * 15, 630]); for (let i = 0; i < 8; i++) sh(g, '#ffffff', E(1250 + (i - 4) * 30, 630, 30, 16), 0); },
   lava(g, r) { sh(g, '#ff6a3d', c => { c.moveTo(0, 620); c.quadraticCurveTo(800, 590, 1600, 620); c.lineTo(1600, 650); c.quadraticCurveTo(800, 630, 0, 650); c.closePath(); }, 5); for (let i = 0; i < 20; i++) sh(g, '#ffd35c', E(r() * 1600, 615 + r() * 25, 8, 4), 0); },
   cave(g, r) { g.fillStyle = 'rgba(30,20,30,.5)'; g.fillRect(0, 0, 1600, 640); for (let i = 0; i < 16; i++) { const x = i * 110 + r() * 40; sh(g, '#4a3a4a', POLY(x - 40, -10, x, 80 + r() * 120, x + 40, -10), 5); } },
+  skyline(g, r) { for (let i = 0; i < 18; i++) { const x = i * 95 + r() * 30, w = 70 + r() * 50, h = 160 + r() * 280; sh(g, '#1a1430', RR(x, 640 - h, w, h, 4), 4); for (let k = 0; k < 8; k++) { if (r() < 0.45) { g.fillStyle = r() < 0.5 ? 'rgba(255,220,120,.75)' : 'rgba(180,140,255,.7)'; g.fillRect(x + 10 + r() * (w - 24), 640 - h + 14 + r() * (h - 40), 10, 14); } } } },
+  mirrors(g, r) { for (let i = 0; i < 7; i++) { const x = 90 + i * 230, h = 260 + r() * 80; sh(g, '#c8a04a', RR(x - 60, 640 - h - 10, 120, h + 10, 50), 6); const mg = g.createLinearGradient(x - 50, 0, x + 50, 0); mg.addColorStop(0, '#9ab0e0'); mg.addColorStop(0.5, '#f0f4ff'); mg.addColorStop(1, '#8a9ad0'); g.fillStyle = mg; g.beginPath(); g.ellipse(x, 640 - h / 2, 48, h / 2 - 8, 0, 0, 7); g.fill(); line(g, 'rgba(255,255,255,.8)', 4, [x - 20, 640 - h * 0.7, x + 10, 640 - h * 0.4]); } },
+  clocktower(g, r) { sh(g, '#3a2a4a', POLY(1100, 640, 1140, 140, 1340, 140, 1380, 640), 8); sh(g, '#5a3a6a', POLY(1120, 140, 1240, 30, 1360, 140), 8); sh(g, '#f4e8c8', E(1240, 260, 70, 70), 8); line(g, OUT, 8, [1240, 260, 1240, 210]); line(g, OUT, 8, [1240, 260, 1280, 270]); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28; sh(g, OUT, E(1240 + Math.cos(a) * 56, 260 + Math.sin(a) * 56, 4, 4), 0); } },
+  cloudisles(g, r) { for (let i = 0; i < 6; i++) { const x = 120 + i * 270 + r() * 60, y = 260 + r() * 260, w = 120 + r() * 80; sh(g, '#8a7a6a', POLY(x - w, y, x + w, y, x + w * 0.4, y + 70, x - w * 0.3, y + 90), 6); sh(g, '#ffffff', E(x, y - 4, w * 1.05, 26), 5); sh(g, '#ffffff', E(x - w * 0.4, y - 18, w * 0.5, 26), 0); sh(g, '#ffffff', E(x + w * 0.35, y - 14, w * 0.45, 24), 0); } },
+  lightning(g, r) { for (let i = 0; i < 3; i++) { let x = 200 + r() * 1200, y = 0; g.beginPath(); g.moveTo(x, y); while (y < 520) { x += (r() - 0.5) * 80; y += 40 + r() * 40; g.lineTo(x, y); } g.lineWidth = 6; g.strokeStyle = 'rgba(255,240,150,.9)'; g.stroke(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); } },
+  anvil(g, r) { sh(g, '#2a2a34', POLY(620, 640, 680, 470, 920, 470, 980, 640), 8); sh(g, '#4a4a58', RR(560, 400, 480, 80, 14), 8); sh(g, '#ff8a3a', E(800, 390, 120, 26), 6); const ag = g.createRadialGradient(800, 380, 10, 800, 380, 300); ag.addColorStop(0, 'rgba(255,160,60,.7)'); ag.addColorStop(1, 'rgba(255,160,60,0)'); g.fillStyle = ag; g.fillRect(400, 100, 800, 540); },
+  crystals(g, r) { for (let i = 0; i < 14; i++) { const x = r() * 1600, h = 120 + r() * 260, w = 30 + r() * 40, col = ['#b48cff', '#8fdcff', '#ff8ad6'][i % 3]; sh(g, col, POLY(x - w, 640, x - w * 0.3, 640 - h, x + w * 0.2, 640 - h - 30, x + w, 640), 5); line(g, 'rgba(255,255,255,.6)', 4, [x - w * 0.2, 630, x, 640 - h]); } },
+  portal(g, r) { const pg = g.createRadialGradient(800, 380, 20, 800, 380, 300); pg.addColorStop(0, 'rgba(0,0,0,1)'); pg.addColorStop(0.5, 'rgba(90,30,140,.9)'); pg.addColorStop(1, 'rgba(180,140,255,0)'); g.fillStyle = pg; g.beginPath(); g.ellipse(800, 380, 300, 260, 0, 0, 7); g.fill(); for (let i = 0; i < 5; i++) { g.strokeStyle = `rgba(200,160,255,${0.6 - i * 0.1})`; g.lineWidth = 6; g.beginPath(); g.ellipse(800, 380, 120 + i * 40, 100 + i * 36, i * 0.4, 0, 5); g.stroke(); } sh(g, '#2a2a3a', RR(440, 120, 60, 520, 10), 8); sh(g, '#2a2a3a', RR(1100, 120, 60, 520, 10), 8); },
+  heartcore(g, r) { const hg = g.createRadialGradient(800, 330, 20, 800, 330, 420); hg.addColorStop(0, 'rgba(255,120,200,.75)'); hg.addColorStop(1, 'rgba(255,120,200,0)'); g.fillStyle = hg; g.fillRect(0, 0, 1600, 900); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; line(g, 'rgba(255,170,220,.5)', 6, [800, 330, 800 + Math.cos(a) * 700, 330 + Math.sin(a) * 500]); } sh(g, '#ff5aa0', c => { c.moveTo(800, 420); c.bezierCurveTo(640, 320, 680, 200, 800, 260); c.bezierCurveTo(920, 200, 960, 320, 800, 420); c.closePath(); }, 8); sh(g, 'rgba(255,255,255,.5)', E(760, 275, 26, 16), 0); },
   animaTree(g, r) { const tg = g.createRadialGradient(800, 300, 40, 800, 300, 500); tg.addColorStop(0, 'rgba(124,240,200,.55)'); tg.addColorStop(1, 'rgba(124,240,200,0)'); g.fillStyle = tg; g.fillRect(300, -100, 1000, 800); sh(g, '#6a4a3a', POLY(720, 640, 760, 330, 840, 330, 880, 640), 8); [[800, 260, 260, 150], [640, 300, 140, 90], [960, 300, 140, 90], [800, 160, 180, 100]].forEach(([x, y, w, h]) => sh(g, '#3a9a6a', E(x, y, w, h), 7)); for (let i = 0; i < 24; i++) sh(g, ['#7cf0c8', '#9fe3ff', '#ffd35c'][i % 3], E(560 + r() * 480, 120 + r() * 260, 7, 7), 2); }
 };
 function mapThemeBg(g, tint, decor) { drawMapBg(g); g.fillStyle = tint; g.fillRect(0, 0, 1600, 900); const r = seeded('mt' + tint); (decor || []).forEach(p => BG_PROPS[p] && BG_PROPS[p](g, r)); }
@@ -10392,7 +12556,7 @@ function renderHome() {
   el.classList.toggle('on', show); if (!show) return;
   const next = MAPC.locations.find(l => locUnlocked(l) && !locState(l.id).stars) || MAPC.locations.find(l => locUnlocked(l) && locState(l.id).stars < 3) || MAPC.locations[MAPC.locations.length - 1];
   const ch = MAPC.chapters.find(c => c.id === (next.chapter || 1)), all = MAPC.locations.length * 3, got = totalStars(), done = got >= all;
-  const chCol = { 1: '#d9443a,#ff8a5c', 2: '#2e4a8a,#6fa3dd', 3: '#5b2a8a,#ff6a8a', 4: '#1f2a6a,#7c6ad6', 5: '#3a8a2a,#9ad84a', 6: '#2a6fb0,#4bd8d8', 7: '#1a4a2a,#3aa86a' }[ch.id] || '#d9443a,#ff8a5c';
+  const chCol = { 1: '#d9443a,#ff8a5c', 2: '#2e4a8a,#6fa3dd', 3: '#5b2a8a,#ff6a8a', 4: '#1f2a6a,#7c6ad6', 5: '#3a8a2a,#9ad84a', 6: '#2a6fb0,#4bd8d8', 7: '#1a4a2a,#3aa86a', 8: '#1a1040,#6a4ab0', 9: '#2a6ad0,#8ac8ff', 10: '#4a0a4a,#ff5aa0' }[ch.id] || '#d9443a,#ff8a5c';
   const qOpen = S.quests.list.filter(q => q.done && !q.claimed).length, qDone = S.quests.list.filter(q => q.claimed).length, sT = seasonTier(), sIn = sT >= SEA.tiers.length ? 1 : (S.season.xp % SEA.xpPerTier) / SEA.xpPerTier, sc = seasonClaimable();
   const pd = partnerId(S.activeHero), hd = heroDef(S.activeHero);
   $('#hMenu').innerHTML = `<button class="hst" data-act="homeStory" style="background:linear-gradient(110deg,${chCol})"><img src="${THUMB[next.rival]}" alt=""><div class="t"><span class="k">${esc(ch.name)} · ${esc(ch.title)}</span><b>${done ? 'Alle Sterne geholt!' : esc(next.name)}</b><small>${done ? 'Spiele Orte erneut oder ab in die Arena' : 'Gegner: ' + esc(RIVALS[next.rival].name) + ' ' + ELT[elOf(next.rival)].icon}</small><div class="pb"><i style="width:${got / all * 100}%"></i></div><small>${got}/${all} ★ Stadt befreit</small></div><span class="go">${locState(next.id).stars ? 'Spielen' : 'Weiter ▶'}</span></button>
@@ -11044,6 +13208,183 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && S) 
 
 /* ---------- Start ---------- */
 /* ---------- Intro-Film + Login beim App-Start ---------- */
+const CINE = {
+  'before:park': [
+    { d: 4.2, bg: 'space', z: [1.0, 1.15], fx: ['stars', 'heart'], big: 'Das Anima-Herz', sub: 'Seit tausend Jahren schlug über der Stadt das Anima-Herz.' },
+    { d: 3.6, bg: 'space', z: [1.15, 1.3], fx: ['stars', 'heart', 'feathers'], a: [{ k: 'nocturn', x: 0.2, y: 0.82, s: 0.62, in: 'left', m: 'float' }], sub: 'Bis Graf Nocturn, die Schattenkrähe, kam …' },
+    { d: 3.4, bg: 'space', z: [1.3, 1.0], fx: ['stars', 'shatter', 'flash', 'shake'], sub: '… und das Herz in zehn Splitter zerschlug.' },
+    { d: 4.4, bg: 'kiosk', z: [1.25, 1.05], fx: ['fall'], a: [{ k: 'kurt', x: 0.28, y: 0.9, s: 0.5 }, { k: 'bello', x: 0.66, y: 0.9, s: 0.52, f: 1, glow: '#ffd35c', m: 'shake' }], sub: 'Ein Splitter stürzte in Opa Kurts Kiosk – und wählte Bello.' },
+    { d: 3.8, bg: 'kiosk', z: [1.0, 1.12], fx: ['rays'], a: [{ k: 'bello', x: 0.5, y: 0.9, s: 0.62, in: 'rise', glow: '#ffd35c', m: 'bob' }], big: 'BREZELBLITZ', sub: 'Außen Brezeln. Innen Hauptquartier.' }
+  ],
+  'after:markt': [
+    { d: 3.4, bg: 'markt', z: [1.05, 1.2], fx: ['dark', 'feathers'], a: [{ k: 'nocturn', x: 0.5, y: 0.8, s: 0.62, in: 'drop', m: 'float' }], sub: 'Graf Nocturn zeigt sich zum ersten Mal.' },
+    { d: 3.6, bg: 'markt', z: [1.2, 1.0], fx: ['dark'], a: [{ k: 'hero', x: 0.26, y: 0.9, s: 0.48 }, { k: 'nocturn', x: 0.74, y: 0.82, s: 0.56, f: 1, m: 'float' }], sub: '„Behaltet eure zwei Splitter – vorerst.“' },
+    { d: 3.2, bg: 'eispalast', z: [1.0, 1.2], fx: ['snow'], big: 'Kapitel 2 wartet', sub: 'Die Frostkönigin trägt schon den nächsten Splitter …' }
+  ],
+  'after:eispalast': [
+    { d: 3.6, bg: 'eispalast', z: [1.1, 1.0], fx: ['snow', 'rays'], a: [{ k: 'fuchsia', x: 0.5, y: 0.9, s: 0.58, in: 'rise', glow: '#9fe3ff', m: 'bob' }], sub: 'Der Nebel weicht. Fuchsia ist wieder frei.' },
+    { d: 3.6, bg: 'kiosk', z: [1.0, 1.1], fx: ['shard'], a: [{ k: 'kurt', x: 0.2, y: 0.9, s: 0.46 }, { k: 'hero', x: 0.5, y: 0.9, s: 0.5 }, { k: 'fuchsia', x: 0.8, y: 0.9, s: 0.5, f: 1 }], big: 'POLARKRONE', sub: 'Drei Splitter – und eine Königin, die wieder lächelt.' }
+  ],
+  'after:rathaus': [
+    { d: 3.6, bg: 'rathaus', z: [1.0, 1.2], fx: ['fireworks', 'shard'], sub: 'Um Mitternacht leuchtet der vierte Splitter über dem Rathaus.' },
+    { d: 3.4, bg: 'space', z: [1.1, 1.25], fx: ['stars', 'feathers'], a: [{ k: 'nocturn', x: 0.5, y: 0.82, s: 0.58, in: 'fade', m: 'float' }], sub: '„Ich sammle die Splitter, die ihr nie finden werdet.“' }
+  ],
+  'after:sternwarte': [
+    { d: 3.6, bg: 'sternwarte', z: [1.0, 1.25], fx: ['stars', 'map'], sub: 'Das Teleskop zeigt die letzten Verstecke der Splitter.' },
+    { d: 4.2, bg: 'space', z: [1.2, 1.05], fx: ['stars', 'heart'], a: [{ k: 'kurt', x: 0.3, y: 0.86, s: 0.52, in: 'left' }, { k: 'nocturn', x: 0.72, y: 0.82, s: 0.52, f: 1, ghost: 1 }], big: 'Der Hüter', sub: 'Opa Kurt war einst Hüter des Herzens. Nocturn war sein Schüler.' },
+    { d: 3.2, bg: 'sternwarte', z: [1.0, 1.1], fx: ['rays'], a: [{ k: 'hero', x: 0.5, y: 0.9, s: 0.56, m: 'bob' }], sub: '„Dann beenden wir es jetzt. Zusammen.“' }
+  ],
+  'after:regenbogen': [
+    { d: 3.8, bg: 'regenbogen', z: [1.0, 1.15], fx: ['rays', 'shard'], a: [{ k: 'lotte', x: 0.5, y: 0.9, s: 0.56, in: 'rise', glow: '#ffffff', m: 'bob' }], big: 'WOLKENWOLLE', sub: 'Der sechste Splitter leuchtet in allen Farben.' }
+  ],
+  'after:vulkaninsel': [
+    { d: 3.8, bg: 'vulkaninsel', z: [1.15, 1.0], fx: ['embers', 'shake'], a: [{ k: 'theo', x: 0.5, y: 0.92, s: 0.6, in: 'rise', glow: '#ffb347' }], big: 'URGESTEIN', sub: 'Theo, Wächter der Insel, wird zum Schild der Liga.' }
+  ],
+  'after:animabaum': [
+    { d: 3.4, bg: 'animabaum', z: [1.0, 1.1], fx: ['rays'], a: [{ k: 'leo', x: 0.5, y: 0.9, s: 0.58, glow: '#ffd35c', m: 'bob' }], big: 'SONNENMÄHNE', sub: 'Der Dschungel ist gerettet …' },
+    { d: 3.2, bg: 'kiosk', z: [1.0, 1.3], fx: ['dark', 'alarm', 'shake'], sub: '… doch in der Kiosk-Basis steht der Tresor offen!' },
+    { d: 4.0, bg: 'space', z: [1.0, 1.25], fx: ['stars', 'dark', 'orbit', 'feathers'], a: [{ k: 'nocturn', x: 0.5, y: 0.8, s: 0.66, in: 'drop', m: 'float', glow: '#b48cff' }], big: 'VERRAT', sub: '„Danke, Helden. Acht Splitter gehören jetzt mir.“' }
+  ],
+  'after:uhrturm': [
+    { d: 3.6, bg: 'uhrturm', z: [1.15, 1.0], fx: ['rays'], sub: 'Der Uhrturm schlägt – die Sonne geht wieder auf.' },
+    { d: 3.8, bg: 'wolkenhafen', z: [1.0, 1.25], fx: ['lightning', 'flash'], a: [{ k: 'nocturn', x: 0.62, y: 0.6, s: 0.4, m: 'float' }], big: 'Die Himmelsfestung', sub: 'Nocturn fliegt mit den Splittern über die Wolken.' }
+  ],
+  'after:sternenschmiede': [
+    { d: 3.6, bg: 'leerentor', z: [1.0, 1.25], fx: ['portal', 'stars'], sub: 'Der Graf ist durch das Leerentor zur Herzkammer gegangen.' },
+    { d: 4.4, bg: 'sternwarte', z: [1.05, 1.0], fx: ['rays'], team: 1, big: 'ALLE HELDEN', sub: '„Ruft alle. Die letzte Schlacht beginnt.“' }
+  ],
+  'after:herzkammer': [
+    { d: 3.6, bg: 'heart', z: [1.25, 1.0], fx: ['stars', 'assemble', 'flash'], sub: 'Zehn Splitter finden zueinander …' },
+    { d: 3.8, bg: 'heart', z: [1.0, 1.08], fx: ['heart', 'rays'], a: [{ k: 'nocturn', x: 0.2, y: 0.9, s: 0.46 }, { k: 'hero', x: 0.8, y: 0.9, s: 0.5, f: 1 }], big: 'Das Herz schlägt', sub: '„In der Kiosk-Liga ist niemand allein schwach.“' },
+    { d: 4.4, bg: 'kiosk', z: [1.1, 1.0], fx: ['fireworks'], team: 1, big: 'KIOSK-LIGA', sub: 'Und der Kiosk? Verkauft wieder Brezeln. Meistens.' },
+    { d: 3.4, bg: 'space', z: [1.0, 1.4], fx: ['stars', 'teaser'], sub: 'Doch weit draußen leuchtet ein neuer Stern …' }
+  ]
+};
+const Cine = window.KioskBattler.Cine = {
+  el: null, cv: null, raf: 0, t: 0, si: 0, shots: null, done: null, parts: [], img: {},
+  bg(id) {
+    if (this.img['bg:' + id]) return this.img['bg:' + id];
+    let c;
+    if (id === 'space' || id === 'heart') c = procBg(g => { const gr = g.createLinearGradient(0, 0, 0, 900); gr.addColorStop(0, id === 'heart' ? '#2a0630' : '#05041a'); gr.addColorStop(1, id === 'heart' ? '#5a1048' : '#1a1440'); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900); g.globalAlpha = 0.25; for (let i = 0; i < 5; i++) { g.fillStyle = ['#6a3ab0', '#ff5aa0', '#3a6ad0'][i % 3]; g.beginPath(); g.ellipse(300 + i * 280, 300 + (i % 2) * 260, 300, 160, i, 0, 7); g.fill(); } g.globalAlpha = 1; });
+    else if (id === 'kiosk') c = bgSource('kiosk');
+    else { const l = LOCS[id], b = l ? l.bg : id, f = CFG.assets.backgrounds[b]; c = (f && PNG[f]) ? PNG[f] : (BGSRC['loc:' + b] || (BGSRC['loc:' + b] = procBg(LOC_DRAW[b] || drawBattleBg))); }
+    return (this.img['bg:' + id] = c);
+  },
+  actor(k) {
+    if (k === 'hero') k = S.activeHero;
+    if (this.img[k]) return this.img[k];
+    let c = null;
+    if (k === 'kurt') { c = mkCanvas(512, 512); drawCritter(c.getContext('2d'), { body: '#a8a0a0', belly: '#e8e0dc', ears: 'floppy', snout: 'short', tail: 'thin', dark: '#5a5050', scarf: '#d9443a', hat: '#4a6a8a' }, { live: true }); }
+    else if (HEROES[k] && SPR['h_' + k]) c = heroBake(k);
+    else if (SPR[k]) c = SPR[k].img;
+    return (this.img[k] = c);
+  },
+  run(key, done) {
+    const shots = CINE[key]; if (!shots) { done && done(); return; }
+    this.end(true);
+    const el = document.createElement('div'); el.id = 'cine';
+    el.innerHTML = '<canvas></canvas><div class="cbar t"></div><div class="cbar b"></div><div class="csub"></div><button class="cskip" type="button">Überspringen ⏭</button>';
+    (document.getElementById('app') || document.body).appendChild(el);
+    this.el = el; this.cv = el.querySelector('canvas'); this.sub = el.querySelector('.csub'); this.shots = shots; this.done = done; this.si = -1; this.parts = [];
+    const canon = key === 'after:herzkammer' ? ['fuchsia', 'lotte', 'theo', 'leo', 'nova'] : ['fuchsia', 'lotte', 'theo', 'leo', 'otto'];
+    this.team = [S.activeHero, ...canon].filter((id, i, A) => A.indexOf(id) === i && HEROES[id] && SPR['h_' + id]).slice(0, 6);
+    el.querySelector('.cskip').onclick = e => { e.stopPropagation(); this.end(); };
+    el.addEventListener('click', () => this.nextShot());
+    this.last = performance.now(); this.nextShot();
+    const loop = ts => { if (!this.el) return; const dt = Math.min(0.05, (ts - this.last) / 1000); this.last = ts; this.t += dt; const sh = this.shots[this.si]; if (sh && this.t >= sh.d) this.nextShot(); if (this.el) this.draw(dt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    Analytics.track('cine_start', { key });
+  },
+  nextShot() {
+    if (!this.el) return;
+    this.si++; this.t = 0;
+    const sh = this.shots[this.si]; if (!sh) { this.end(); return; }
+    this.sub.classList.remove('on'); void this.sub.offsetWidth; this.sub.textContent = sh.sub || ''; if (sh.sub) this.sub.classList.add('on');
+    this.parts = this.parts.filter(p => p.keep);
+    const fx = sh.fx || [];
+    if (fx.includes('shatter') || fx.includes('flash')) Sfx.play('crit');
+    else if (fx.includes('lightning')) Sfx.play('storm');
+    else if (sh.big) Sfx.play('whoosh'); else Sfx.play('ui');
+    if (fx.includes('shake')) Haptics.buzz('heavy');
+  },
+  end(silent) {
+    cancelAnimationFrame(this.raf);
+    if (this.el) { const e = this.el; e.classList.add('out'); setTimeout(() => e.remove(), 400); }
+    this.el = null; this.img = Object.fromEntries(Object.entries(this.img).filter(([k]) => !k.startsWith('bg:')));
+    const d = this.done; this.done = null; if (!silent && d) d();
+  },
+  draw(dt) {
+    const cv = this.cv, dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, this.el.clientWidth), h = Math.max(1, this.el.clientHeight);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sh = this.shots[this.si]; if (!sh) return;
+    const t = this.t, p = Math.min(1, t / sh.d), e = p * p * (3 - 2 * p), fx = sh.fx || [];
+    const z = (sh.z ? sh.z[0] + (sh.z[1] - sh.z[0]) * e : 1);
+    let sx = 0, sy = 0; if (fx.includes('shake') && t < 1.2) { const a = (1.2 - t) * 9; sx = (Math.random() - 0.5) * a; sy = (Math.random() - 0.5) * a; }
+    g.save(); g.translate(w / 2 + sx, h / 2 + sy); g.scale(z, z); g.translate(-w / 2, -h / 2);
+    const bg = this.bg(sh.bg); if (bg) { const k = Math.max(w / bg.width, h / bg.height); g.drawImage(bg, (w - bg.width * k) / 2, (h - bg.height * k) / 2, bg.width * k, bg.height * k); }
+    if (fx.includes('dark')) { const vg = g.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, w * 0.75); vg.addColorStop(0, 'rgba(20,0,40,.15)'); vg.addColorStop(1, 'rgba(10,0,25,.85)'); g.fillStyle = vg; g.fillRect(-w, -h, w * 3, h * 3); }
+    if (fx.includes('stars')) { for (let i = 0; i < 90; i++) { const x = (i * 137.5 % 100) / 100 * w, y = (i * 61.8 % 100) / 100 * h * 0.85, a = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)); g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, 1.6 + (i % 3) * 0.6, 1.6 + (i % 3) * 0.6); } }
+    if (fx.includes('rays')) { g.save(); g.translate(w / 2, h * 0.45); g.rotate(t * 0.25); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = 'rgba(255,230,150,.13)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, -40); g.lineTo(w, 40); g.fill(); } g.restore(); }
+    if (fx.includes('portal')) { const cx = w / 2, cy = h * 0.45; for (let i = 0; i < 6; i++) { g.strokeStyle = `rgba(190,140,255,${0.7 - i * 0.1})`; g.lineWidth = 5; g.beginPath(); g.ellipse(cx, cy, h * (0.1 + i * 0.05), h * (0.08 + i * 0.045), t * (1 + i * 0.3), 0, 5); g.stroke(); } }
+    if (fx.includes('map')) { const pts = [[0.25, 0.35], [0.5, 0.6], [0.75, 0.3]]; pts.forEach(([x, y], i) => { const a = Math.min(1, Math.max(0, t * 1.5 - i * 0.6)); g.globalAlpha = a; this.shardAt(g, x * w, y * h, h * 0.05, t + i); g.globalAlpha = 1; }); }
+    if (fx.includes('heart')) this.heartAt(g, w / 2, h * 0.4, h * 0.16 * (1 + 0.06 * Math.sin(t * 6)), 1);
+    if (fx.includes('shatter')) {
+      if (t < 0.5) this.heartAt(g, w / 2, h * 0.4, h * 0.16, 1);
+      else for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.3, r = (t - 0.5) * h * 0.45; this.shardAt(g, w / 2 + Math.cos(a) * r, h * 0.4 + Math.sin(a) * r * 0.7 + (t - 0.5) * (t - 0.5) * 40, h * 0.04, t * 3 + i); }
+    }
+    if (fx.includes('assemble')) { const k = Math.min(1, t / (sh.d * 0.75)); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + t, r = (1 - k) * h * 0.42; this.shardAt(g, w / 2 + Math.cos(a) * r, h * 0.42 + Math.sin(a) * r * 0.7, h * 0.04, t * 3 + i); } if (k >= 1) this.heartAt(g, w / 2, h * 0.42, h * 0.16, Math.min(1, (t - sh.d * 0.75) * 3)); }
+    if (fx.includes('orbit')) { const n = Math.min(8, Math.floor(t * 4)); for (let i = 0; i < n; i++) { const a = i / 8 * Math.PI * 2 + t * 1.4; this.shardAt(g, w / 2 + Math.cos(a) * h * 0.38, h * 0.48 + Math.sin(a) * h * 0.2, h * 0.035, t * 3 + i); } }
+    if (fx.includes('shard')) this.shardAt(g, w / 2, h * 0.28 + Math.sin(t * 2) * 6, h * 0.06 * Math.min(1, t * 2), t);
+    if (fx.includes('fall')) { const k = Math.min(1, t / 0.9); this.shardAt(g, w * (0.85 - 0.19 * k), h * (-0.1 + 0.55 * k * k), h * 0.05, t * 4); if (k >= 1 && !this._fl) { this._fl = 1; this.boom(w * 0.66, h * 0.45, 30, '#ffd35c'); Sfx.play('crit'); } if (t < 0.1) this._fl = 0; }
+    if (fx.includes('teaser')) { const a = Math.min(1, t / 1.5); g.save(); g.globalAlpha = a; const r = h * 0.05 * (1 + 0.2 * Math.sin(t * 5)), gr = g.createRadialGradient(w * 0.72, h * 0.3, 0, w * 0.72, h * 0.3, r * 4); gr.addColorStop(0, '#fff'); gr.addColorStop(0.2, 'rgba(124,240,200,.8)'); gr.addColorStop(1, 'rgba(124,240,200,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.restore(); }
+    const acts = sh.team ? this.team.map((k, i, A) => ({ k, x: (i + 1) / (A.length + 1), y: 0.9 + (i % 2) * 0.03, s: 0.42, in: 'rise', m: 'bob', dl: i * 0.12 })) : (sh.a || []);
+    acts.forEach(a => this.drawActor(g, a, t, w, h));
+    if (fx.includes('lightning') && (t % 1.3) < 0.12) { g.fillStyle = 'rgba(255,255,230,.55)'; g.fillRect(-w, -h, w * 3, h * 3); }
+    g.restore();
+    if (fx.includes('snow') || fx.includes('feathers') || fx.includes('embers') || fx.includes('fireworks')) this.spawn(fx, dt, w, h);
+    this.parts.forEach(q => { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += (q.g || 0) * dt; if (q.rot != null) q.rot += dt * 3; });
+    this.parts = this.parts.filter(q => q.t < q.l);
+    this.parts.forEach(q => { const a = 1 - q.t / q.l; g.globalAlpha = a; g.fillStyle = q.c; if (q.kind === 'f') { g.save(); g.translate(q.x, q.y); g.rotate(q.rot); g.beginPath(); g.ellipse(0, 0, 9, 3.5, 0, 0, 7); g.fill(); g.restore(); } else { g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill(); } }); g.globalAlpha = 1;
+    if (fx.includes('flash') && t < 0.35) { g.fillStyle = `rgba(255,255,255,${1 - t / 0.35})`; g.fillRect(0, 0, w, h); }
+    if (fx.includes('alarm')) { g.fillStyle = `rgba(255,40,60,${0.18 + 0.15 * Math.sin(t * 10)})`; g.fillRect(0, 0, w, h); }
+    if (sh.big) { const a = Math.min(1, t * 2.5) * Math.min(1, (sh.d - t) * 2), sc = 1 + 0.25 * Math.max(0, 1 - t * 3); g.save(); g.globalAlpha = a; g.translate(w / 2, h * 0.25); g.scale(sc, sc); g.font = `900 ${Math.round(h * 0.085)}px Fredoka, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = h * 0.018; g.strokeStyle = '#1a0f2a'; g.strokeText(sh.big, 0, 0); const tg = g.createLinearGradient(0, -h * 0.04, 0, h * 0.04); tg.addColorStop(0, '#fff6c8'); tg.addColorStop(1, '#ffb347'); g.fillStyle = tg; g.fillText(sh.big, 0, 0); g.restore(); }
+    const pr = (this.si + p) / this.shots.length; g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, h - 3, w, 3); g.fillStyle = '#ffd35c'; g.fillRect(0, h - 3, w * pr, 3);
+  },
+  drawActor(g, a, t, w, h) {
+    const img = this.actor(a.k); if (!img) return;
+    const tt = Math.max(0, t - (a.dl || 0)), k = Math.min(1, tt / 0.6), ek = 1 - Math.pow(1 - k, 3);
+    const gy = (0.14 + a.y * 0.71), sz = h * (a.s || 0.5) * 0.9; let x = a.x * w, y = gy * h, al = a.ghost ? 0.45 : 1;
+    if (a.in === 'left') x -= (1 - ek) * w * 0.6; if (a.in === 'right') x += (1 - ek) * w * 0.6;
+    if (a.in === 'drop') y -= (1 - ek) * h * 0.8; if (a.in === 'rise') { y += (1 - ek) * h * 0.25; al *= k; } if (a.in === 'fade') al *= k;
+    if (a.m === 'bob') y -= Math.abs(Math.sin(t * 4)) * h * 0.012; if (a.m === 'float') y += Math.sin(t * 2) * h * 0.02; if (a.m === 'shake' && t < 1.4 && t > 0.9) x += (Math.random() - 0.5) * 8;
+    g.save(); g.globalAlpha = al;
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, gy * h, sz * 0.26, sz * 0.05, 0, 0, 7); g.fill();
+    if (a.glow) { const gr = g.createRadialGradient(x, y - sz * 0.45, 0, x, y - sz * 0.45, sz * 0.7); gr.addColorStop(0, a.glow + 'aa'); gr.addColorStop(1, a.glow + '00'); g.fillStyle = gr; g.fillRect(x - sz, y - sz * 1.2, sz * 2, sz * 1.5); }
+    g.translate(x, y); if (a.f) g.scale(-1, 1); const sq = 1 + Math.sin(t * 3) * 0.012; g.scale(1 / sq, sq);
+    g.drawImage(img, -sz / 2, -sz * 0.94, sz, sz); g.restore();
+  },
+  heartAt(g, x, y, r, a) {
+    g.save(); g.globalAlpha = a; const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.6); gr.addColorStop(0, 'rgba(255,150,210,.75)'); gr.addColorStop(1, 'rgba(255,150,210,0)'); g.fillStyle = gr; g.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
+    g.translate(x, y); g.beginPath(); g.moveTo(0, r * 0.75); g.bezierCurveTo(-r * 1.3, -r * 0.1, -r * 0.8, -r * 1.05, 0, -r * 0.45); g.bezierCurveTo(r * 0.8, -r * 1.05, r * 1.3, -r * 0.1, 0, r * 0.75); g.closePath();
+    const hg = g.createLinearGradient(0, -r, 0, r); hg.addColorStop(0, '#ff9ad6'); hg.addColorStop(1, '#d9246a'); g.fillStyle = hg; g.fill(); g.lineWidth = r * 0.08; g.strokeStyle = '#fff3'; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.4, r * 0.18, r * 0.11, -0.5, 0, 7); g.fill(); g.restore();
+  },
+  shardAt(g, x, y, r, t) {
+    g.save(); g.translate(x, y); g.rotate(Math.sin(t) * 0.5);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, r * 2.4); gr.addColorStop(0, 'rgba(255,170,220,.7)'); gr.addColorStop(1, 'rgba(255,170,220,0)'); g.fillStyle = gr; g.fillRect(-r * 2.5, -r * 2.5, r * 5, r * 5);
+    g.beginPath(); g.moveTo(0, -r); g.lineTo(r * 0.55, -r * 0.1); g.lineTo(r * 0.2, r); g.lineTo(-r * 0.5, r * 0.3); g.closePath(); g.fillStyle = '#ff7ac0'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.moveTo(0, -r * 0.7); g.lineTo(r * 0.25, -r * 0.1); g.lineTo(-r * 0.1, 0); g.fill(); g.restore();
+  },
+  boom(x, y, n, c) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 320; this.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 260, r: 2 + Math.random() * 3, c, t: 0, l: 0.9 + Math.random() * 0.6 }); } },
+  spawn(fx, dt, w, h) {
+    if (fx.includes('snow') && Math.random() < dt * 40) this.parts.push({ x: Math.random() * w, y: -5, vx: -10 + Math.random() * 20, vy: 40 + Math.random() * 40, r: 1.5 + Math.random() * 2.5, c: '#fff', t: 0, l: 8 });
+    if (fx.includes('embers') && Math.random() < dt * 30) this.parts.push({ x: Math.random() * w, y: h + 5, vx: -15 + Math.random() * 30, vy: -60 - Math.random() * 80, r: 1.5 + Math.random() * 2, c: Math.random() < 0.5 ? '#ffb347' : '#ff5a3a', t: 0, l: 5 });
+    if (fx.includes('feathers') && Math.random() < dt * 8) this.parts.push({ kind: 'f', x: Math.random() * w, y: -10, vx: -20 + Math.random() * 40, vy: 30 + Math.random() * 30, rot: Math.random() * 6, c: '#2a1a3a', t: 0, l: 9 });
+    if (fx.includes('fireworks') && Math.random() < dt * 2.2) { this.boom(w * (0.15 + Math.random() * 0.7), h * (0.1 + Math.random() * 0.3), 34, ['#ffd35c', '#ff6a8a', '#7cf0c8', '#b48cff'][Math.floor(Math.random() * 4)]); Sfx.play('coin'); }
+  }
+};
+
 const Intro = window.KioskBattler.Intro = {
   t: 0, raf: 0, last: 0, el: null, cv: null, parts: [], stars: [], fired: {}, uiShown: false, LOGO: 7.2,
   show() {
@@ -11259,6 +13600,9 @@ const BK = {
   elli: { a: { t: 'burst', name: 'Rüsselspritzer', desc: 'Schneller Wasserstrahl, kurze Reichweite', n: 6, gap: 0.05, jit: 0.15, range: 270, reload: 1.3, dmg: 0.22, v: 950, r: 9, look: 'drop', col: '#7ac8ff' }, u: { t: 'stomp', name: 'Elefanten-Stampfer', desc: 'Schockwelle betäubt alle in der Nähe' } },
   tigo: { a: { t: 'claws', name: 'Krallen-Combo', desc: '3 blitzschnelle Krallenhiebe', n: 3, range: 135, arc: 1.1, reload: 1.25, dmg: 0.48, col: '#ff8a3a' }, u: { t: 'pounce', name: 'Krallen-Feuersturm', desc: 'Springt aufs Ziel und entfacht Feuer', R: 130 } },
   pandy: { a: { t: 'shot', name: 'Bambus-Speer', desc: 'Speer durchbohrt alle Gegner', range: 500, reload: 1.6, dmg: 0.95, v: 1000, r: 10, pierce: 1, look: 'spear', col: '#8ac04a' }, u: { t: 'rage', name: 'Bambus-Power', desc: 'Heilt, 5 s mehr Schaden und Tempo' } },
+  luna: { a: { t: 'shot', name: 'Mondsichel', desc: 'Sichel aus Mondlicht, durchdringt und verlangsamt', range: 470, reload: 1.4, dmg: 0.7, v: 1000, r: 14, pierce: 1, slow: 1.0, look: 'blade', col: '#c8f0ff' }, u: { t: 'blizzard', name: 'Mondheulen', desc: 'Eisige Mondzone, verlangsamt und trifft' } },
+  aero: { a: { t: 'burst', name: 'Federklingen', desc: '4 scharfe Federn in schneller Folge', n: 4, gap: 0.07, range: 520, reload: 1.3, dmg: 0.32, v: 1300, r: 7, look: 'feather', col: '#ffd35c' }, u: { t: 'strafe', name: 'Himmelsklingen', desc: 'Sturzflug mit Explosionen entlang einer Linie' } },
+  nova: { a: { t: 'spread', name: 'Phönixfedern', desc: '5 brennende Federn', n: 5, sp: 0.14, range: 330, reload: 1.35, dmg: 0.3, r: 10, look: 'feather', col: '#ff8a3a' }, u: { t: 'pounce', name: 'Phönixglut', desc: 'Stürzt als Feuerball aufs Ziel und entfacht Glut', R: 150 } },
   leo: { a: { t: 'cone', name: 'Brüller', desc: 'Kurzer, breiter Schallkegel', range: 245, arc: 0.95, reload: 1.4, dmg: 0.95, col: '#ffd35c' }, u: { t: 'roar', name: 'Königsgebrüll', desc: 'Riesiger Kegel betäubt und schleudert weg' } }
 };
 const BK_EL = {
@@ -11287,8 +13631,8 @@ const BR_RAR = [
   { id: 'normal', n: 'Normal', c: '#9aa8b8', heroes: ['bello', 'bari', 'karla', 'kalle', 'otto', 'mira'] },
   { id: 'selten', n: 'Selten', c: '#3f9cff', heroes: ['emil', 'fritz', 'ivo', 'lotte', 'sepp', 'pino', 'dori'] },
   { id: 'episch', n: 'Episch', c: '#b04bff', heroes: ['ruby', 'axel', 'pavo', 'pango', 'kiki', 'flora', 'theo'] },
-  { id: 'legend', n: 'Legendär', c: '#ffb020', heroes: ['fuchsia', 'borsti', 'avo', 'gigi', 'bea', 'tuki', 'elli'] },
-  { id: 'spekt', n: 'Spektakulär', c: '#ff3a8a', heroes: ['zara', 'erhard', 'tigo', 'pandy', 'leo'] }];
+  { id: 'legend', n: 'Legendär', c: '#ffb020', heroes: ['fuchsia', 'borsti', 'avo', 'gigi', 'bea', 'tuki', 'elli', 'luna', 'aero'] },
+  { id: 'spekt', n: 'Spektakulär', c: '#ff3a8a', heroes: ['zara', 'erhard', 'tigo', 'pandy', 'leo', 'nova'] }];
 function brRar(id) { return BR_RAR.find(r => r.heroes.includes(id)) || BR_RAR[0]; }
 function brRarIdx(id) { return BR_RAR.indexOf(brRar(id)); }
 /* ---------- Anima-Brawl: Stufen, Skins, Kugelautomat, Aufträge ---------- */
