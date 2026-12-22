@@ -511,6 +511,32 @@ h4{margin:12px 0 6px;font-size:15px}
 #brawl .bwrad{position:relative;width:64px;height:64px;display:grid;place-items:center;flex-shrink:0}#brawl .bwrad b{font-size:26px;position:relative}
 #brawl .bwrad i{position:absolute;inset:0;border:3px solid #ffd35c;border-radius:50%;animation:bwrad 1.8s ease-out infinite;opacity:0}#brawl .bwrad i:nth-child(2){animation-delay:.6s}#brawl .bwrad i:nth-child(3){animation-delay:1.2s}
 @keyframes bwrad{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+#brawl.lobby .bwlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:6px max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+#brawl .bwhead{display:flex;align-items:center;gap:8px;flex-shrink:0}#brawl .bwhead .bwx{width:34px;height:34px;font-size:15px;flex-shrink:0}
+#brawl .bwhead .bwtt b{font-size:clamp(15px,4.6vh,20px);line-height:1}#brawl .bwhead .bwtt small{font-size:11px;white-space:nowrap}
+#brawl .bwseg{margin-left:auto;display:flex;gap:4px;background:rgba(0,0,0,.35);border-radius:14px;padding:3px}
+#brawl .bwseg button{display:flex;align-items:center;gap:5px;border:0;border-radius:11px;background:transparent;color:#fff;padding:4px 10px;font:inherit;opacity:.65}
+#brawl .bwseg button.on{background:linear-gradient(150deg,#b04bff,#5a22b0);opacity:1;box-shadow:inset 0 0 0 2px #ffd35c}#brawl .bwseg button[data-m=sd].on{background:linear-gradient(150deg,#3fbf5a,#1d6a2a)}
+#brawl .bwseg em{font-style:normal;font-size:18px}#brawl .bwseg span{display:flex;flex-direction:column;text-align:left;line-height:1.1}#brawl .bwseg b{font-size:12.5px}#brawl .bwseg small{font-size:9.5px;opacity:.85}
+#brawl .bwmid{flex:1;min-height:0;display:flex;gap:8px}
+#brawl .bwcard{flex:1;min-width:0;display:flex;gap:4px;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:4px 8px 4px 4px}
+#brawl .bwcv{flex:1;min-width:0;position:relative}#brawl .bwcard canvas{position:absolute;inset:0;width:100%;height:100%}
+#brawl .bwcard .bwinfo{flex:1.1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+#brawl .bwcard .bwinfo b{font-size:clamp(14px,4.6vh,19px);color:#ffd35c;text-shadow:0 2px 0 #120826;line-height:1.1}#brawl .bwcard .bwinfo small{font-size:clamp(9.5px,2.9vh,11.5px);line-height:1.2;text-align:left}
+#brawl .bwcard .bwbar{font-size:clamp(9.5px,2.8vh,11px)}#brawl .bwcard .bwbar span{width:48px}#brawl .bwcard .bwbar i{height:6px}#brawl .bwtro{opacity:.9}
+#brawl .bwact{flex:1.05;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+#brawl.lobby .bwgo{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;max-height:110px;min-height:0;font-size:clamp(16px,5.5vh,23px);padding:4px;line-height:1.1}#brawl.lobby .bwgo small{font-size:11px;opacity:.75;font-weight:500}
+#brawl .bwrow2{display:flex;gap:7px}#brawl .bwsec{flex:1;font-size:clamp(12px,3.6vh,15px);padding:7px 4px;background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.3);box-shadow:none}
+#brawl .bwfr{display:flex;flex-direction:column;gap:5px;background:rgba(0,0,0,.3);border-radius:14px;padding:6px 8px;text-align:center;max-height:100%;overflow:auto}#brawl .bwfr>b{font-size:13px}#brawl .bwfr .btn{padding:6px;font-size:14px}#brawl .bwjoin input{padding:4px!important;font-size:15px!important}#brawl .bwfr small{font-size:11px;opacity:.85}
+#brawl .bwjoin{display:flex;gap:6px}#brawl .bwjoin input{flex:1;min-width:0;font:700 17px Fredoka,sans-serif;text-align:center;letter-spacing:4px;padding:6px;border-radius:10px;border:2px solid #ffd35c;background:#fff;color:#3a1d10;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+#brawl .bwlink{background:none;border:0;color:#fff;opacity:.75;font:500 12px Fredoka,sans-serif;text-decoration:underline}
+#brawl.lobby .bwact .bwroom{flex:1;min-height:0;overflow:auto;padding:6px;gap:4px;justify-content:safe center}#brawl .bwact .bwrh small{display:none}#brawl .bwact .bwroom .bwrc{font-size:22px}#brawl .bwact .bwsearch .bwrad{width:46px;height:46px}#brawl .bwact .bwsearch .bwrad b{font-size:20px}#brawl .bwact .bwsh{font-size:14px}
+#brawl .bwstrip{flex-shrink:0;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);margin:0 calc(-1 * max(10px,env(safe-area-inset-left)));padding:5px max(10px,env(safe-area-inset-left));border-top:2px solid rgba(255,255,255,.12)}
+#brawl .bwstrip .bwflt{display:grid;grid-template-columns:repeat(2,auto);gap:3px;padding:0;flex-shrink:0}#brawl .bwstrip .bwflt button{padding:0 5px;font-size:10.5px;line-height:15px;min-width:26px}#brawl .bwstrip .bwflt button:first-child{grid-column:1/3}
+#brawl.lobby .bwstrip .bwlist{position:static;height:auto;background:none;padding:0;flex:1;display:flex;gap:6px;overflow-x:auto}
+#brawl.lobby .bwstrip .bwlist button{flex:0 0 64px;padding:2px}#brawl.lobby .bwstrip .bwlist img{width:clamp(28px,9vh,40px);height:clamp(28px,9vh,40px)}
+#brawl .bwmore{flex:0 0 120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;opacity:.6;border:2px dashed rgba(255,255,255,.25);border-radius:12px;padding:4px}
+#brawl.lobby .bwstrip .bwlist button.on{transform:none;background:rgba(255,211,92,.28);box-shadow:inset 0 0 0 2px #ffd35c,0 0 12px rgba(255,211,92,.6)}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--night);color:var(--paper);font-size:22px;font-weight:600;z-index:9}
 </style>
 <div id="modal" role="dialog" aria-modal="true"></div>
@@ -11114,20 +11140,31 @@ const Brawl = {
     let el = document.getElementById('brawl'); if (!el) { el = document.createElement('div'); el.id = 'brawl'; $('#app').appendChild(el); }
     this.el = el; el.className = 'lobby'; el.innerHTML = this.lobbyHtml(); this.bindLobby(); Analytics.track('brawl_lobby', {});
   },
-  hid() { const b = this.st(); return HEROES[b.hero] ? b.hero : S.activeHero; },
+  hid() { const b = this.st(); return HEROES[b.hero] && S.heroes[b.hero] && S.heroes[b.hero].unlocked ? b.hero : S.activeHero; },
+  owned() { return CFG.heroes.filter(h => S.heroes[h.id] && S.heroes[h.id].unlocked); },
   lobbyHtml() {
-    const b = this.st(), hid = this.hid(), d = HEROES[hid], k = BRAWL_KINDS[this.kindOf(d.element)], flt = this.flt || 'all';
-    const list = CFG.heroes.filter(h => flt === 'all' || this.kindOf(h.element) === flt);
+    const b = this.st(), hid = this.hid(), d = HEROES[hid], k = BRAWL_KINDS[this.kindOf(d.element)], own = this.owned();
+    const els = [...new Set(own.map(h => this.kindOf(h.element)))], flt = els.includes(this.flt) ? this.flt : 'all', list = own.filter(h => flt === 'all' || this.kindOf(h.element) === flt);
     const st = this.statsOf(hid), bar = (l, v, c) => `<div class="bwbar"><span>${l}</span><i><em style="width:${Math.round(v * 100)}%;background:${c}"></em></i></div>`;
-    return `<div class="bwbg"></div><div class="bwtop"><button class="bwx" data-b="close">✕</button><div class="bwtt"><b>ANIMA-BRAWL</b><small>🏆 ${b.total} Pokale · ${b.wins} Siege</small></div></div>
-    <div class="bwmain"><div class="bwhero"><canvas id="bwLobC"></canvas><div class="bwinfo"><b>${esc(d.name)}</b><small>${ELT[elOf(hid)].icon} ${k.name} · Super: ${k.sup}</small>
-      ${bar('Leben', st.hp, '#43d17a')}${bar('Schaden', st.dmg, '#ff6a3d')}${bar('Tempo', st.spd, '#4bd8ff')}<small>🏆 ${this.tro(hid)} Pokale mit ${esc(d.name)}</small></div></div>
-    ${BrawlNet.state === 'lobby' || BrawlNet.state === 'connecting' || BrawlMM.state !== 'idle' ? '' : `<div class="bwmodes"><button data-b="mode" data-m="gem" class="${b.mode === 'gem' ? 'on' : ''}" style="background:linear-gradient(150deg,#b04bff,#4a1d8a)"><em>💎</em><b>Kristall-Raub</b><small>3 gegen 3 · Sammle 10 Kristalle und halte sie</small></button>
-    <button data-b="mode" data-m="sd" class="${b.mode === 'sd' ? 'on' : ''}" style="background:linear-gradient(150deg,#3fbf5a,#1d5a2a)"><em>☠️</em><b>Letzter steht</b><small>Jeder gegen jeden · Giftnebel zieht zu</small></button></div>`}
-    ${BrawlMM.state !== 'idle' ? BrawlMM.html() : BrawlNet.state === 'idle' || BrawlNet.state === 'error' ? `<div class="bwgos"><button class="btn bwgo" data-b="mmGo">🌍 ONLINE SPIELEN</button><button class="btn bwbot" data-b="go">⚔️ Gegen Bots</button></div>
-    <div class="bwon"><small>Mit Freunden:</small><button class="btn alt sm" data-b="nHost">Raum erstellen</button><input id="bwCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="btn alt sm" data-b="nJoin">Beitreten</button>${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}</div>` : BrawlNet.roomHtml()}</div>
-    <div class="bwpick"><div class="bwflt">${[['all', 'Alle'], ['fire', '🔥'], ['ice', '❄️'], ['water', '💧'], ['wind', '🌪️'], ['neutral', '⚪']].map(([id, l]) => `<button data-b="flt" data-f="${id}" class="${flt === id ? 'on' : ''}">${l}</button>`).join('')}<button data-b="rnd">🎲</button></div>
-    <div class="bwlist">${list.map(h => `<button data-b="hero" data-id="${h.id}" class="${h.id === hid ? 'on' : ''}" style="--ec:${BRAWL_KINDS[this.kindOf(h.element)].col}"><img src="${THUMB['h_' + h.id] || ''}" alt=""><b>${esc(h.name)}</b><small>🏆${this.tro(h.id)}</small></button>`).join('')}</div></div>`;
+    const busy = BrawlNet.state === 'lobby' || BrawlNet.state === 'connecting' || BrawlMM.state !== 'idle', guestRoom = BrawlNet.state === 'lobby' && BrawlNet.role === 'guest';
+    const IC = { all: 'Alle', fire: '🔥', ice: '❄️', water: '💧', wind: '🌪️', neutral: '⚪' };
+    let act;
+    if (BrawlMM.state !== 'idle') act = BrawlMM.html();
+    else if (BrawlNet.state === 'lobby' || BrawlNet.state === 'connecting') act = BrawlNet.roomHtml();
+    else if (this.friends) act = `<div class="bwfr"><b>👥 Mit Freunden spielen</b><button class="btn" data-b="nHost">🌐 Raum erstellen</button>
+      <div class="bwjoin"><input id="bwCode" maxlength="4" placeholder="Code" autocomplete="off" autocapitalize="characters"><button class="btn alt" data-b="nJoin">Beitreten</button></div>
+      ${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}<button class="bwlink" data-b="frBack">← zurück</button></div>`;
+    else act = `<button class="btn bwgo" data-b="mmGo"><span>🌍 ONLINE SPIELEN</span><small>Gegner aus aller Welt</small></button>
+      <div class="bwrow2"><button class="btn bwsec" data-b="go">⚔️ Gegen Bots</button><button class="btn bwsec" data-b="friends">👥 Mit Freunden</button></div>${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}`;
+    return `<div class="bwbg"></div><div class="bwlay">
+    <div class="bwhead"><button class="bwx" data-b="close">✕</button><div class="bwtt"><b>ANIMA-BRAWL</b><small>🏆 ${b.total} · ${b.wins} Siege</small></div>
+      <div class="bwseg">${[['gem', '💎', 'Kristall-Raub', '3 gegen 3'], ['sd', '☠️', 'Letzter steht', 'Jeder gegen jeden']].map(([m, e, n, sub]) => `<button data-b="mode" data-m="${m}" class="${b.mode === m ? 'on' : ''}" ${guestRoom || BrawlMM.state !== 'idle' ? 'disabled' : ''}><em>${e}</em><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div></div>
+    <div class="bwmid"><div class="bwcard"><div class="bwcv"><canvas id="bwLobC"></canvas></div><div class="bwinfo"><b>${esc(d.name)}</b><small>${ELT[elOf(hid)].icon} ${k.name}</small><small>⭐ Super: ${k.sup}</small>
+      ${bar('Leben', st.hp, '#43d17a')}${bar('Schaden', st.dmg, '#ff6a3d')}${bar('Tempo', st.spd, '#4bd8ff')}<small class="bwtro">🏆 ${this.tro(hid)} Pokale</small></div></div>
+      <div class="bwact">${act}</div></div>
+    <div class="bwstrip">${els.length > 1 && own.length > 5 ? `<div class="bwflt">${['all'].concat(els).map(id => `<button data-b="flt" data-f="${id}" class="${flt === id ? 'on' : ''}">${IC[id]}</button>`).join('')}</div>` : ''}
+      <div class="bwlist">${list.map(h => `<button data-b="hero" data-id="${h.id}" class="${h.id === hid ? 'on' : ''}" style="--ec:${BRAWL_KINDS[this.kindOf(h.element)].col}"><img src="${THUMB['h_' + h.id] || ''}" alt=""><b>${esc(h.name)}</b><small>🏆${this.tro(h.id)}</small></button>`).join('')}
+      ${CFG.heroes.length > own.length ? `<div class="bwmore">🔒 ${CFG.heroes.length - own.length} weitere Helden in der Story freischalten</div>` : ''}</div></div></div>`;
   },
   statsOf(id) { const all = CFG.heroes.map(h => this.mkStats(h.id)), me = this.mkStats(id), mx = k => Math.max(...all.map(a => a[k])), mn = k => Math.min(...all.map(a => a[k]));
     const n = k => 0.15 + 0.85 * (me[k] - mn(k)) / ((mx(k) - mn(k)) || 1); return { hp: n('hp'), dmg: n('dmg'), spd: n('spd') }; },
@@ -11136,7 +11173,7 @@ const Brawl = {
   lobbyAnim() {
     cancelAnimationFrame(this.lraf); const c = this.el.querySelector('#bwLobC'); if (!c) return; const id = this.hid(), fr = this.frames(id, 256), t0 = performance.now();
     const loop = ts => { if (!c.isConnected) return; const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), cw = c.clientWidth, ch = c.clientHeight;
-      if (c.width !== Math.round(cw * dpr)) { c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); } const g = c.getContext('2d'), t = Math.max(0, (ts - t0) / 1000); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch);
+      if (c.width !== Math.round(cw * dpr) || c.height !== Math.round(ch * dpr)) { c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); } const g = c.getContext('2d'), t = Math.max(0, (ts - t0) / 1000); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cw, ch);
       const s = Math.min(ch * 1.05, cw * 0.95), cx = cw / 2, fy = ch * 0.92, col = BRAWL_KINDS[this.kindOf(HEROES[id].element)].col;
       g.save(); g.translate(cx, fy); g.scale(1, 0.32); const gr = g.createRadialGradient(0, 0, 4, 0, 0, s * 0.45); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 0.7; g.fillStyle = gr; g.beginPath(); g.arc(0, 0, s * 0.45, 0, 7); g.fill();
       g.globalAlpha = 0.9; g.strokeStyle = col; g.lineWidth = 6; g.setLineDash([22, 14]); g.lineDashOffset = -t * 60; g.beginPath(); g.arc(0, 0, s * 0.36, 0, 7); g.stroke(); g.restore(); g.setLineDash([]);
@@ -11149,11 +11186,12 @@ const Brawl = {
   bindLobby() {
     this.lobbyAnim();
     this.el.onclick = e => { const t = e.target.closest('[data-b]'); if (!t) return; const a = t.dataset.b; Sfx.play('ui'); const b = this.st();
-      if (a === 'close') this.close(); else if (a === 'mode') { if (BrawlNet.state === 'lobby' && BrawlNet.role === 'guest') return; b.mode = t.dataset.m; if (BrawlNet.role === 'host') BrawlNet.room(); this.render(); }
+      if (a === 'close') this.close(); else if (a === 'mode') { if ((BrawlNet.state === 'lobby' && BrawlNet.role === 'guest') || BrawlMM.state !== 'idle') return; b.mode = t.dataset.m; if (BrawlNet.role === 'host') BrawlNet.room(); this.render(); }
       else if (a === 'hero') { b.hero = t.dataset.id; Save.queue(); Sfx.play('perfect'); BrawlNet.heroChanged(); this.render(); }
       else if (a === 'flt') { this.flt = t.dataset.f; this.render(); }
-      else if (a === 'rnd') { const ids = CFG.heroes.map(h => h.id); b.hero = ids[Math.floor(Math.random() * ids.length)]; Sfx.play('perfect'); BrawlNet.heroChanged(); this.render(); }
+      else if (a === 'rnd') { const ids = this.owned().map(h => h.id); b.hero = ids[Math.floor(Math.random() * ids.length)]; Sfx.play('perfect'); BrawlNet.heroChanged(); this.render(); }
       else if (a === 'go') { cancelAnimationFrame(this.lraf); this.start(b.mode); }
+      else if (a === 'friends') { this.friends = true; BrawlNet.err = ''; this.render(); } else if (a === 'frBack') { this.friends = false; BrawlNet.err = ''; this.render(); }
       else if (a === 'mmGo') BrawlMM.start(b.mode); else if (a === 'mmStop') { BrawlMM.stop(); this.render(); } else if (a === 'mmBots') { BrawlMM.stop(); this.start(b.mode); }
       else if (a === 'nHost') { BrawlNet.pub = false; BrawlNet.auto = null; BrawlNet.open('host'); } else if (a === 'nJoin') { BrawlNet.pub = false; BrawlNet.auto = null; } if (a === 'nJoin') BrawlNet.open('guest', (this.el.querySelector('#bwCode') || {}).value);
       else if (a === 'nLeave') { BrawlNet.pub = false; BrawlNet.leave(); this.render(); } else if (a === 'nStart') BrawlNet.startGame(); else if (a === 'nCoop') { BrawlNet.coop = !BrawlNet.coop; BrawlNet.room(); this.render(); } };
@@ -11727,7 +11765,6 @@ const BrawlNet = window.KioskBattler.BrawlNet = {
     const list = this.players.map((p, i) => `<div class="bwpl"><img src="${THUMB['h_' + p.hero] || ''}" alt=""><b>${esc(p.name)}${p.pid === this.id ? ' (du)' : ''}</b><small>${i === 0 ? '👑 Host' : HEROES[p.hero] ? esc(HEROES[p.hero].name) : ''}</small></div>`).join('');
     const teamInfo = mode === 'gem' ? (this.coop ? 'Ihr spielt zusammen gegen Schurken-Bots' : 'Ihr spielt gegeneinander, Bots füllen auf') : 'Jeder gegen jeden, Bots füllen auf 6 auf';
     return `<div class="bwroom"><div class="bwrh"><span>RAUM-CODE</span><b class="bwrc">${esc(this.code)}</b><small>${host ? 'Schick den Code deinen Freunden' : 'Du bist im Raum'}</small></div>
-      <div class="bwrm">${[['gem', '💎 Kristall-Raub'], ['sd', '☠️ Letzter steht']].map(([m, l]) => `<button data-b="mode" data-m="${m}" class="${mode === m ? 'on' : ''}" ${host ? '' : 'disabled'}>${l}</button>`).join('')}</div>
       <div class="bwpls">${list}${n < 6 ? `<div class="bwpl empty">+ ${6 - n} frei</div>` : ''}</div>
       <small class="bwti">${teamInfo}</small>
       <div class="irow">${host ? `${mode === 'gem' ? `<button class="btn alt sm" data-b="nCoop">${this.coop ? '🤝 Zusammen' : '⚔️ Gegeneinander'}</button>` : ''}<button class="btn sm" data-b="nStart" ${n < 2 ? 'disabled' : ''}>▶ Starten</button>` : '<small>Warte auf den Host …</small>'}<button class="btn alt sm" data-b="nLeave">Verlassen</button></div></div>`;
