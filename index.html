@@ -499,7 +499,37 @@ h4{margin:12px 0 6px;font-size:15px}
       "gigi": "hero_gigi",
       "hokus": "villain_hokus",
       "flytrap": "villain_flytrap",
-      "nimbus": "villain_nimbus"
+      "nimbus": "villain_nimbus",
+      "emil": "hero_emil",
+      "bea": "hero_bea",
+      "fritz": "hero_fritz",
+      "ivo": "hero_ivo",
+      "lotte": "hero_lotte",
+      "sepp": "hero_sepp",
+      "flora": "hero_flora",
+      "dori": "hero_dori",
+      "pino": "hero_pino",
+      "theo": "hero_theo",
+      "tuki": "hero_tuki",
+      "elli": "hero_elli",
+      "tigo": "hero_tigo",
+      "pandy": "hero_pandy",
+      "leo": "hero_leo",
+      "raupe": "villain_raupe",
+      "hornisse": "villain_hornisse",
+      "kroko": "villain_kroko",
+      "pilz": "villain_pilz",
+      "hirsch": "villain_hirsch",
+      "moewe": "villain_moewe",
+      "krabbe": "villain_krabbe",
+      "hai": "villain_hai",
+      "papagei": "villain_papagei",
+      "leguan": "villain_leguan",
+      "schlange": "villain_schlange",
+      "gorilla": "villain_gorilla",
+      "jaguar": "villain_jaguar",
+      "salamander": "villain_salamander",
+      "drache": "villain_drache"
     },
     "backgrounds": {
       "battle": "bg_battle",
@@ -522,7 +552,25 @@ h4{margin:12px 0 6px;font-size:15px}
       "map4": "bg_map4",
       "zirkus": "bg_zirkus",
       "glashaus": "bg_glashaus",
-      "sternwarte": "bg_sternwarte"
+      "sternwarte": "bg_sternwarte",
+      "bluetenwald": "bg_bluetenwald",
+      "bienenhuegel": "bg_bienenhuegel",
+      "muehlenbach": "bg_muehlenbach",
+      "pilzgrotte": "bg_pilzgrotte",
+      "regenbogen": "bg_regenbogen",
+      "promenade": "bg_promenade",
+      "leuchtturm": "bg_leuchtturm",
+      "riff": "bg_riff",
+      "wrack": "bg_wrack",
+      "vulkaninsel": "bg_vulkaninsel",
+      "lianenpfad": "bg_lianenpfad",
+      "tempel": "bg_tempel",
+      "wasserfall": "bg_wasserfall",
+      "vulkanhoehle": "bg_vulkanhoehle",
+      "animabaum": "bg_animabaum",
+      "map5": "bg_map5",
+      "map6": "bg_map6",
+      "map7": "bg_map7"
     },
     "liveCape": "auto"
   },
@@ -1330,6 +1378,826 @@ h4{margin:12px 0 6px;font-size:15px}
         "value": 0.5,
         "name": "Überblick",
         "desc": "Konter nach Perfekt-Block machen 50 % mehr Schaden"
+      }
+    },
+    {
+      "id": "emil",
+      "name": "Emil",
+      "alias": "Der Nuss-Sprinter",
+      "title": "Emil Eichhörnchen",
+      "role": "Tempo · Energie",
+      "price": 1500,
+      "storyUnlock": "bluetenwald",
+      "element": "neutral",
+      "stats": {
+        "hp": 170,
+        "atk": 15,
+        "spd": 80,
+        "def": 4,
+        "crit": 0.12
+      },
+      "cape": {
+        "color": "#3e9e7f",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "seed",
+        "name": "Nuss-Hagel",
+        "desc": "Schießt dreimal eine Riesennuss und heilt sich danach um 10 %",
+        "mult": 1.0,
+        "heal": 0.1,
+        "color": "#c98b2c"
+      },
+      "passive": {
+        "type": "fastEnergy",
+        "value": 0.25,
+        "name": "Vorratsjäger",
+        "desc": "Superkraft-Energie lädt 25 % schneller"
+      },
+      "critter": {
+        "body": "#c8662a",
+        "belly": "#f6e0c0",
+        "tail": "bushy",
+        "ears": "pointy",
+        "scarf": "#3e9e7f"
+      }
+    },
+    {
+      "id": "bea",
+      "name": "Bea",
+      "alias": "Die Stachel-Blitz",
+      "title": "Bea Biene",
+      "role": "Fliegt · Krits",
+      "price": 1500,
+      "storyUnlock": "bienenhuegel",
+      "element": "wind",
+      "stats": {
+        "hp": 140,
+        "atk": 15,
+        "spd": 92,
+        "def": 3,
+        "crit": 0.16
+      },
+      "cape": {
+        "color": "#2f2c33",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "stripes",
+        "name": "Stachel-Sturzflug",
+        "desc": "Saust fünfmal auf den Schurken herab und blendet ihn 4 s",
+        "hits": 5,
+        "mult": 0.55,
+        "blind": 0.5,
+        "blindTime": 4,
+        "color": "#ffd35c"
+      },
+      "passive": {
+        "type": "critBoost",
+        "value": 0.15,
+        "name": "Flinker Stachel",
+        "desc": "+15 % Chance auf kritische Treffer"
+      },
+      "critter": {
+        "body": "#ffd35c",
+        "belly": "#fff1b8",
+        "stripeBelly": "#2f2c33",
+        "wings": "bee",
+        "ears": "none",
+        "crest": "#2f2c33",
+        "tail": "none"
+      },
+      "fly": true
+    },
+    {
+      "id": "fritz",
+      "name": "Fritz",
+      "alias": "Der Seerosen-Springer",
+      "title": "Fritz Frosch",
+      "role": "Ausweichen · Kontrolle",
+      "price": 1500,
+      "storyUnlock": "muehlenbach",
+      "element": "water",
+      "stats": {
+        "hp": 180,
+        "atk": 14,
+        "spd": 75,
+        "def": 4,
+        "crit": 0.1
+      },
+      "cape": {
+        "color": "#ffd35c",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "wave",
+        "name": "Seerosen-Welle",
+        "desc": "Eine Teich-Welle trifft hart, betäubt 1,5 s und gibt einen Schild",
+        "mult": 2.2,
+        "stun": 1.5,
+        "shield": 0.15,
+        "color": "#7cc84a"
+      },
+      "passive": {
+        "type": "dodge",
+        "value": 0.15,
+        "name": "Sprungkraft",
+        "desc": "Weicht 15 % der normalen Angriffe aus"
+      },
+      "critter": {
+        "body": "#5fbf4a",
+        "belly": "#d6f0b0",
+        "snout": "frog",
+        "bigEyes": true,
+        "ears": "none",
+        "tail": "none",
+        "pattern": "spots",
+        "patC": "#3a8a2a",
+        "scarf": "#ffd35c"
+      }
+    },
+    {
+      "id": "ivo",
+      "name": "Ivo",
+      "alias": "Die Stachel-Festung",
+      "title": "Ivo Igel",
+      "role": "Verteidiger · Rollangriff",
+      "price": 1500,
+      "storyUnlock": "pilzgrotte",
+      "element": "neutral",
+      "stats": {
+        "hp": 240,
+        "atk": 14,
+        "spd": 50,
+        "def": 8,
+        "crit": 0.08
+      },
+      "cape": {
+        "color": "#d9443a",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.12
+      },
+      "ulti": {
+        "id": "roll",
+        "name": "Stachel-Kugel",
+        "desc": "Rollt sich zur Stachelkugel ein, prallt 3-mal ab und bekommt einen Schild",
+        "mult": 0.95,
+        "shield": 0.2,
+        "color": "#a07a54",
+        "ballC": "#5d3a22",
+        "ballC2": "#a07a54"
+      },
+      "passive": {
+        "type": "blockArmor",
+        "value": 0.4,
+        "name": "Stachelpanzer",
+        "desc": "Normale Blocks halten 40 % mehr Schaden ab"
+      },
+      "critter": {
+        "body": "#a07a54",
+        "belly": "#f0dcc0",
+        "spikes": true,
+        "spikeC": "#5d3a22",
+        "ears": "small",
+        "tail": "none",
+        "spikesHead": true
+      }
+    },
+    {
+      "id": "lotte",
+      "name": "Lotte",
+      "alias": "Die Wolken-Wächterin",
+      "title": "Lotte Lamm",
+      "role": "Heilung · Schlaf",
+      "price": 1500,
+      "storyUnlock": "regenbogen",
+      "element": "neutral",
+      "stats": {
+        "hp": 230,
+        "atk": 12,
+        "spd": 45,
+        "def": 6,
+        "crit": 0.08
+      },
+      "cape": {
+        "color": "#ff8ad6",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "siesta",
+        "name": "Schäfchen-Wolke",
+        "desc": "Eine Wollwolke schickt den Schurken 3 s schlafen und heilt 20 %",
+        "mult": 0.9,
+        "stun": 3,
+        "heal": 0.2,
+        "color": "#e6dcff"
+      },
+      "passive": {
+        "type": "regen",
+        "value": 0.004,
+        "name": "Kuschelwolle",
+        "desc": "Regeneriert im Kampf 0,4 % HP pro Sekunde"
+      },
+      "critter": {
+        "body": "#f4f0e8",
+        "dark": "#3a3a44",
+        "fluff": "#ffffff",
+        "ears": "floppy",
+        "earC": "#3a3a44",
+        "tail": "puff",
+        "bow": "#ff8ad6"
+      }
+    },
+    {
+      "id": "sepp",
+      "name": "Sepp",
+      "alias": "Der Schatz-Taucher",
+      "title": "Sepp Seehund",
+      "role": "Münzen · Ausdauer",
+      "price": 1500,
+      "storyUnlock": "promenade",
+      "element": "ice",
+      "stats": {
+        "hp": 210,
+        "atk": 14,
+        "spd": 60,
+        "def": 6,
+        "crit": 0.1
+      },
+      "cape": {
+        "color": "#d9443a",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "coins",
+        "name": "Muschel-Schatz-Salve",
+        "desc": "8 Schatz-Geschosse, jeder Treffer bringt 2 Münzen",
+        "hits": 8,
+        "mult": 0.5,
+        "crit": 0.2,
+        "coinPerHit": 2,
+        "color": "#ffd35c"
+      },
+      "passive": {
+        "type": "blockHeal",
+        "value": 0.05,
+        "name": "Speckschicht",
+        "desc": "Jeder Perfekt-Block heilt 5 % HP"
+      },
+      "critter": {
+        "body": "#8a96a8",
+        "belly": "#d6dde6",
+        "ears": "none",
+        "whiskers": true,
+        "tail": "none",
+        "hold": "fish",
+        "scarf": "#d9443a"
+      }
+    },
+    {
+      "id": "flora",
+      "name": "Flora",
+      "alias": "Die Pinke Tänzerin",
+      "title": "Flora Flamingo",
+      "role": "Tempo · Krits",
+      "price": 1500,
+      "storyUnlock": "leuchtturm",
+      "element": "wind",
+      "stats": {
+        "hp": 150,
+        "atk": 15,
+        "spd": 90,
+        "def": 3,
+        "crit": 0.15
+      },
+      "cape": {
+        "color": "#ffd35c",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "dash",
+        "name": "Pinker Wirbelwind",
+        "desc": "Wirbelt achtmal mit Nachbildern über den Schurken",
+        "hits": 8,
+        "mult": 0.38,
+        "crit": 0.3,
+        "color": "#ff8ab0"
+      },
+      "passive": {
+        "type": "critBoost",
+        "value": 0.15,
+        "name": "Balance",
+        "desc": "+15 % Chance auf kritische Treffer"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#ff8ab0",
+        "belly": "#ffd0e0",
+        "snout": "beak",
+        "beakC": "#3a3a44",
+        "legC": "#ff6a9a",
+        "tail": "feathers",
+        "acc": "#ff6a9a",
+        "wings": "bird",
+        "wingC": "#ff6a9a",
+        "ears": "none"
+      }
+    },
+    {
+      "id": "dori",
+      "name": "Dori",
+      "alias": "Die Fontänen-Flosse",
+      "title": "Dori Delfin",
+      "role": "Heilung · Schwebt",
+      "price": 1500,
+      "storyUnlock": "riff",
+      "element": "water",
+      "stats": {
+        "hp": 170,
+        "atk": 15,
+        "spd": 85,
+        "def": 4,
+        "crit": 0.12
+      },
+      "cape": {
+        "color": "#ffd35c",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "geyser",
+        "name": "Delfin-Fontäne",
+        "desc": "Eine Fontäne schießt unter dem Schurken hoch, Dori regeneriert 25 % HP",
+        "mult": 2.1,
+        "regen": 0.25,
+        "regenTime": 5,
+        "color": "#5bc0f0"
+      },
+      "passive": {
+        "type": "dodge",
+        "value": 0.15,
+        "name": "Echolot",
+        "desc": "Weicht 15 % der normalen Angriffe aus"
+      },
+      "critter": {
+        "type": "fish",
+        "body": "#7ab8e8",
+        "belly": "#e6f4ff",
+        "finC": "#4a8ac8",
+        "scarf": "#ffd35c"
+      },
+      "fly": true
+    },
+    {
+      "id": "pino",
+      "name": "Pino",
+      "alias": "Der Eisrutscher",
+      "title": "Pino Pinguin",
+      "role": "Kontrolle · Eis",
+      "price": 1500,
+      "storyUnlock": "wrack",
+      "element": "ice",
+      "stats": {
+        "hp": 190,
+        "atk": 14,
+        "spd": 62,
+        "def": 5,
+        "crit": 0.1
+      },
+      "cape": {
+        "color": "#d9443a",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "blizzard",
+        "name": "Eisrutsche",
+        "desc": "6 Eiszapfen fallen herab, danach ist der Schurke 2 s eingefroren",
+        "hits": 6,
+        "mult": 0.6,
+        "stun": 2,
+        "color": "#9fe3ff"
+      },
+      "passive": {
+        "type": "frostTouch",
+        "value": 0.25,
+        "name": "Kalte Flossen",
+        "desc": "Normale Treffer verlangsamen mit 25 % Chance für 2 s"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#2f3a4a",
+        "belly": "#ffffff",
+        "snout": "beak",
+        "beakC": "#ff9a3d",
+        "legC": "#ff9a3d",
+        "scarf": "#d9443a",
+        "wings": "bird",
+        "wingC": "#2f3a4a",
+        "ears": "none",
+        "tail": "none"
+      }
+    },
+    {
+      "id": "theo",
+      "name": "Theo",
+      "alias": "Der Panzer-Kreisel",
+      "title": "Theo Schildkröte",
+      "role": "Verteidiger · Tank",
+      "price": 1500,
+      "storyUnlock": "vulkaninsel",
+      "element": "water",
+      "stats": {
+        "hp": 280,
+        "atk": 12,
+        "spd": 30,
+        "def": 10,
+        "crit": 0.06
+      },
+      "cape": {
+        "color": "#ffd35c",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "roll",
+        "name": "Panzer-Kreisel",
+        "desc": "Kreiselt im Panzer dreimal gegen den Schurken und bekommt einen Schild aus 30 % HP",
+        "mult": 0.95,
+        "shield": 0.3,
+        "color": "#7cc84a",
+        "ballC": "#5a8a3a",
+        "ballC2": "#8ac85a"
+      },
+      "passive": {
+        "type": "dmgTaken",
+        "value": 0.2,
+        "name": "Dicker Panzer",
+        "desc": "Nimmt 20 % weniger Schaden"
+      },
+      "critter": {
+        "body": "#7cc84a",
+        "belly": "#e9e0a0",
+        "shell": "#5a8a3a",
+        "ears": "none",
+        "tail": "none"
+      }
+    },
+    {
+      "id": "tuki",
+      "name": "Tuki",
+      "alias": "Der Regenbogen-Schnabel",
+      "title": "Tuki Tukan",
+      "role": "Fliegt · Ausweichen",
+      "price": 1500,
+      "storyUnlock": "lianenpfad",
+      "element": "wind",
+      "stats": {
+        "hp": 150,
+        "atk": 15,
+        "spd": 88,
+        "def": 3,
+        "crit": 0.15
+      },
+      "cape": {
+        "color": "#3e9e7f",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "stripes",
+        "name": "Schnabel-Sturzflug",
+        "desc": "Stürzt sich viermal mit dem Riesenschnabel herab und blendet den Schurken",
+        "hits": 4,
+        "mult": 0.7,
+        "blind": 0.5,
+        "blindTime": 4,
+        "color": "#ff8a3d"
+      },
+      "passive": {
+        "type": "dodge",
+        "value": 0.2,
+        "name": "Luftakrobat",
+        "desc": "Weicht 20 % der normalen Angriffe aus"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#2f2c33",
+        "belly": "#ffd35c",
+        "snout": "beak",
+        "bigBeak": true,
+        "beakC": "#ff8a3d",
+        "wings": "bird",
+        "wingC": "#2f2c33",
+        "legC": "#4b8fd6",
+        "ears": "none",
+        "tail": "feathers",
+        "acc": "#d9443a"
+      },
+      "fly": true
+    },
+    {
+      "id": "elli",
+      "name": "Elli",
+      "alias": "Die Rüssel-Riesin",
+      "title": "Elli Elefant",
+      "role": "Tank · Kontrolle",
+      "price": 1500,
+      "storyUnlock": "tempel",
+      "element": "water",
+      "stats": {
+        "hp": 290,
+        "atk": 14,
+        "spd": 35,
+        "def": 8,
+        "crit": 0.08
+      },
+      "cape": {
+        "color": "#ff8ad6",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "neck",
+        "name": "Rüssel-Peitsche",
+        "desc": "Der Rüssel peitscht dreimal auf den Schurken, danach ist er 1,2 s benommen",
+        "hits": 3,
+        "mult": 1.0,
+        "stun": 1.2,
+        "color": "#9aa0b0",
+        "neckC": "#9aa0b0",
+        "patchC": "#7a8090",
+        "headC": "#9aa0b0"
+      },
+      "passive": {
+        "type": "dmgTaken",
+        "value": 0.15,
+        "name": "Dickhäuter",
+        "desc": "Nimmt 15 % weniger Schaden"
+      },
+      "critter": {
+        "body": "#9aa0b0",
+        "belly": "#c9ccd6",
+        "ears": "big",
+        "inner": "#f3b7c6",
+        "snout": "trunk",
+        "tail": "thin",
+        "dark": "#5a5a6a",
+        "bow": "#ff8ad6"
+      }
+    },
+    {
+      "id": "tigo",
+      "name": "Tigo",
+      "alias": "Die Krallen-Flamme",
+      "title": "Tigo Tiger",
+      "role": "Angriff · Feuer",
+      "price": 1500,
+      "storyUnlock": "wasserfall",
+      "element": "fire",
+      "stats": {
+        "hp": 190,
+        "atk": 17,
+        "spd": 78,
+        "def": 4,
+        "crit": 0.14
+      },
+      "cape": {
+        "color": "#2f2c33",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "ember",
+        "name": "Krallen-Feuersturm",
+        "desc": "Ein Feuerwirbel trifft 5-mal und setzt den Schurken 4 s in Brand",
+        "hits": 5,
+        "mult": 0.55,
+        "burnDur": 4,
+        "burnMult": 0.5,
+        "color": "#ff6a3d"
+      },
+      "passive": {
+        "type": "burnTouch",
+        "value": 0.2,
+        "name": "Glühende Krallen",
+        "desc": "Normale Treffer setzen mit 20 % Chance in Brand"
+      },
+      "critter": {
+        "body": "#ff9a3d",
+        "belly": "#fff6ea",
+        "pattern": "stripes",
+        "patC": "#2f2c33",
+        "headStripes": true,
+        "ears": "round",
+        "tail": "ringed",
+        "ring": "#2f2c33"
+      }
+    },
+    {
+      "id": "pandy",
+      "name": "Pandy",
+      "alias": "Der Bambus-Bär",
+      "title": "Pandy Panda",
+      "role": "Heilung · Stärke",
+      "price": 1500,
+      "storyUnlock": "vulkanhoehle",
+      "element": "neutral",
+      "stats": {
+        "hp": 260,
+        "atk": 13,
+        "spd": 40,
+        "def": 7,
+        "crit": 0.08
+      },
+      "cape": {
+        "color": "#7cc84a",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "sugar",
+        "name": "Bambus-Power",
+        "desc": "Bambus-Welle: heilt 35 % HP und +30 % Angriff für 8 s",
+        "heal": 0.35,
+        "atkMult": 1.3,
+        "buffTime": 8,
+        "mult": 0.8,
+        "color": "#7cc84a"
+      },
+      "passive": {
+        "type": "regen",
+        "value": 0.005,
+        "name": "Bambus-Snack",
+        "desc": "Regeneriert im Kampf 0,5 % HP pro Sekunde"
+      },
+      "critter": {
+        "body": "#f4f4f6",
+        "dark": "#2f2c33",
+        "eyePatch": "#2f2c33",
+        "ears": "round",
+        "earC": "#2f2c33",
+        "inner": "#2f2c33",
+        "legC": "#2f2c33",
+        "armC": "#2f2c33",
+        "tail": "puff",
+        "hold": "bamboo"
+      }
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "alias": "Der König der Anima",
+      "title": "Leo Löwe",
+      "role": "Wucht · Mut",
+      "price": 1500,
+      "storyUnlock": "animabaum",
+      "element": "fire",
+      "stats": {
+        "hp": 230,
+        "atk": 17,
+        "spd": 60,
+        "def": 6,
+        "crit": 0.12
+      },
+      "cape": {
+        "color": "#d9443a",
+        "anchor": [
+          0.5,
+          0.52
+        ],
+        "flow": [
+          -0.3,
+          0.3
+        ],
+        "width": 0.17
+      },
+      "ulti": {
+        "id": "charge",
+        "name": "Königsgebrüll-Ansturm",
+        "desc": "Stürmt brüllend los: riesiger Treffer und 1,5 s Betäubung",
+        "mult": 2.6,
+        "stun": 1.5,
+        "color": "#ffb347"
+      },
+      "passive": {
+        "type": "rage",
+        "value": 0.35,
+        "name": "Königsmut",
+        "desc": "Je weniger HP, desto stärker: bis zu +35 % Schaden"
+      },
+      "critter": {
+        "body": "#e8b04b",
+        "belly": "#f6e0b0",
+        "mane": "#b8642a",
+        "ears": "round",
+        "tail": "thin",
+        "dark": "#b8642a",
+        "crown": "#ffd35c"
       }
     }
   ],
@@ -2240,6 +3108,1026 @@ h4{margin:12px 0 6px;font-size:15px}
           }
         ]
       }
+    },
+    {
+      "id": "raupe",
+      "name": "Rüpel-Raupe Rosi",
+      "title": "Fresserin des Blütenwalds",
+      "style": "verwurzelnd",
+      "element": "neutral",
+      "desc": "Ihr Seidenfaden fesselt dich: 1,5 s greifst du langsamer an.",
+      "taunt": "Mampf! Dieser Wald gehört zum Frühstück – und ihr zum Nachtisch!",
+      "sprite": "raupe",
+      "xp": 56,
+      "stats": {
+        "hp": 650,
+        "atk": 18,
+        "def": 7
+      },
+      "pattern": {
+        "interval": [
+          1.7,
+          2.5
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.05,
+        "block": 0.2,
+        "counter": 0.1,
+        "root": 1.5
+      },
+      "ulti": {
+        "name": "Seidenfaden",
+        "hits": 3,
+        "mult": 0.9,
+        "stun": 1.2,
+        "color": "#9ad84a"
+      },
+      "critter": {
+        "type": "caterpillar",
+        "body": "#9ad84a",
+        "acc": "#ff6a8a",
+        "dark": "#3a7a24"
+      },
+      "reward": {
+        "coins": [
+          66,
+          84
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "hornisse",
+      "name": "Hornissen-Horst",
+      "title": "Plagegeist des Bienenhügels",
+      "style": "giftig",
+      "element": "fire",
+      "desc": "Dreifach-Stiche, und jeder Treffer vergiftet dich 3 s.",
+      "taunt": "Bzzz! Der Honig gehört jetzt mir!",
+      "sprite": "hornisse",
+      "xp": 56,
+      "stats": {
+        "hp": 630,
+        "atk": 16,
+        "def": 6
+      },
+      "pattern": {
+        "interval": [
+          1.4,
+          2.0
+        ],
+        "windup": 0.6,
+        "combo": 3,
+        "dodge": 0.15,
+        "block": 0.1,
+        "counter": 0.1,
+        "burn": {
+          "dps": 5,
+          "dur": 3
+        }
+      },
+      "ulti": {
+        "name": "Stachelsturm",
+        "hits": 6,
+        "mult": 0.45,
+        "color": "#e8a032"
+      },
+      "critter": {
+        "body": "#e8a032",
+        "belly": "#fff1b8",
+        "stripeBelly": "#2f2c33",
+        "wings": "bee",
+        "ears": "none",
+        "crest": "#2f2c33",
+        "tail": "none",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          66,
+          84
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "kroko",
+      "name": "Krokodil Kasimir",
+      "title": "Herr des Mühlenbachs",
+      "style": "saugend",
+      "element": "water",
+      "desc": "Jeder Biss heilt ihn um 40 % des Schadens.",
+      "taunt": "Hereinspaziert! Das Wasser ist herrlich … für mich.",
+      "sprite": "kroko",
+      "xp": 58,
+      "stats": {
+        "hp": 760,
+        "atk": 20,
+        "def": 9
+      },
+      "pattern": {
+        "interval": [
+          1.9,
+          2.7
+        ],
+        "windup": 0.85,
+        "combo": 2,
+        "dodge": 0.05,
+        "block": 0.25,
+        "counter": 0.15,
+        "drain": 0.4
+      },
+      "ulti": {
+        "name": "Todesrolle",
+        "hits": 3,
+        "mult": 1.0,
+        "stun": 1.0,
+        "color": "#5a9a4a"
+      },
+      "critter": {
+        "body": "#5a9a4a",
+        "belly": "#d6e8a0",
+        "snout": "long",
+        "tail": "lizard",
+        "ears": "none",
+        "hat": "#2f2c33",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          70,
+          88
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilz",
+      "name": "Pilzgraf Plumm",
+      "title": "Herrscher der Pilzgrotte",
+      "style": "sporig",
+      "element": "neutral",
+      "desc": "Seine Sporen vernebeln dir die Sicht.",
+      "taunt": "Atmet tief ein … meine Sporen sind herrlich giftig!",
+      "sprite": "pilz",
+      "xp": 58,
+      "stats": {
+        "hp": 700,
+        "atk": 18,
+        "def": 8
+      },
+      "pattern": {
+        "interval": [
+          1.7,
+          2.5
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.08,
+        "block": 0.2,
+        "counter": 0.15,
+        "ink": 0.35
+      },
+      "ulti": {
+        "name": "Sporenwolke",
+        "hits": 4,
+        "mult": 0.7,
+        "color": "#8e5bc8"
+      },
+      "critter": {
+        "type": "mushroom",
+        "body": "#8e5bc8",
+        "dark": "#3a2a20"
+      },
+      "reward": {
+        "coins": [
+          70,
+          88
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "hirsch",
+      "name": "Donnerhirsch Thorwald",
+      "title": "Wächter der Regenbogenbrücke",
+      "style": "Endboss",
+      "element": "wind",
+      "desc": "Donnerschläge betäuben. In Phase 2 tobt ein Gewitter.",
+      "taunt": "Niemand überquert meine Brücke. Spürt die Kraft der Schatten-Anima!",
+      "sprite": "hirsch",
+      "xp": 78,
+      "stats": {
+        "hp": 880,
+        "atk": 23,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.9,
+          2.7
+        ],
+        "windup": 0.9,
+        "combo": 2,
+        "dodge": 0.1,
+        "block": 0.22,
+        "counter": 0.2
+      },
+      "ulti": {
+        "name": "Donnerschlag",
+        "hits": 3,
+        "mult": 1.1,
+        "stun": 1.6,
+        "color": "#9fb4ff"
+      },
+      "critter": {
+        "body": "#8a5a3c",
+        "belly": "#e8d0b0",
+        "antlers": true,
+        "hornC": "#e8d8c0",
+        "ears": "pointy",
+        "snout": "short",
+        "tail": "puff",
+        "cape": "#4b8fd6",
+        "mean": true,
+        "p2": {
+          "body": "#4a4a8a",
+          "belly": "#9fb4ff",
+          "eyeC": "#7cf0ff"
+        }
+      },
+      "reward": {
+        "coins": [
+          95,
+          120
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Gewittersturm",
+        "desc": "Blitze überall – schneller und härter",
+        "speed": 0.62,
+        "atkMult": 1.2,
+        "windupMult": 0.85
+      }
+    },
+    {
+      "id": "moewe",
+      "name": "Möwe Mampf",
+      "title": "Pommes-Dieb der Promenade",
+      "style": "diebisch",
+      "element": "wind",
+      "desc": "Klaut bei jedem Treffer 14 Superkraft-Energie.",
+      "taunt": "Kreisch! Deine Pommes … äh, Superkraft gehört jetzt mir!",
+      "sprite": "moewe",
+      "xp": 60,
+      "stats": {
+        "hp": 660,
+        "atk": 17,
+        "def": 6
+      },
+      "pattern": {
+        "interval": [
+          1.5,
+          2.1
+        ],
+        "windup": 0.65,
+        "combo": 2,
+        "dodge": 0.18,
+        "block": 0.1,
+        "counter": 0.1,
+        "steal": 14
+      },
+      "ulti": {
+        "name": "Sturzflug-Klau",
+        "hits": 4,
+        "mult": 0.7,
+        "color": "#9aa0ab"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#f4f4f6",
+        "belly": "#ffffff",
+        "wings": "bird",
+        "wingC": "#9aa0ab",
+        "snout": "beak",
+        "beakC": "#ffb347",
+        "legC": "#ffb347",
+        "ears": "none",
+        "tail": "feathers",
+        "acc": "#9aa0ab",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          72,
+          90
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "krabbe",
+      "name": "Krabbe Kneifinger",
+      "title": "Türsteherin am Leuchtturm",
+      "style": "gepanzert",
+      "element": "water",
+      "desc": "Blockt oft und wirft 20 % deiner Treffer zurück.",
+      "taunt": "Kneif! Hier kommt keiner vorbei!",
+      "sprite": "krabbe",
+      "xp": 62,
+      "stats": {
+        "hp": 760,
+        "atk": 19,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          1.8,
+          2.6
+        ],
+        "windup": 0.8,
+        "combo": 2,
+        "dodge": 0.05,
+        "block": 0.35,
+        "counter": 0.2,
+        "reflect": 0.2
+      },
+      "ulti": {
+        "name": "Scheren-Zange",
+        "hits": 2,
+        "mult": 1.3,
+        "stun": 1.2,
+        "color": "#e8503a"
+      },
+      "critter": {
+        "type": "crab",
+        "body": "#e8503a"
+      },
+      "reward": {
+        "coins": [
+          74,
+          92
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "hai",
+      "name": "Hai Harribert",
+      "title": "Schrecken des Korallenriffs",
+      "style": "saugend",
+      "element": "water",
+      "desc": "Doppelbisse, und jeder Biss heilt ihn.",
+      "taunt": "Frischer Fisch? Nein – frische Helden!",
+      "sprite": "hai",
+      "xp": 62,
+      "stats": {
+        "hp": 740,
+        "atk": 22,
+        "def": 8
+      },
+      "pattern": {
+        "interval": [
+          1.7,
+          2.4
+        ],
+        "windup": 0.7,
+        "combo": 2,
+        "dodge": 0.1,
+        "block": 0.15,
+        "counter": 0.2,
+        "drain": 0.35
+      },
+      "ulti": {
+        "name": "Riff-Raserei",
+        "hits": 4,
+        "mult": 0.85,
+        "color": "#5a7a9a"
+      },
+      "critter": {
+        "body": "#7a8a9a",
+        "belly": "#e6eef4",
+        "snout": "long",
+        "crest": "#5a6a7a",
+        "ears": "none",
+        "tail": "fishfin",
+        "mean": true,
+        "whiskers": false
+      },
+      "reward": {
+        "coins": [
+          76,
+          94
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "papagei",
+      "name": "Kapitän Polly",
+      "title": "Piratin des Wracks",
+      "style": "trickreich",
+      "element": "wind",
+      "desc": "Verschwindet immer wieder in Nebelbomben.",
+      "taunt": "Arrr! Polly will Gold, Polly will Kristalle!",
+      "sprite": "papagei",
+      "xp": 62,
+      "stats": {
+        "hp": 720,
+        "atk": 20,
+        "def": 8
+      },
+      "pattern": {
+        "interval": [
+          1.8,
+          2.6
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.12,
+        "block": 0.15,
+        "counter": 0.15,
+        "vanish": {
+          "every": 7,
+          "dur": 2.2,
+          "miss": 0.5
+        }
+      },
+      "ulti": {
+        "name": "Kanonen-Kreischen",
+        "hits": 3,
+        "mult": 1.0,
+        "stun": 1.0,
+        "color": "#d9443a"
+      },
+      "critter": {
+        "type": "bird",
+        "body": "#3aa84a",
+        "belly": "#ffd35c",
+        "snout": "beak",
+        "bigBeak": true,
+        "beakC": "#ffb347",
+        "hat": "#2f2c33",
+        "wings": "bird",
+        "wingC": "#d9443a",
+        "legC": "#3a3a44",
+        "ears": "none",
+        "tail": "feathers",
+        "acc": "#4b8fd6",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          76,
+          94
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "leguan",
+      "name": "Lava-Leguan Ignatius",
+      "title": "Herrscher der Vulkaninsel",
+      "style": "Endboss",
+      "element": "fire",
+      "desc": "Seine Treffer brennen. In Phase 2 glüht er vor Wut.",
+      "taunt": "Ich bade in Lava. Und ihr gleich auch!",
+      "sprite": "leguan",
+      "xp": 82,
+      "stats": {
+        "hp": 940,
+        "atk": 25,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.9,
+          2.7
+        ],
+        "windup": 0.9,
+        "combo": 2,
+        "dodge": 0.1,
+        "block": 0.22,
+        "counter": 0.2,
+        "burn": {
+          "dps": 6,
+          "dur": 3
+        }
+      },
+      "ulti": {
+        "name": "Lava-Fontäne",
+        "hits": 4,
+        "mult": 0.9,
+        "color": "#ff6a3d"
+      },
+      "critter": {
+        "body": "#c8502a",
+        "belly": "#ffb347",
+        "snout": "long",
+        "spikesHead": true,
+        "spikeC": "#ffd35c",
+        "tail": "dragon",
+        "acc": "#ffd35c",
+        "ears": "none",
+        "mean": true,
+        "p2": {
+          "body": "#8a2a1a",
+          "belly": "#ff6a3d",
+          "eyeC": "#ffd35c"
+        }
+      },
+      "reward": {
+        "coins": [
+          100,
+          125
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Glut-Wut",
+        "desc": "Er glüht – schneller und heißer",
+        "speed": 0.62,
+        "atkMult": 1.2,
+        "windupMult": 0.85
+      }
+    },
+    {
+      "id": "schlange",
+      "name": "Schlange Zischa",
+      "title": "Lauerin am Lianenpfad",
+      "style": "würgend",
+      "element": "neutral",
+      "desc": "Umschlingt dich: 2 s greifst du viel langsamer an.",
+      "taunt": "Sssso, ihr wollt in den Dschungel? Ich halte euch fessst.",
+      "sprite": "schlange",
+      "xp": 66,
+      "stats": {
+        "hp": 760,
+        "atk": 21,
+        "def": 8
+      },
+      "pattern": {
+        "interval": [
+          1.8,
+          2.6
+        ],
+        "windup": 0.8,
+        "combo": 2,
+        "dodge": 0.12,
+        "block": 0.15,
+        "counter": 0.2,
+        "root": 2
+      },
+      "ulti": {
+        "name": "Würgegriff",
+        "hits": 3,
+        "mult": 1.0,
+        "stun": 1.4,
+        "color": "#6a9a3a"
+      },
+      "critter": {
+        "type": "snake",
+        "body": "#6a9a3a",
+        "belly": "#e9e0a0"
+      },
+      "reward": {
+        "coins": [
+          80,
+          100
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "gorilla",
+      "name": "Gorilla Grummel",
+      "title": "Wächter der Tempelruine",
+      "style": "wuchtig",
+      "element": "neutral",
+      "desc": "Wenige, aber sehr harte Schläge und ein bebender Boden.",
+      "taunt": "GRUMMEL! Niemand betritt den Tempel!",
+      "sprite": "gorilla",
+      "xp": 68,
+      "stats": {
+        "hp": 860,
+        "atk": 26,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          2.2,
+          3.0
+        ],
+        "windup": 1.0,
+        "combo": 1,
+        "dodge": 0.05,
+        "block": 0.3,
+        "counter": 0.15
+      },
+      "ulti": {
+        "name": "Brustklopf-Beben",
+        "hits": 2,
+        "mult": 1.4,
+        "stun": 1.6,
+        "color": "#8a8a96"
+      },
+      "critter": {
+        "body": "#4a4a52",
+        "belly": "#8a8a96",
+        "ears": "small",
+        "snout": "flat",
+        "noseC": "#6a6a72",
+        "fat": 1.25,
+        "tail": "none",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          82,
+          102
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "jaguar",
+      "name": "Jaguar Jago",
+      "title": "Schatten des Wasserfalls",
+      "style": "unsichtbar",
+      "element": "wind",
+      "desc": "Taucht immer wieder im Dschungel unter – viele Treffer gehen ins Leere.",
+      "taunt": "Ihr seht mich nicht … aber ich sehe euch.",
+      "sprite": "jaguar",
+      "xp": 68,
+      "stats": {
+        "hp": 780,
+        "atk": 23,
+        "def": 8
+      },
+      "pattern": {
+        "interval": [
+          1.7,
+          2.5
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.15,
+        "block": 0.15,
+        "counter": 0.2,
+        "vanish": {
+          "every": 6,
+          "dur": 2.5,
+          "miss": 0.6
+        }
+      },
+      "ulti": {
+        "name": "Pranken-Wirbel",
+        "hits": 4,
+        "mult": 0.85,
+        "color": "#e8b04b"
+      },
+      "critter": {
+        "body": "#e8b04b",
+        "belly": "#fff1d0",
+        "pattern": "spots",
+        "patC": "#5a3a22",
+        "ears": "round",
+        "tail": "thin",
+        "dark": "#5a3a22",
+        "mean": true
+      },
+      "reward": {
+        "coins": [
+          82,
+          102
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "salamander",
+      "name": "Feuersalamander Salvo",
+      "title": "Glut der Vulkanhöhle",
+      "style": "brennend",
+      "element": "fire",
+      "desc": "Jeder Treffer setzt dich in Brand.",
+      "taunt": "Hier unten ist es gemütlich warm. Für mich jedenfalls!",
+      "sprite": "salamander",
+      "xp": 70,
+      "stats": {
+        "hp": 800,
+        "atk": 23,
+        "def": 9
+      },
+      "pattern": {
+        "interval": [
+          1.8,
+          2.6
+        ],
+        "windup": 0.8,
+        "combo": 2,
+        "dodge": 0.1,
+        "block": 0.2,
+        "counter": 0.2,
+        "burn": {
+          "dps": 6,
+          "dur": 3
+        }
+      },
+      "ulti": {
+        "name": "Flammenschwanz",
+        "hits": 4,
+        "mult": 0.85,
+        "color": "#ffd35c"
+      },
+      "critter": {
+        "body": "#2f2c33",
+        "belly": "#5a5a6a",
+        "pattern": "spots",
+        "patC": "#ffd35c",
+        "snout": "short",
+        "tail": "lizard",
+        "ears": "none",
+        "mean": true,
+        "eyeC": "#ffd35c"
+      },
+      "reward": {
+        "coins": [
+          84,
+          104
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "drache",
+      "name": "Schattendrache Umbra",
+      "title": "Herr der Schatten-Anima",
+      "style": "Endboss",
+      "element": "neutral",
+      "desc": "Schattenfeuer betäubt, jeder Treffer saugt Kraft – und in Phase 2 wird alles finster.",
+      "taunt": "Die Anima der ganzen Welt gehört MIR. Ihr seid nur ein Funke!",
+      "sprite": "drache",
+      "xp": 95,
+      "stats": {
+        "hp": 1000,
+        "atk": 26,
+        "def": 11
+      },
+      "pattern": {
+        "interval": [
+          1.9,
+          2.7
+        ],
+        "windup": 0.9,
+        "combo": 2,
+        "dodge": 0.12,
+        "block": 0.22,
+        "counter": 0.22,
+        "drain": 0.25
+      },
+      "ulti": {
+        "name": "Schattenfeuer",
+        "hits": 4,
+        "mult": 1.0,
+        "stun": 1.2,
+        "color": "#b48cff"
+      },
+      "critter": {
+        "body": "#3a2a5a",
+        "belly": "#7b5ab0",
+        "horns": true,
+        "hornC": "#e8d8c0",
+        "wings": "bat",
+        "wingC": "#2a1a40",
+        "tail": "dragon",
+        "acc": "#b48cff",
+        "spikesHead": true,
+        "spikeC": "#b48cff",
+        "ears": "none",
+        "snout": "long",
+        "mean": true,
+        "eyeC": "#7cf0c8",
+        "p2": {
+          "body": "#1a1030",
+          "belly": "#5a3a90"
+        }
+      },
+      "reward": {
+        "coins": [
+          120,
+          150
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.3
+          },
+          {
+            "item": "cape",
+            "chance": 0.12
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Ewige Schatten",
+        "desc": "Alles wird finster – nur Held und Drache leuchten",
+        "speed": 0.62,
+        "atkMult": 1.22,
+        "windupMult": 0.85,
+        "dark": true
+      }
     }
   ],
   "items": [
@@ -3106,6 +4994,27 @@ h4{margin:12px 0 6px;font-size:15px}
       "desc": "Schließe Kapitel 4 der Story ab",
       "icon": "hero",
       "color": "#9fb4ff"
+    },
+    {
+      "id": "st_story5",
+      "name": "Frühlingsbote",
+      "desc": "Schließe Kapitel 5 ab",
+      "icon": "hero",
+      "color": "#7cc84a"
+    },
+    {
+      "id": "st_story6",
+      "name": "Sommerheld",
+      "desc": "Schließe Kapitel 6 ab",
+      "icon": "hero",
+      "color": "#4bb0d8"
+    },
+    {
+      "id": "st_story7",
+      "name": "Legende der Anima",
+      "desc": "Schließe Kapitel 7 ab",
+      "icon": "hero",
+      "color": "#7cf0c8"
     }
   ],
   "revenge": {
@@ -3577,6 +5486,507 @@ h4{margin:12px 0 6px;font-size:15px}
         ],
         "par": 70,
         "chapter": 4
+      },
+      {
+        "id": "bluetenwald",
+        "name": "Blütenwald",
+        "desc": "Rüpel-Raupe Rosi frisst den ganzen Frühling kahl.",
+        "rival": "raupe",
+        "bg": "bluetenwald",
+        "pos": [
+          0.1,
+          0.45
+        ],
+        "par": 55,
+        "chapter": 5,
+        "scene": {
+          "sky": [
+            "#9fd8f5",
+            "#cdeefa",
+            "#fff6d8"
+          ],
+          "sun": [
+            1350,
+            140
+          ],
+          "clouds": 1,
+          "back": [
+            [
+              "trees",
+              "#7cc84a"
+            ],
+            [
+              "blossoms"
+            ]
+          ],
+          "front": [
+            [
+              "flowers"
+            ]
+          ],
+          "ground": "grass",
+          "seed": "bw"
+        }
+      },
+      {
+        "id": "bienenhuegel",
+        "name": "Bienenhügel",
+        "desc": "Hornissen-Horst überfällt den Bienenstock.",
+        "rival": "hornisse",
+        "bg": "bienenhuegel",
+        "pos": [
+          0.3,
+          0.27
+        ],
+        "par": 55,
+        "chapter": 5,
+        "scene": {
+          "sky": [
+            "#9fd8f5",
+            "#cdeefa",
+            "#fff6d8"
+          ],
+          "sun": [
+            300,
+            130
+          ],
+          "clouds": 1,
+          "back": [
+            [
+              "trees",
+              "#5fa83a"
+            ],
+            [
+              "hive"
+            ]
+          ],
+          "front": [
+            [
+              "flowers"
+            ]
+          ],
+          "ground": "grass",
+          "seed": "bh"
+        }
+      },
+      {
+        "id": "muehlenbach",
+        "name": "Mühlenbach",
+        "desc": "Krokodil Kasimir lauert unter der alten Mühle.",
+        "rival": "kroko",
+        "bg": "muehlenbach",
+        "pos": [
+          0.5,
+          0.45
+        ],
+        "par": 60,
+        "chapter": 5,
+        "scene": {
+          "sky": [
+            "#9fd8f5",
+            "#cdeefa",
+            "#fff6d8"
+          ],
+          "clouds": 1,
+          "back": [
+            [
+              "trees",
+              "#4a9a3a"
+            ],
+            [
+              "mill"
+            ],
+            [
+              "river"
+            ]
+          ],
+          "ground": "grass",
+          "seed": "mb"
+        }
+      },
+      {
+        "id": "pilzgrotte",
+        "name": "Pilzgrotte",
+        "desc": "Pilzgraf Plumm vernebelt die Grotte mit Sporen.",
+        "rival": "pilz",
+        "bg": "pilzgrotte",
+        "pos": [
+          0.7,
+          0.27
+        ],
+        "par": 60,
+        "chapter": 5,
+        "scene": {
+          "sky": [
+            "#2a1a40",
+            "#4a3a6a",
+            "#7a5a8a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "mushrooms"
+            ],
+            [
+              "glow"
+            ]
+          ],
+          "ground": "dark",
+          "seed": "pg"
+        }
+      },
+      {
+        "id": "regenbogen",
+        "name": "Regenbogenbrücke",
+        "desc": "Donnerhirsch Thorwald bewacht die Brücke – voller Schatten-Anima.",
+        "rival": "hirsch",
+        "bg": "regenbogen",
+        "pos": [
+          0.9,
+          0.45
+        ],
+        "par": 70,
+        "chapter": 5,
+        "scene": {
+          "sky": [
+            "#9fd8f5",
+            "#cdeefa",
+            "#fff6d8"
+          ],
+          "rainbow": 1,
+          "clouds": 1,
+          "back": [
+            [
+              "bridge"
+            ]
+          ],
+          "front": [
+            [
+              "flowers"
+            ]
+          ],
+          "ground": "grass",
+          "seed": "rb"
+        }
+      },
+      {
+        "id": "promenade",
+        "name": "Strandpromenade",
+        "desc": "Möwe Mampf klaut allen die Pommes – und die Superkraft.",
+        "rival": "moewe",
+        "bg": "promenade",
+        "pos": [
+          0.1,
+          0.45
+        ],
+        "par": 60,
+        "chapter": 6,
+        "scene": {
+          "sky": [
+            "#4bb0d8",
+            "#9fd8f5",
+            "#fff6d8"
+          ],
+          "sun": [
+            1300,
+            130
+          ],
+          "sea": 430,
+          "back": [
+            [
+              "palms"
+            ]
+          ],
+          "ground": "sand",
+          "seed": "pr"
+        }
+      },
+      {
+        "id": "leuchtturm",
+        "name": "Leuchtturm",
+        "desc": "Krabbe Kneifinger lässt niemanden zum Leuchtturm.",
+        "rival": "krabbe",
+        "bg": "leuchtturm",
+        "pos": [
+          0.3,
+          0.27
+        ],
+        "par": 60,
+        "chapter": 6,
+        "scene": {
+          "sky": [
+            "#ff9a6a",
+            "#ffc28a",
+            "#ffe8c0"
+          ],
+          "sun": [
+            400,
+            300
+          ],
+          "sea": 420,
+          "back": [
+            [
+              "lighthouse"
+            ],
+            [
+              "rocks"
+            ]
+          ],
+          "ground": "sand",
+          "seed": "lt"
+        }
+      },
+      {
+        "id": "riff",
+        "name": "Korallenriff",
+        "desc": "Hai Harribert jagt im Riff nach dem Meeres-Kristall.",
+        "rival": "hai",
+        "bg": "riff",
+        "pos": [
+          0.5,
+          0.45
+        ],
+        "par": 60,
+        "chapter": 6,
+        "scene": {
+          "sky": [
+            "#1a5a8a",
+            "#2a7ab0",
+            "#4ba8d8"
+          ],
+          "back": [
+            [
+              "coral"
+            ],
+            [
+              "bubbles"
+            ]
+          ],
+          "ground": "sand",
+          "seed": "rf"
+        }
+      },
+      {
+        "id": "wrack",
+        "name": "Piratenwrack",
+        "desc": "Kapitän Polly hat das Wrack besetzt.",
+        "rival": "papagei",
+        "bg": "wrack",
+        "pos": [
+          0.7,
+          0.27
+        ],
+        "par": 65,
+        "chapter": 6,
+        "scene": {
+          "sky": [
+            "#4bb0d8",
+            "#9fd8f5",
+            "#fff6d8"
+          ],
+          "sea": 440,
+          "back": [
+            [
+              "wreck"
+            ]
+          ],
+          "front": [
+            [
+              "rocks"
+            ]
+          ],
+          "ground": "sand",
+          "seed": "wr"
+        }
+      },
+      {
+        "id": "vulkaninsel",
+        "name": "Vulkaninsel",
+        "desc": "Lava-Leguan Ignatius bringt den Vulkan zum Brodeln.",
+        "rival": "leguan",
+        "bg": "vulkaninsel",
+        "pos": [
+          0.9,
+          0.45
+        ],
+        "par": 75,
+        "chapter": 6,
+        "scene": {
+          "sky": [
+            "#5a2a2a",
+            "#a04a3a",
+            "#ffb36a"
+          ],
+          "volcano": 1,
+          "back": [
+            [
+              "palms"
+            ]
+          ],
+          "front": [
+            [
+              "lava"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "vi"
+        }
+      },
+      {
+        "id": "lianenpfad",
+        "name": "Lianenpfad",
+        "desc": "Schlange Zischa lauert zwischen den Lianen.",
+        "rival": "schlange",
+        "bg": "lianenpfad",
+        "pos": [
+          0.1,
+          0.45
+        ],
+        "par": 65,
+        "chapter": 7,
+        "scene": {
+          "sky": [
+            "#2a6a4a",
+            "#4a9a6a",
+            "#a8d8a0"
+          ],
+          "back": [
+            [
+              "trees",
+              "#2a7a3a"
+            ],
+            [
+              "vines"
+            ]
+          ],
+          "ground": "jungle",
+          "seed": "lp"
+        }
+      },
+      {
+        "id": "tempel",
+        "name": "Tempelruine",
+        "desc": "Gorilla Grummel bewacht den alten Anima-Tempel.",
+        "rival": "gorilla",
+        "bg": "tempel",
+        "pos": [
+          0.3,
+          0.27
+        ],
+        "par": 65,
+        "chapter": 7,
+        "scene": {
+          "sky": [
+            "#2a6a4a",
+            "#4a9a6a",
+            "#a8d8a0"
+          ],
+          "back": [
+            [
+              "temple"
+            ],
+            [
+              "vines"
+            ]
+          ],
+          "ground": "jungle",
+          "seed": "tp"
+        }
+      },
+      {
+        "id": "wasserfall",
+        "name": "Wasserfall",
+        "desc": "Jaguar Jago verschwindet im Sprühnebel.",
+        "rival": "jaguar",
+        "bg": "wasserfall",
+        "pos": [
+          0.5,
+          0.45
+        ],
+        "par": 65,
+        "chapter": 7,
+        "scene": {
+          "sky": [
+            "#2a6a4a",
+            "#4a9a6a",
+            "#a8d8a0"
+          ],
+          "back": [
+            [
+              "trees",
+              "#2a7a3a"
+            ],
+            [
+              "waterfall"
+            ]
+          ],
+          "ground": "jungle",
+          "seed": "wf"
+        }
+      },
+      {
+        "id": "vulkanhoehle",
+        "name": "Vulkanhöhle",
+        "desc": "Feuersalamander Salvo hütet die Glut der Höhle.",
+        "rival": "salamander",
+        "bg": "vulkanhoehle",
+        "pos": [
+          0.7,
+          0.27
+        ],
+        "par": 70,
+        "chapter": 7,
+        "scene": {
+          "sky": [
+            "#2a1010",
+            "#5a2020",
+            "#a04020"
+          ],
+          "back": [
+            [
+              "cave"
+            ]
+          ],
+          "front": [
+            [
+              "lava"
+            ]
+          ],
+          "ground": "stone",
+          "seed": "vh"
+        }
+      },
+      {
+        "id": "animabaum",
+        "name": "Anima-Baum",
+        "desc": "Am Herz des Dschungels wartet Schattendrache Umbra.",
+        "rival": "drache",
+        "bg": "animabaum",
+        "pos": [
+          0.9,
+          0.45
+        ],
+        "par": 80,
+        "chapter": 7,
+        "scene": {
+          "sky": [
+            "#1a1a40",
+            "#2a3a6a",
+            "#4a7a8a"
+          ],
+          "stars": 1,
+          "back": [
+            [
+              "animaTree"
+            ],
+            [
+              "glow",
+              "rgba(124,240,200,.9)"
+            ]
+          ],
+          "ground": "jungle",
+          "seed": "ab"
+        }
       }
     ],
     "chapters": [
@@ -3603,6 +6013,37 @@ h4{margin:12px 0 6px;font-size:15px}
         "name": "Kapitel 4",
         "title": "Die Anima-Kristalle",
         "bg": "map4"
+      },
+      {
+        "id": 5,
+        "name": "Kapitel 5",
+        "title": "Frühlingserwachen",
+        "bg": "map5",
+        "tint": "rgba(120,220,120,.18)",
+        "decor": [
+          "blossoms"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Kapitel 6",
+        "title": "Sommer am Meer",
+        "bg": "map6",
+        "tint": "rgba(80,170,230,.25)",
+        "decor": [
+          "bubbles"
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Kapitel 7",
+        "title": "Dschungel der Anima",
+        "bg": "map7",
+        "tint": "rgba(30,90,50,.38)",
+        "decor": [
+          "vines",
+          "glow"
+        ]
       }
     ]
   },
@@ -3807,17 +6248,38 @@ h4{margin:12px 0 6px;font-size:15px}
       "after:hafen": "otto",
       "after:ubahn": "mira",
       "after:eispalast": "fuchsia",
-      "after:freibad": "erhard"
+      "after:freibad": "erhard",
+      "after:bluetenwald": "emil",
+      "after:bienenhuegel": "bea",
+      "after:muehlenbach": "fritz",
+      "after:pilzgrotte": "ivo",
+      "after:regenbogen": "lotte",
+      "after:promenade": "sepp",
+      "after:leuchtturm": "flora",
+      "after:riff": "dori",
+      "after:wrack": "pino",
+      "after:vulkaninsel": "theo",
+      "after:lianenpfad": "tuki",
+      "after:tempel": "elli",
+      "after:wasserfall": "tigo",
+      "after:vulkanhoehle": "pandy",
+      "after:animabaum": "leo"
     },
     "chapterStart": {
       "after:markt": 2,
       "after:eispalast": 3,
-      "after:rathaus": 4
+      "after:rathaus": 4,
+      "after:sternwarte": 5,
+      "after:regenbogen": 6,
+      "after:vulkaninsel": 7
     },
     "endStamp": {
       "after:eispalast": "st_story2",
       "after:rathaus": "st_story3",
-      "after:sternwarte": "st_story4"
+      "after:sternwarte": "st_story4",
+      "after:regenbogen": "st_story5",
+      "after:vulkaninsel": "st_story6",
+      "after:animabaum": "st_story7"
     },
     "scenes": {
       "before:park": {
@@ -4322,7 +6784,465 @@ h4{margin:12px 0 6px;font-size:15px}
           },
           {
             "who": "narrator",
-            "text": "Ende von Kapitel 4 – die Geschichte von TaleOfAnima geht weiter …"
+            "text": "Doch Nimbus flüstert noch: „Ich war nicht der Einzige … aus dem fernen Dschungel ruft eine Schatten-Anima.“ Kapitel 5 ist frei!"
+          }
+        ]
+      },
+      "before:bluetenwald": {
+        "title": "Kapitel 5 · Frühlingserwachen",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Der Schnee schmilzt, die Stadt blüht auf. Doch in manchen Tieren glimmt eine dunkle Kraft: Schatten-Anima."
+          },
+          {
+            "who": "hero",
+            "text": "Der Blütenwald ist ja kahl gefressen!"
+          },
+          {
+            "who": "raupe",
+            "text": "Mampf! Der Frühling schmeckt soooo gut. Und ihr seid der Nachtisch!"
+          }
+        ]
+      },
+      "after:bluetenwald": {
+        "lines": [
+          {
+            "who": "raupe",
+            "text": "Uff … mir ist schlecht. Dieser dunkle Kristall hat mich so hungrig gemacht."
+          },
+          {
+            "who": "emil",
+            "text": "Danke! Ich bin Emil. Rosi hat meinen ganzen Nussvorrat gefressen – ich helfe euch!"
+          },
+          {
+            "who": "narrator",
+            "text": "Emil tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:bienenhuegel": {
+        "lines": [
+          {
+            "who": "hornisse",
+            "text": "Bzzz! Der Honig gehört jetzt mir – und euer Stich gleich auch!"
+          },
+          {
+            "who": "narrator",
+            "text": "Vorsicht: Seine Stiche vergiften dich für kurze Zeit."
+          }
+        ]
+      },
+      "after:bienenhuegel": {
+        "lines": [
+          {
+            "who": "bea",
+            "text": "Summ-summ-danke! Ich bin Bea. Horst hatte auch so einen dunklen Kristall."
+          },
+          {
+            "who": "bea",
+            "text": "Ich fliege mit euch – von oben sehe ich jeden Schurken!"
+          },
+          {
+            "who": "narrator",
+            "text": "Bea tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+          }
+        ]
+      },
+      "before:muehlenbach": {
+        "lines": [
+          {
+            "who": "kroko",
+            "text": "Hereinspaziert! Das Wasser ist herrlich … für mich jedenfalls."
+          },
+          {
+            "who": "hero",
+            "text": "Gut blocken – jeder Biss heilt ihn!"
+          }
+        ]
+      },
+      "after:muehlenbach": {
+        "lines": [
+          {
+            "who": "kroko",
+            "text": "Schon gut, schon gut. Die Mühle dreht sich wieder."
+          },
+          {
+            "who": "fritz",
+            "text": "Quak! Ich bin Fritz. Kasimir hat meinen Teich besetzt. Ich spring mit euch mit!"
+          },
+          {
+            "who": "narrator",
+            "text": "Fritz tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:pilzgrotte": {
+        "lines": [
+          {
+            "who": "pilz",
+            "text": "Atmet tief ein … meine Sporen sind herrlich giftig!"
+          },
+          {
+            "who": "narrator",
+            "text": "Achtung: Die Sporen vernebeln dir die Sicht."
+          }
+        ]
+      },
+      "after:pilzgrotte": {
+        "lines": [
+          {
+            "who": "ivo",
+            "text": "Huch! Ich bin Ivo. Ich hab mich vor Plumm in der Grotte eingerollt."
+          },
+          {
+            "who": "ivo",
+            "text": "Ein Stachel-Igel kann euch sicher gebrauchen!"
+          },
+          {
+            "who": "narrator",
+            "text": "Ivo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:regenbogen": {
+        "lines": [
+          {
+            "who": "hirsch",
+            "text": "Niemand überquert meine Brücke. Spürt die Kraft der Schatten-Anima!"
+          },
+          {
+            "who": "hero",
+            "text": "Die Kraft gehört nicht dir, Thorwald. Wir holen sie zurück!"
+          }
+        ]
+      },
+      "after:regenbogen": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "hirsch",
+            "text": "Der Donner … verstummt. Ich war nicht ich selbst."
+          },
+          {
+            "who": "hirsch",
+            "text": "Die dunklen Kristalle kamen übers Meer. Sucht an der Küste!"
+          },
+          {
+            "who": "lotte",
+            "text": "Mäh! Ich bin Lotte. Ich hab mich unter der Brücke versteckt. Ich komme mit – mit Kuschelwolle!"
+          },
+          {
+            "who": "narrator",
+            "text": "Lotte tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+          },
+          {
+            "who": "narrator",
+            "text": "Ende von Kapitel 5. Die Spur führt ans Meer – Kapitel 6 ist frei!"
+          }
+        ]
+      },
+      "before:promenade": {
+        "title": "Kapitel 6 · Sommer am Meer",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Sommer an der Küste. Doch die Möwen sind seltsam gierig geworden …"
+          },
+          {
+            "who": "moewe",
+            "text": "Kreisch! Deine Pommes … äh, deine Superkraft gehört jetzt mir!"
+          }
+        ]
+      },
+      "after:promenade": {
+        "lines": [
+          {
+            "who": "moewe",
+            "text": "Kreisch … ich wollte doch nur ein paar Pommes."
+          },
+          {
+            "who": "sepp",
+            "text": "Servus! Ich bin Sepp. Mampf hat meinen Muschelschatz geklaut. Ich tauch mit euch!"
+          },
+          {
+            "who": "narrator",
+            "text": "Sepp tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:leuchtturm": {
+        "lines": [
+          {
+            "who": "krabbe",
+            "text": "Kneif! Hier kommt keiner vorbei!"
+          },
+          {
+            "who": "narrator",
+            "text": "Achtung: Ihr Panzer wirft manche Treffer zurück."
+          }
+        ]
+      },
+      "after:leuchtturm": {
+        "lines": [
+          {
+            "who": "krabbe",
+            "text": "Na gut, das Licht darf wieder leuchten."
+          },
+          {
+            "who": "flora",
+            "text": "Wie elegant ihr gekämpft habt! Ich bin Flora. Ich tanze mit euch – pink und schnell!"
+          },
+          {
+            "who": "narrator",
+            "text": "Flora tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+          }
+        ]
+      },
+      "before:riff": {
+        "lines": [
+          {
+            "who": "hai",
+            "text": "Frischer Fisch? Nein – frische Helden!"
+          },
+          {
+            "who": "hero",
+            "text": "Gut blocken, jeder Biss heilt ihn!"
+          }
+        ]
+      },
+      "after:riff": {
+        "lines": [
+          {
+            "who": "hai",
+            "text": "Blubb … ich hab nur einen dunklen Kristall verschluckt."
+          },
+          {
+            "who": "dori",
+            "text": "Hallo! Ich bin Dori. Das Riff ist wieder frei – ich schwimm mit euch!"
+          },
+          {
+            "who": "narrator",
+            "text": "Dori tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+          }
+        ]
+      },
+      "before:wrack": {
+        "lines": [
+          {
+            "who": "papagei",
+            "text": "Arrr! Polly will Gold, Polly will Kristalle!"
+          },
+          {
+            "who": "narrator",
+            "text": "Vorsicht: Kapitän Polly verschwindet in Nebelbomben."
+          }
+        ]
+      },
+      "after:wrack": {
+        "lines": [
+          {
+            "who": "papagei",
+            "text": "Arrr … Polly gibt auf. Die Kristalle kamen von der Vulkaninsel!"
+          },
+          {
+            "who": "pino",
+            "text": "Watschel-watschel! Ich bin Pino, Polly hat mich als Schiffskoch gefangen. Ich komme mit!"
+          },
+          {
+            "who": "narrator",
+            "text": "Pino tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:vulkaninsel": {
+        "lines": [
+          {
+            "who": "leguan",
+            "text": "Ich bade in Lava. Und ihr gleich auch!"
+          },
+          {
+            "who": "hero",
+            "text": "Dann bringen wir eben eine Abkühlung mit!"
+          }
+        ]
+      },
+      "after:vulkaninsel": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "leguan",
+            "text": "Die Glut … erlischt. Der Drache im Dschungel hat mir die Kristalle gegeben."
+          },
+          {
+            "who": "theo",
+            "text": "Langsam, aber sicher: Ich bin Theo. 200 Jahre hab ich auf Helden wie euch gewartet!"
+          },
+          {
+            "who": "narrator",
+            "text": "Theo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          },
+          {
+            "who": "narrator",
+            "text": "Ende von Kapitel 6. Die letzte Spur führt in den Dschungel – Kapitel 7 ist frei!"
+          }
+        ]
+      },
+      "before:lianenpfad": {
+        "title": "Kapitel 7 · Dschungel der Anima",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Tief im Dschungel steht der Anima-Baum – die Quelle aller Tierkraft. Er ist von Schatten umhüllt."
+          },
+          {
+            "who": "schlange",
+            "text": "Sssso, ihr wollt in den Dschungel? Ich halte euch fessst."
+          }
+        ]
+      },
+      "after:lianenpfad": {
+        "lines": [
+          {
+            "who": "schlange",
+            "text": "Sssschon gut … ich lass euch durch."
+          },
+          {
+            "who": "tuki",
+            "text": "Krah! Ich bin Tuki. Mit meinem Schnabel finde ich jeden Weg durch den Dschungel!"
+          },
+          {
+            "who": "narrator",
+            "text": "Tuki tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:tempel": {
+        "lines": [
+          {
+            "who": "gorilla",
+            "text": "GRUMMEL! Niemand betritt den Tempel!"
+          },
+          {
+            "who": "narrator",
+            "text": "Vorsicht: Seine Schläge sind selten, aber gewaltig. Gut blocken!"
+          }
+        ]
+      },
+      "after:tempel": {
+        "lines": [
+          {
+            "who": "gorilla",
+            "text": "Grummel … ihr seid stark. Der Tempel gehört euch."
+          },
+          {
+            "who": "elli",
+            "text": "Törööö! Ich bin Elli. Ich habe den Tempel bewacht, bis Grummel kam. Ich vergesse nie einen Freund!"
+          },
+          {
+            "who": "narrator",
+            "text": "Elli tritt der Kiosk-Liga bei! Du findest sie unter „Helden“."
+          }
+        ]
+      },
+      "before:wasserfall": {
+        "lines": [
+          {
+            "who": "jaguar",
+            "text": "Ihr seht mich nicht … aber ich sehe euch."
+          },
+          {
+            "who": "narrator",
+            "text": "Achtung: Jago taucht immer wieder unter – viele Treffer gehen ins Leere."
+          }
+        ]
+      },
+      "after:wasserfall": {
+        "lines": [
+          {
+            "who": "jaguar",
+            "text": "Gut gejagt. Ich verschwinde."
+          },
+          {
+            "who": "tigo",
+            "text": "Grrr-oar! Ich bin Tigo. Ich wollte Jago schon lange mal zeigen, wer hier der Schnellste ist!"
+          },
+          {
+            "who": "narrator",
+            "text": "Tigo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:vulkanhoehle": {
+        "lines": [
+          {
+            "who": "salamander",
+            "text": "Hier unten ist es gemütlich warm. Für mich jedenfalls!"
+          },
+          {
+            "who": "hero",
+            "text": "Schnell durch – der Anima-Baum ist ganz nah!"
+          }
+        ]
+      },
+      "after:vulkanhoehle": {
+        "lines": [
+          {
+            "who": "salamander",
+            "text": "Zisch … ihr seid zäher als Lava."
+          },
+          {
+            "who": "pandy",
+            "text": "Mampf-mampf … oh, Hallo! Ich bin Pandy. Ich hab hier nur Bambus gesnackt. Darf ich mit?"
+          },
+          {
+            "who": "narrator",
+            "text": "Pandy tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          }
+        ]
+      },
+      "before:animabaum": {
+        "lines": [
+          {
+            "who": "drache",
+            "text": "Die Anima der ganzen Welt gehört MIR. Ihr seid nur ein Funke!"
+          },
+          {
+            "who": "fuchsia",
+            "text": "Ein Funke kann ein Feuer entfachen, Umbra."
+          },
+          {
+            "who": "hero",
+            "text": "Kiosk-Liga – alle zusammen!"
+          }
+        ]
+      },
+      "after:animabaum": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "drache",
+            "text": "Die Schatten … weichen. Ich … ich wollte nur, dass die Anima mir gehorcht."
+          },
+          {
+            "who": "leo",
+            "text": "Anima gehorcht niemandem. Sie wächst, wenn man sie teilt. Ich bin Leo, Hüter dieses Baumes."
+          },
+          {
+            "who": "leo",
+            "text": "Ihr habt bewiesen, was echte Helden ausmacht. Ich schließe mich euch an."
+          },
+          {
+            "who": "narrator",
+            "text": "Leo tritt der Kiosk-Liga bei! Du findest ihn unter „Helden“."
+          },
+          {
+            "who": "narrator",
+            "text": "Der Anima-Baum erstrahlt. Alle Tiere spüren ihre Kraft zurückkehren."
+          },
+          {
+            "who": "narrator",
+            "text": "Ende von Kapitel 7 – das große Finale von TaleOfAnima! Danke fürs Spielen, Held."
           }
         ]
       }
@@ -5660,6 +8580,7 @@ const HERO_FX = {
     back(g, t) { const sw = Math.sin(t * 1.8) * 28, sw2 = Math.cos(t * 1.3) * 18; const pts = bez3([214, 410], [60, 440], [40 + sw2, 230], [150 + sw, 70], 19); ringTail(g, pts, '#f4f4f6', '#2f2c33', 22, 15); }
   }
 };
+CFG.heroes.forEach(d => { if (d.critter) HERO_FX[d.id] = critterFx(d.critter); });
 function fxLayer(ctx, id, which, size, foot, t, st) { const f = HERO_FX[id] && HERO_FX[id][which]; if (!f || (SPR['h_' + id] && SPR['h_' + id].png)) return; ctx.save(); ctx.translate(-size / 2, -size * 0.55 + foot); ctx.scale(size / 512, size / 512); f(ctx, t, st || {}); ctx.restore(); }
 const BAKE = {};
 function heroBake(id) { if (BAKE[id]) return BAKE[id]; const c = mkCanvas(512, 512), g = c.getContext('2d'); const f = HERO_FX[id] || {}, png = SPR['h_' + id].png; if (f.back && !png) f.back(g, 0.4, {}); g.drawImage(SPR['h_' + id].img, 0, 0, 512, 512); if (f.front && !png) f.front(g, 0.4, {}); return (BAKE[id] = c); }
@@ -5822,6 +8743,170 @@ function drawMap4Bg(g) {
   const r = seeded('m4'); for (let i = 0; i < 18; i++) { const x = r() * 1600, y = r() * 900; g.save(); g.globalAlpha = 0.35; sh(g, '#e6f7ff', E(x, y, 30, 30), 0); g.restore(); sh(g, '#9fe3ff', POLY(x, y - 22, x + 10, y, x, y + 12, x - 10, y), 3); }
   sh(g, '#fff6d8', E(1400, 140, 70, 70), 6);
 }
+/* ---------- Figuren-Baukasten (Kapitel 5–7) ---------- */
+function mixC(a, b, t) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const r = Math.round(((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t), gg = Math.round(((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t), bl = Math.round((pa & 255) * (1 - t) + (pb & 255) * t); return '#' + ((1 << 24) + (r << 16) + (gg << 8) + bl).toString(16).slice(1); }
+function critterTail(g, P, t) {
+  const c = P.body, d = P.dark || '#3a2a20', sw = Math.sin(t * 2.2) * 12, tt = P.tail;
+  if (!tt || tt === 'none') return;
+  if (tt === 'fluffy') { sh(g, c, cc => { cc.moveTo(220, 420); cc.bezierCurveTo(120 + sw, 440, 70 + sw, 330, 110 + sw * 1.5, 220); cc.bezierCurveTo(150 + sw, 250, 190, 330, 236, 380); cc.closePath(); }, 8); sh(g, P.tip || P.belly || '#fff6ea', E(112 + sw * 1.5, 236, 26, 30, -0.3), 0); return; }
+  if (tt === 'thin' || tt === 'lizard' || tt === 'dragon') { const w = tt === 'thin' ? 12 : 34; g.beginPath(); g.moveTo(214, 410); g.bezierCurveTo(140, 450, 90 + sw, 420, 70 + sw * 1.4, 340); g.lineCap = 'round'; g.lineWidth = w + 12; g.strokeStyle = OUT; g.stroke(); g.lineWidth = w; g.strokeStyle = c; g.stroke();
+    if (tt === 'thin') sh(g, d, E(70 + sw * 1.4, 336, 14, 18), 4); if (tt === 'dragon') sh(g, P.acc || '#d9443a', POLY(50 + sw * 1.4, 330, 70 + sw * 1.4, 290, 92 + sw * 1.4, 334), 5); return; }
+  if (tt === 'ringed' || tt === 'striped') { const pts = bez3([214, 410], [80, 440], [60 + sw, 260], [140 + sw * 1.5, 160], 14); ringTail(g, pts, c, tt === 'ringed' ? (P.ring || '#2f2c33') : d, 22, 14); return; }
+  if (tt === 'puff') { sh(g, P.belly || '#fff', E(196 + sw * 0.3, 380, 28, 26), 6); return; }
+  if (tt === 'curl') { g.beginPath(); g.arc(196, 372, 22 + sw * 0.4, 0.2, 5.6); g.lineWidth = 16; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 8; g.strokeStyle = c; g.stroke(); return; }
+  if (tt === 'feathers') { for (let i = 0; i < 5; i++) { g.save(); g.translate(210, 390); g.rotate(-2.4 + i * 0.22 + sw * 0.01); sh(g, i % 2 ? (P.acc || c) : c, E(-60, 0, 66, 18), 5); g.restore(); } return; }
+  if (tt === 'fishfin') { sh(g, c, POLY(214, 360, 120, 300 + sw, 140, 360, 120, 420 - sw), 7); return; }
+  if (tt === 'bushy') { sh(g, c, cc => { cc.moveTo(216, 410); cc.bezierCurveTo(110, 430, 60 + sw, 300, 120 + sw, 160); cc.bezierCurveTo(200 + sw, 170, 160, 300, 240, 360); cc.closePath(); }, 8); line(g, 'rgba(0,0,0,.15)', 5, [150, 380, 100 + sw, 250]); }
+}
+function critterWings(g, P, t) {
+  const w = P.wings; if (!w) return; const f = Math.sin(t * (w === 'bee' ? 30 : 8));
+  if (w === 'bee') { [[250, 230, -0.6], [280, 220, -0.3]].forEach(([x, y, a], i) => { g.save(); g.translate(x, y); g.rotate(a - f * 0.35); g.globalAlpha = 0.75; sh(g, '#e6f7ff', E(-10, -60, 34, 64), 5); g.restore(); }); return; }
+  if (w === 'bird' || w === 'bat') { g.save(); g.translate(250, 300); g.rotate(-0.6 - f * 0.4); if (w === 'bat') sh(g, P.wingC || P.dark || '#3a2d55', POLY(0, 0, -150, -60, -170, 10, -130, 0, -140, 60, -90, 40, -70, 90), 7); else for (let i = 0; i < 4; i++) { g.save(); g.rotate(0.2 * i); sh(g, i % 2 ? (P.wingC || P.body) : mixC(P.wingC || P.body, '#ffffff', 0.25), E(-80, 0, 90 - i * 10, 20), 5); g.restore(); } g.restore(); return; }
+  if (w === 'butterfly') { g.save(); g.translate(250, 260); g.rotate(-0.2 - f * 0.3); sh(g, P.wingC || '#ff8ad6', E(-70, -40, 70, 54, -0.4), 6); sh(g, P.acc || '#ffd35c', E(-70, 40, 50, 40, 0.4), 6); g.restore(); }
+}
+function critterHead(g, P, o) {
+  const c = P.body, bl = P.belly || mixC(c, '#ffffff', 0.55), d = P.dark || '#3a2a20', hx = 300, hy = 200, er = P.ears;
+  if (er === 'round') { sh(g, P.earC || c, E(240, 140, 30, 30)); sh(g, P.inner || bl, E(240, 142, 16, 16), 0); sh(g, P.earC || c, E(344, 128, 28, 28)); sh(g, P.inner || bl, E(344, 130, 14, 14), 0); }
+  else if (er === 'pointy') { sh(g, c, POLY(236, 168, 224, 92, 276, 146), 7); sh(g, P.inner || bl, POLY(240, 156, 234, 112, 264, 146), 0); sh(g, c, POLY(306, 140, 334, 70, 350, 150), 7); sh(g, P.inner || bl, POLY(314, 138, 330, 96, 338, 146), 0); }
+  else if (er === 'long') { sh(g, c, E(240, 110, 20, 62, -0.2)); sh(g, P.inner || '#f3b7c6', E(240, 114, 10, 46, -0.2), 0); sh(g, c, E(300, 100, 20, 62, 0.15)); sh(g, P.inner || '#f3b7c6', E(300, 104, 10, 46, 0.15), 0); }
+  else if (er === 'floppy') { sh(g, P.earC || d, E(232, 196, 26, 54, 0.3)); }
+  else if (er === 'big') { sh(g, P.earC || c, E(222, 200, 56, 70, -0.1)); sh(g, P.inner || mixC(c, '#f3b7c6', 0.4), E(222, 204, 36, 50, -0.1), 0); }
+  else if (er === 'small') { sh(g, c, E(250, 140, 16, 14)); sh(g, c, E(340, 128, 16, 14)); }
+  if (P.mane) { for (let i = 0; i < 12; i++) { const a = -Math.PI * 0.95 + i * (Math.PI * 1.35 / 11); sh(g, P.mane, E(hx - 6 + Math.cos(a) * 78, hy + 6 + Math.sin(a) * 70, 34, 30, a), 6); } }
+  sh(g, c, E(hx, hy, 82 * (P.headW || 1), 70 * (P.headH || 1)));
+  if (P.pattern === 'stripes' || P.headStripes) { g.save(); g.beginPath(); g.ellipse(hx, hy, 80 * (P.headW || 1), 68 * (P.headH || 1), 0, 0, 6.29); g.clip(); for (let i = 0; i < 4; i++) line(g, P.patC || d, 9, [250 + i * 22, 130, 240 + i * 22, 170]); g.restore(); }
+  if (P.eyePatch) { sh(g, P.eyePatch, E(318, 194, 24, 22, -0.3), 0); sh(g, P.eyePatch, E(358, 190, 20, 19, -0.3), 0); }
+  const sn = P.snout || 'short';
+  if (sn === 'short') { sh(g, bl, E(352, 226, 42, 28), 0); sh(g, P.nose || d, E(388, 214, 13, 10), 0); }
+  else if (sn === 'long') { sh(g, c, POLY(330, 190, 428, 226, 338, 256), 0); g.beginPath(); g.moveTo(330, 188); g.lineTo(428, 226); g.lineTo(340, 258); g.lineWidth = 12; g.strokeStyle = OUT; g.stroke(); sh(g, bl, c2 => { c2.moveTo(342, 240); c2.quadraticCurveTo(390, 250, 426, 230); c2.quadraticCurveTo(396, 262, 344, 258); c2.closePath(); }, 0); sh(g, P.nose || d, E(426, 226, 11, 9), 0); }
+  else if (sn === 'beak') { sh(g, P.beakC || '#e8b632', POLY(360, 186, P.bigBeak ? 470 : 412, P.bigBeak ? 214 : 204, 360, 232), 6); if (P.bigBeak) { line(g, OUT, 4, [364, 210, 466, 214]); sh(g, '#2f2c33', POLY(440, 204, 470, 214, 440, 222), 0); } }
+  else if (sn === 'flat') { sh(g, P.noseC || '#e8b4a0', E(386, 222, 32, 28), 6); sh(g, d, E(378, 218, 6, 8), 0); sh(g, d, E(394, 218, 6, 8), 0); }
+  else if (sn === 'trunk') { g.beginPath(); g.moveTo(364, 214); g.bezierCurveTo(420, 230, 430, 300, 400, 330); g.lineCap = 'round'; g.lineWidth = 46; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 32; g.strokeStyle = c; g.stroke(); for (let i = 0; i < 4; i++) line(g, 'rgba(0,0,0,.18)', 3, [396 + i * 4, 240 + i * 22, 420 + i * 2, 246 + i * 22]); }
+  else if (sn === 'frog') { sh(g, bl, E(340, 236, 60, 26), 0); }
+  const ey = (x, y, k) => { if (o.villain || P.mean) { sh(g, P.eyeC || '#fff', E(x, y, 13 * k, 11 * k), 4); sh(g, OUT, E(x + 2, y + 1, 5 * k, 7 * k), 0); line(g, OUT, 6, [x - 16 * k, y - 18 * k, x + 14 * k, y - 10 * k]); } else eye(g, x, y, 0.75 * k); };
+  if (P.bigEyes) { sh(g, '#fff', E(318, 172, 24, 24), 5); sh(g, OUT, E(322, 174, 11, 12), 0); sh(g, '#fff', E(326, 168, 4, 4), 0); sh(g, '#fff', E(362, 168, 20, 20), 5); sh(g, OUT, E(365, 170, 9, 10), 0); }
+  else { ey(318, 192, 1); ey(356, 188, 0.85); }
+  if (sn !== 'beak' && sn !== 'trunk') { g.beginPath(); g.moveTo(340, 244); g.quadraticCurveTo(358, 256, 376, 242); g.lineWidth = 5; g.strokeStyle = OUT; g.stroke(); }
+  if (!o.villain && !P.mean) sh(g, 'rgba(240,120,150,.35)', E(306, 226, 12, 7), 0);
+  if (P.whiskers) [[372, 230, 426, 222], [372, 238, 424, 248]].forEach(p => line(g, OUT, 3, p));
+  if (P.tusks) { sh(g, '#fff6ea', POLY(366, 250, 374, 222, 384, 252), 4); }
+  if (P.horns) { sh(g, P.hornC || '#e9d8b0', POLY(262, 146, 250, 80, 282, 136), 6); sh(g, P.hornC || '#e9d8b0', POLY(322, 132, 336, 66, 344, 132), 6); }
+  if (P.antlers) { [[262, 140, -1], [330, 128, 1]].forEach(([x, y, s]) => { line(g, OUT, 14, [x, y, x + s * 10, y - 80]); line(g, P.hornC || '#c98b2c', 8, [x, y, x + s * 10, y - 80]); [[-40, 24], [-64, -16], [-80, 30]].forEach(([dy, dx]) => { line(g, OUT, 12, [x + s * 6, y + dy, x + s * (6 + dx), y + dy - 28]); line(g, P.hornC || '#c98b2c', 6, [x + s * 6, y + dy, x + s * (6 + dx), y + dy - 28]); }); }); }
+  if (P.crest) { [[300, 120], [318, 112], [336, 122]].forEach(([x, y]) => sh(g, P.crest, E(x, y, 10, 22, (x - 318) * 0.02), 4)); }
+  if (P.spikesHead) { for (let i = 0; i < 6; i++) sh(g, P.spikeC || d, POLY(226 + i * 18, 160 - (i % 2) * 6, 234 + i * 18, 110 - (i % 2) * 10, 244 + i * 18, 160), 4); }
+  if (P.hat) { sh(g, P.hat, RR(244, 126, 104, 16, 6), 6); sh(g, P.hat, RR(262, 60, 70, 72, 8), 6); sh(g, P.hatBand || '#e8b632', RR(262, 114, 70, 12, 3), 3); }
+  if (P.crown) { sh(g, P.crown, POLY(256, 140, 262, 98, 282, 124, 298, 90, 314, 124, 334, 98, 340, 140), 6); }
+  if (P.helmet) { sh(g, P.helmet, c2 => { c2.ellipse(300, 160, 84, 50, 0, Math.PI, 0); c2.closePath(); }, 7); }
+  if (P.bow) { sh(g, P.bow, POLY(318, 124, 290, 108, 290, 140), 5); sh(g, P.bow, POLY(318, 124, 346, 108, 346, 140), 5); sh(g, P.bow, E(318, 124, 8, 8), 4); }
+  if (P.leaf) { line(g, OUT, 6, [300, 132, 300, 110]); sh(g, P.leaf, c2 => { c2.moveTo(300, 112); c2.quadraticCurveTo(330, 80, 348, 104); c2.quadraticCurveTo(322, 118, 300, 112); c2.closePath(); }, 5); }
+  if (P.glasses) { g.save(); g.lineWidth = 6; g.strokeStyle = OUT; g.beginPath(); g.arc(318, 192, 20, 0, 6.3); g.stroke(); g.beginPath(); g.arc(358, 188, 17, 0, 6.3); g.stroke(); line(g, OUT, 5, [338, 190, 341, 189]); g.restore(); }
+  if (P.mask && !P.eyePatch) { sh(g, P.mask, E(336, 188, 52, 18, -0.05), 6); ey(318, 192, 1); ey(356, 188, 0.85); }
+}
+function drawCritter(g, P, o = {}) {
+  prep(g); const c = P.body, bl = P.belly || mixC(c, '#ffffff', 0.55), d = P.dark || '#3a2a20', T = P.type || 'biped';
+  if (!o.live) { critterTail(g, P, 0.4); critterWings(g, P, 0.4); }
+  if (T === 'mushroom') {
+    sh(g, P.stem || '#f4ead6', RR(226, 250, 112, 210, 40)); sh(g, d, E(252, 482, 28, 10), 5); sh(g, d, E(312, 482, 28, 10), 5);
+    sh(g, c, c2 => { c2.ellipse(282, 220, 170, 120, 0, Math.PI, 0); c2.quadraticCurveTo(282, 270, 112, 220); c2.closePath(); });
+    [[200, 160, 26], [290, 130, 30], [370, 180, 22], [240, 205, 16]].forEach(([x, y, r]) => sh(g, '#fff6ea', E(x, y, r, r * 0.8), 4));
+    const ey = (x, y) => { sh(g, '#fff', E(x, y, 14, 12), 4); sh(g, OUT, E(x + 2, y + 1, 6, 8), 0); line(g, OUT, 6, [x - 16, y - 18, x + 14, y - 10]); }; ey(266, 320); ey(310, 318);
+    g.beginPath(); g.moveTo(270, 360); g.quadraticCurveTo(290, 348, 312, 360); g.lineWidth = 5; g.strokeStyle = OUT; g.stroke(); return;
+  }
+  if (T === 'caterpillar') {
+    for (let i = 4; i >= 0; i--) { const x = 140 + i * 54, y = 440 - Math.sin(i * 0.9) * 30; sh(g, i % 2 ? c : mixC(c, '#ffffff', 0.2), E(x, y, 46, 42)); sh(g, d, E(x - 10, y + 44, 8, 8), 3); sh(g, d, E(x + 10, y + 44, 8, 8), 3); }
+    sh(g, c, E(380, 300, 70, 64)); line(g, OUT, 6, [352, 240, 336, 196]); line(g, OUT, 6, [394, 238, 408, 192]); sh(g, P.acc || '#ff6a8a', E(336, 192, 10, 10), 4); sh(g, P.acc || '#ff6a8a', E(408, 188, 10, 10), 4);
+    sh(g, '#fff', E(368, 290, 15, 13), 4); sh(g, OUT, E(372, 292, 6, 8), 0); sh(g, '#fff', E(410, 286, 13, 11), 4); sh(g, OUT, E(413, 288, 5, 7), 0); line(g, OUT, 6, [350, 270, 382, 278]); line(g, OUT, 6, [398, 274, 424, 266]);
+    g.beginPath(); g.moveTo(380, 326); g.quadraticCurveTo(398, 316, 416, 326); g.lineWidth = 5; g.strokeStyle = OUT; g.stroke(); return;
+  }
+  if (T === 'snake') {
+    for (let k = 0; k < 3; k++) sh(g, k % 2 ? mixC(c, '#000000', 0.12) : c, E(260, 450 - k * 44, 120 - k * 22, 36), 7);
+    g.beginPath(); g.moveTo(300, 330); g.bezierCurveTo(360, 300, 330, 230, 360, 190); g.lineCap = 'round'; g.lineWidth = 60; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 44; g.strokeStyle = c; g.stroke();
+    sh(g, c, E(380, 170, 58, 42)); sh(g, P.belly || '#e9d8b0', E(392, 190, 38, 16), 0);
+    sh(g, '#ffd35c', E(380, 156, 12, 10), 4); sh(g, OUT, E(383, 157, 3, 8), 0); sh(g, '#ffd35c', E(414, 154, 10, 9), 4); sh(g, OUT, E(416, 155, 3, 7), 0);
+    line(g, '#d9443a', 4, [434, 186, 466, 190]); line(g, '#d9443a', 3, [460, 190, 472, 182]); line(g, '#d9443a', 3, [460, 190, 472, 198]);
+    if (P.hat) { sh(g, P.hat, RR(340, 114, 90, 14, 6), 5); sh(g, P.hat, RR(356, 64, 58, 54, 6), 5); } return;
+  }
+  if (T === 'crab') {
+    for (let i = 0; i < 3; i++) { line(g, OUT, 14, [200 + i * 20, 400, 150 + i * 16, 470]); line(g, c, 8, [200 + i * 20, 400, 150 + i * 16, 470]); line(g, OUT, 14, [340 - i * 20, 400, 390 - i * 16, 470]); line(g, c, 8, [340 - i * 20, 400, 390 - i * 16, 470]); }
+    sh(g, c, E(270, 360, 130, 76)); sh(g, mixC(c, '#ffffff', 0.25), E(270, 380, 80, 34), 0);
+    [[150, 250, -1], [400, 240, 1]].forEach(([x, y, s]) => { line(g, OUT, 22, [270 + s * 70, 320, x, y + 50]); line(g, c, 14, [270 + s * 70, 320, x, y + 50]); sh(g, c, POLY(x - 40, y + 30, x - 10, y - 40, x + 40, y - 10, x + 10, y + 50), 7); line(g, OUT, 6, [x - 6, y + 10, x + 30, y - 6]); });
+    line(g, OUT, 8, [244, 300, 236, 240]); line(g, OUT, 8, [296, 300, 304, 240]); sh(g, '#fff', E(236, 236, 16, 16), 5); sh(g, OUT, E(239, 238, 7, 8), 0); sh(g, '#fff', E(304, 236, 16, 16), 5); sh(g, OUT, E(307, 238, 7, 8), 0);
+    line(g, OUT, 6, [220, 214, 250, 224]); line(g, OUT, 6, [290, 224, 320, 214]); g.beginPath(); g.moveTo(250, 360); g.quadraticCurveTo(270, 348, 290, 360); g.lineWidth = 5; g.strokeStyle = OUT; g.stroke(); return;
+  }
+  if (T === 'fish') {
+    sh(g, c, E(280, 300, 150, 80)); sh(g, bl, E(300, 330, 110, 36), 0); sh(g, P.finC || mixC(c, '#000000', 0.15), POLY(260, 230, 300, 150, 330, 232), 7); sh(g, P.finC || mixC(c, '#000000', 0.15), POLY(280, 350, 250, 420, 320, 360), 6);
+    sh(g, c, E(400, 296, 50, 34), 0); line(g, OUT, 5, [430, 312, 448, 300]);
+    eye(g, 380, 280, 0.75); sh(g, 'rgba(240,120,150,.35)', E(372, 312, 12, 7), 0);
+    if (P.scarf) { sh(g, P.scarf, E(340, 316, 18, 54, 0.2)); } return;
+  }
+  // Zweibeiner und Vögel
+  if (T === 'bird') { [[262, 430], [312, 430]].forEach(([x, y]) => { line(g, OUT, 12, [x, y, x - 4, 478]); line(g, P.legC || '#e8b632', 6, [x, y, x - 4, 478]); sh(g, P.legC || '#e8b632', POLY(x - 26, 484, x - 4, 470, x + 18, 484), 4); }); }
+  else { sh(g, d, E(248, 482, 30, 11), 6); sh(g, d, E(322, 482, 30, 11), 6); sh(g, P.legC || c, RR(224, 398, 48, 80, 22)); sh(g, P.legC || c, RR(294, 398, 48, 80, 22)); }
+  if (P.shell) { sh(g, P.shell, E(250, 340, 104, 96)); g.save(); g.beginPath(); g.ellipse(250, 340, 100, 92, 0, 0, 6.29); g.clip(); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) sh(g, mixC(P.shell, '#ffffff', 0.25), POLY(196 + i * 54, 290 + j * 50, 218 + i * 54, 270 + j * 50, 244 + i * 54, 290 + j * 50, 232 + i * 54, 316 + j * 50, 206 + i * 54, 316 + j * 50), 3); g.restore(); }
+  sh(g, c, E(282, 340, 80 * (P.fat || 1), 100)); sh(g, bl, E(302, 360, 46 * (P.fat || 1), 66), 0);
+  if (P.pattern === 'spots') { g.save(); g.beginPath(); g.ellipse(282, 340, 78 * (P.fat || 1), 98, 0, 0, 6.29); g.clip(); [[240, 300], [300, 290], [260, 380], [320, 400], [230, 350]].forEach(([x, y]) => sh(g, P.patC || d, E(x, y, 16, 12), 0)); g.restore(); }
+  if (P.pattern === 'stripes') { g.save(); g.beginPath(); g.ellipse(282, 340, 78 * (P.fat || 1), 98, 0, 0, 6.29); g.clip(); for (let i = 0; i < 6; i++) line(g, P.patC || d, 12, [210 + i * 26, 250, 200 + i * 26, 300]); for (let i = 0; i < 5; i++) line(g, P.patC || d, 10, [206, 320 + i * 24, 236, 316 + i * 24]); g.restore(); }
+  if (P.fluff) { for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; sh(g, P.fluff, E(282 + Math.cos(a) * 70, 340 + Math.sin(a) * 86, 34, 30), 5); } sh(g, P.fluff, E(282, 340, 70, 86), 0); }
+  if (P.spikes) { for (let i = 0; i < 9; i++) { const a = -Math.PI * 0.95 + i * 0.32; sh(g, P.spikeC || d, POLY(282 + Math.cos(a) * 70, 330 + Math.sin(a) * 84, 282 + Math.cos(a) * 128, 330 + Math.sin(a) * 140, 282 + Math.cos(a + 0.16) * 74, 330 + Math.sin(a + 0.16) * 86), 4); } sh(g, c, E(282, 340, 78, 96)); sh(g, bl, E(302, 360, 44, 62), 0); }
+  if (P.stripeBelly) { for (let i = 0; i < 4; i++) line(g, P.stripeBelly, 12, [262, 320 + i * 24, 338, 320 + i * 24]); }
+  if (P.scarf) { sh(g, P.scarf, E(290, 266, 66, 20, -0.1)); line(g, mixC(P.scarf, '#ffffff', 0.5), 5, [240, 262, 336, 268]); }
+  if (P.cape && o.villain) { sh(g, P.cape, POLY(232, 262, 160, 470, 260, 444), 7); }
+  if (P.wings === 'bat' && !o.live) {}
+  critterHead(g, P, o);
+  tail(g, P.armC || c, 22, cc => { cc.moveTo(320, 320); cc.lineTo(376, 300); }); sh(g, P.pawC || d, E(384, 296, 15, 13), 5);
+  const h = P.hold;
+  if (h === 'staff') { line(g, OUT, 14, [380, 470, 404, 240]); line(g, P.holdC || '#c98b2c', 8, [380, 470, 404, 240]); sh(g, P.orb || '#9fe3ff', E(406, 228, 22, 22), 5); }
+  else if (h === 'orb') { sh(g, P.orb || '#9fe3ff', E(404, 272, 22, 22), 5); sh(g, '#fff', E(398, 266, 6, 5), 0); }
+  else if (h === 'flower') { line(g, OUT, 8, [392, 292, 402, 230]); line(g, '#5fa83a', 4, [392, 292, 402, 230]); for (let k = 0; k < 5; k++) sh(g, P.holdC || '#ff8ad6', E(402 + Math.cos(k * 1.26) * 14, 222 + Math.sin(k * 1.26) * 14, 10, 10), 3); sh(g, '#ffd35c', E(402, 222, 8, 8), 3); }
+  else if (h === 'fish') { sh(g, '#9fd3ff', E(410, 286, 28, 14), 5); sh(g, '#9fd3ff', POLY(436, 286, 456, 270, 456, 302), 4); }
+  else if (h === 'shield') { sh(g, P.holdC || '#c9d6e6', E(392, 330, 44, 52), 7); sh(g, P.orb || '#4b8fd6', STAR(392, 330, 22, 9), 4); }
+  else if (h === 'bamboo') { line(g, OUT, 16, [396, 470, 410, 200]); line(g, '#7cc84a', 10, [396, 470, 410, 200]); [260, 340, 420].forEach(y => line(g, OUT, 4, [396 + (470 - y) * -0.05, y, 414 + (470 - y) * -0.05, y])); }
+  else if (h === 'net') { line(g, OUT, 10, [390, 300, 430, 200]); line(g, '#c98b2c', 5, [390, 300, 430, 200]); g.save(); g.strokeStyle = OUT; g.lineWidth = 4; g.beginPath(); g.arc(440, 180, 30, 0, 6.3); g.stroke(); g.restore(); }
+  else if (h === 'hammer') { line(g, OUT, 14, [384, 300, 420, 190]); line(g, '#c98b2c', 8, [384, 300, 420, 190]); sh(g, '#9aa0ab', RR(396, 160, 60, 40, 8), 6); }
+}
+/* Animations-Ebenen für die Baukasten-Helden */
+function critterFx(P) { return { back(g, t, st) { critterTail(g, P, t); critterWings(g, P, st && st.ult ? t * 2 : t); } }; }
+/* Hintergründe */
+function sceneBg(g, T) {
+  prep(g); const r = seeded(T.seed || 'scene');
+  const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, T.sky[0]); gr.addColorStop(0.6, T.sky[1]); gr.addColorStop(1, T.sky[2]); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900);
+  if (T.stars) for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.6})`; g.beginPath(); g.arc(r() * 1600, r() * 500, 1 + r() * 2, 0, 6.3); g.fill(); }
+  if (T.sun) { const sg = g.createRadialGradient(T.sun[0], T.sun[1], 20, T.sun[0], T.sun[1], 220); sg.addColorStop(0, T.sunC || 'rgba(255,240,180,.9)'); sg.addColorStop(1, 'rgba(255,240,180,0)'); g.fillStyle = sg; g.fillRect(T.sun[0] - 240, T.sun[1] - 240, 480, 480); sh(g, T.sunDisc || '#fff3c4', E(T.sun[0], T.sun[1], 70, 70), 5); }
+  if (T.rainbow) { ['#ff6a6a', '#ffb347', '#ffd35c', '#7cc84a', '#4b8fd6', '#b48cff'].forEach((col, i) => { g.beginPath(); g.arc(800, 640, 560 - i * 26, Math.PI, 0); g.lineWidth = 26; g.strokeStyle = col; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1; }); }
+  if (T.clouds) for (let i = 0; i < 5; i++) { const x = r() * 1600, y = 60 + r() * 180; g.save(); g.globalAlpha = 0.85; [[0, 0, 70], [60, 10, 54], [-60, 12, 50], [20, -26, 46]].forEach(([dx, dy, rr]) => sh(g, '#ffffff', E(x + dx, y + dy, rr, rr * 0.7), 0)); g.restore(); }
+  if (T.volcano) { sh(g, '#5d3a3a', POLY(1000, 640, 1250, 220, 1350, 220, 1600, 640), 8); sh(g, '#ff6a3d', POLY(1250, 220, 1350, 220, 1320, 300, 1290, 260, 1270, 310), 5); for (let i = 0; i < 4; i++) { g.save(); g.globalAlpha = 0.5; sh(g, '#9aa0ab', E(1300 + i * 30, 170 - i * 50, 50 + i * 16, 34 + i * 10), 0); g.restore(); } }
+  if (T.sea) { const sg = g.createLinearGradient(0, T.sea, 0, 640); sg.addColorStop(0, '#4bb0d8'); sg.addColorStop(1, '#2a6fb0'); g.fillStyle = sg; g.fillRect(0, T.sea, 1600, 640 - T.sea); for (let i = 0; i < 14; i++) { const x = r() * 1600, y = T.sea + 20 + r() * (600 - T.sea); line(g, 'rgba(255,255,255,.6)', 4, [x, y, x + 60, y]); } }
+  (T.back || []).forEach(p => BG_PROPS[p[0]] && BG_PROPS[p[0]](g, r, ...p.slice(1)));
+  const gc = { grass: ['#7cc84a', '#5fa83a'], sand: ['#f3d9a0', '#e8c47c'], stone: ['#9aa0ab', '#7a808b'], wood: ['#a07a54', '#8a6a4a'], jungle: ['#3a7a24', '#2a5a1c'], dark: ['#3a3a6a', '#2a2a5a'] }[T.ground || 'grass'];
+  sh(g, gc[0], c => { c.moveTo(-10, 640); c.quadraticCurveTo(800, 610, 1610, 640); c.lineTo(1610, 910); c.lineTo(-10, 910); c.closePath(); }, 6);
+  for (let i = 0; i < 30; i++) { const x = r() * 1600, y = 670 + r() * 220; sh(g, gc[1], E(x, y, 20 + r() * 30, 6 + r() * 6), 0); }
+  (T.front || []).forEach(p => BG_PROPS[p[0]] && BG_PROPS[p[0]](g, r, ...p.slice(1)));
+}
+const BG_PROPS = {
+  trees(g, r, col) { for (let i = 0; i < 7; i++) { const x = 60 + i * 240 + r() * 60, h = 200 + r() * 140; sh(g, '#7a4a2e', RR(x - 14, 640 - h * 0.45, 28, h * 0.45, 6), 5); sh(g, col || '#5fa83a', E(x, 640 - h * 0.55, 80 + r() * 30, h * 0.36), 6); sh(g, mixC(col || '#5fa83a', '#ffffff', 0.25), E(x - 24, 640 - h * 0.65, 30, 20), 0); } },
+  blossoms(g, r) { for (let i = 0; i < 40; i++) { const x = r() * 1600, y = 220 + r() * 300; sh(g, ['#ffb8d6', '#ffffff', '#ff8ad6'][i % 3], E(x, y, 8, 7), 2); } },
+  flowers(g, r) { for (let i = 0; i < 30; i++) { const x = r() * 1600, y = 650 + r() * 200, col = ['#ff6a8a', '#ffd35c', '#b48cff', '#ffffff'][i % 4]; line(g, '#3a7a24', 4, [x, y, x, y - 30]); for (let k = 0; k < 5; k++) sh(g, col, E(x + Math.cos(k * 1.26) * 9, y - 34 + Math.sin(k * 1.26) * 9, 7, 7), 2); sh(g, '#ffd35c', E(x, y - 34, 5, 5), 2); } },
+  hive(g, r) { sh(g, '#e8b632', E(1300, 300, 90, 110), 8); for (let i = 0; i < 5; i++) line(g, '#a8791e', 6, [1220, 230 + i * 34, 1380, 230 + i * 34]); sh(g, '#5a3a1e', E(1300, 360, 22, 18), 5); line(g, '#7a4a2e', 14, [1300, 190, 1300, 120]); },
+  mill(g, r) { sh(g, '#e8d8c0', POLY(1150, 640, 1180, 300, 1300, 300, 1330, 640), 8); sh(g, '#a33', POLY(1160, 300, 1240, 230, 1320, 300), 7); for (let i = 0; i < 4; i++) { g.save(); g.translate(1240, 330); g.rotate(i * Math.PI / 2 + 0.3); sh(g, '#f4f0e8', RR(-12, -190, 24, 170, 4), 5); g.restore(); } sh(g, '#5a3a1e', E(1240, 330, 16, 16), 5); },
+  river(g, r) { sh(g, '#6fb8e8', c => { c.moveTo(0, 600); c.quadraticCurveTo(800, 560, 1600, 610); c.lineTo(1600, 650); c.quadraticCurveTo(800, 620, 0, 650); c.closePath(); }, 5); },
+  mushrooms(g, r) { for (let i = 0; i < 6; i++) { const x = 100 + i * 280 + r() * 60, h = 120 + r() * 160; sh(g, '#f4ead6', RR(x - 18, 640 - h, 36, h, 12), 5); sh(g, ['#d9443a', '#b48cff', '#ff8a3d'][i % 3], c => { c.ellipse(x, 640 - h, 80, 50, 0, Math.PI, 0); c.closePath(); }, 6); sh(g, '#fff6ea', E(x - 20, 640 - h - 24, 10, 8), 0); sh(g, '#fff6ea', E(x + 24, 640 - h - 16, 8, 6), 0); } },
+  glow(g, r, col) { for (let i = 0; i < 26; i++) { const x = r() * 1600, y = 150 + r() * 450; const gg = g.createRadialGradient(x, y, 0, x, y, 18); gg.addColorStop(0, col || 'rgba(255,240,150,.9)'); gg.addColorStop(1, 'rgba(255,240,150,0)'); g.fillStyle = gg; g.fillRect(x - 18, y - 18, 36, 36); } },
+  bridge(g, r) { g.beginPath(); g.arc(800, 760, 520, Math.PI * 1.15, Math.PI * 1.85); g.lineWidth = 46; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 34; g.strokeStyle = '#c98b2c'; g.stroke(); for (let i = 0; i < 12; i++) { const a = Math.PI * 1.17 + i * 0.058; line(g, '#8a5a3c', 8, [800 + Math.cos(a) * 520, 760 + Math.sin(a) * 520, 800 + Math.cos(a) * 520, 760 + Math.sin(a) * 520 - 50]); } },
+  palms(g, r) { for (let i = 0; i < 4; i++) { const x = 140 + i * 420 + r() * 80, h = 300 + r() * 80; g.beginPath(); g.moveTo(x, 640); g.quadraticCurveTo(x + 40, 640 - h * 0.5, x + 10, 640 - h); g.lineWidth = 30; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 20; g.strokeStyle = '#a07a54'; g.stroke(); for (let k = 0; k < 6; k++) { g.save(); g.translate(x + 10, 640 - h); g.rotate(k * 1.05); sh(g, '#3a9a3a', E(70, 0, 80, 18), 5); g.restore(); } } },
+  lighthouse(g, r) { sh(g, '#f4f0e8', POLY(1180, 640, 1210, 180, 1290, 180, 1320, 640), 8); for (let i = 0; i < 4; i++) sh(g, '#d9443a', POLY(1186 + i * 4, 560 - i * 110, 1314 - i * 4, 560 - i * 110, 1311 - i * 4, 510 - i * 110, 1189 + i * 4, 510 - i * 110), 0); sh(g, '#ffd35c', RR(1200, 130, 100, 54, 8), 7); sh(g, '#d9443a', POLY(1190, 132, 1250, 80, 1310, 132), 7); g.save(); g.globalAlpha = 0.3; sh(g, '#fff3c4', POLY(1250, 156, 700, 60, 700, 260), 0); g.restore(); },
+  coral(g, r) { for (let i = 0; i < 8; i++) { const x = r() * 1600, col = ['#ff6a8a', '#ffb347', '#b48cff'][i % 3]; for (let k = 0; k < 4; k++) { line(g, OUT, 18, [x, 640, x - 40 + k * 26, 520 - r() * 60]); line(g, col, 10, [x, 640, x - 40 + k * 26, 520 - r() * 60]); } } },
+  bubbles(g, r) { for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 2; g.beginPath(); g.arc(r() * 1600, r() * 620, 3 + r() * 10, 0, 6.3); g.stroke(); } },
+  wreck(g, r) { sh(g, '#7a4a2e', POLY(900, 640, 960, 470, 1400, 450, 1480, 640), 8); for (let i = 0; i < 4; i++) line(g, 'rgba(0,0,0,.25)', 5, [960, 500 + i * 34, 1420, 490 + i * 34]); line(g, OUT, 20, [1180, 460, 1150, 160]); line(g, '#8a5a3c', 12, [1180, 460, 1150, 160]); sh(g, '#e8d8c0', POLY(1150, 180, 1300, 230, 1160, 320), 6); sh(g, '#2f2c33', RR(1100, 150, 90, 56, 6), 5); sh(g, '#fff', E(1145, 175, 12, 12), 0); },
+  rocks(g, r) { for (let i = 0; i < 6; i++) { const x = r() * 1600; sh(g, '#7a808b', E(x, 630, 60 + r() * 60, 40 + r() * 30), 6); } },
+  vines(g, r) { for (let i = 0; i < 14; i++) { const x = r() * 1600, l = 200 + r() * 300; g.beginPath(); g.moveTo(x, -10); g.quadraticCurveTo(x + 40, l * 0.5, x - 10, l); g.lineWidth = 8; g.strokeStyle = '#2a5a1c'; g.stroke(); for (let k = 0; k < 4; k++) sh(g, '#3a9a3a', E(x + 10, l * (0.25 + k * 0.2), 16, 8, 0.6), 3); } },
+  temple(g, r) { sh(g, '#9a8f7a', POLY(500, 640, 560, 520, 1040, 520, 1100, 640), 8); sh(g, '#a89f8a', POLY(580, 520, 630, 400, 970, 400, 1020, 520), 8); sh(g, '#b8af9a', POLY(660, 400, 700, 290, 900, 290, 940, 400), 8); sh(g, '#2f2c33', RR(760, 320, 80, 80, 6), 5); sh(g, '#7cf0c8', E(800, 260, 26, 26), 5); for (let i = 0; i < 6; i++) sh(g, '#3a9a3a', E(540 + i * 100, 520 - (i % 2) * 30, 30, 14), 3); },
+  waterfall(g, r) { sh(g, '#6a6a5a', RR(1100, 120, 300, 520, 20), 8); const wg = g.createLinearGradient(0, 120, 0, 640); wg.addColorStop(0, '#bfe6f7'); wg.addColorStop(1, '#4b8fd6'); g.fillStyle = wg; g.fillRect(1170, 120, 160, 520); for (let i = 0; i < 10; i++) line(g, 'rgba(255,255,255,.7)', 4, [1180 + i * 15, 130, 1180 + i * 15, 630]); for (let i = 0; i < 8; i++) sh(g, '#ffffff', E(1250 + (i - 4) * 30, 630, 30, 16), 0); },
+  lava(g, r) { sh(g, '#ff6a3d', c => { c.moveTo(0, 620); c.quadraticCurveTo(800, 590, 1600, 620); c.lineTo(1600, 650); c.quadraticCurveTo(800, 630, 0, 650); c.closePath(); }, 5); for (let i = 0; i < 20; i++) sh(g, '#ffd35c', E(r() * 1600, 615 + r() * 25, 8, 4), 0); },
+  cave(g, r) { g.fillStyle = 'rgba(30,20,30,.5)'; g.fillRect(0, 0, 1600, 640); for (let i = 0; i < 16; i++) { const x = i * 110 + r() * 40; sh(g, '#4a3a4a', POLY(x - 40, -10, x, 80 + r() * 120, x + 40, -10), 5); } },
+  animaTree(g, r) { const tg = g.createRadialGradient(800, 300, 40, 800, 300, 500); tg.addColorStop(0, 'rgba(124,240,200,.55)'); tg.addColorStop(1, 'rgba(124,240,200,0)'); g.fillStyle = tg; g.fillRect(300, -100, 1000, 800); sh(g, '#6a4a3a', POLY(720, 640, 760, 330, 840, 330, 880, 640), 8); [[800, 260, 260, 150], [640, 300, 140, 90], [960, 300, 140, 90], [800, 160, 180, 100]].forEach(([x, y, w, h]) => sh(g, '#3a9a6a', E(x, y, w, h), 7)); for (let i = 0; i < 24; i++) sh(g, ['#7cf0c8', '#9fe3ff', '#ffd35c'][i % 3], E(560 + r() * 480, 120 + r() * 260, 7, 7), 2); }
+};
+function mapThemeBg(g, tint, decor) { drawMapBg(g); g.fillStyle = tint; g.fillRect(0, 0, 1600, 900); const r = seeded('mt' + tint); (decor || []).forEach(p => BG_PROPS[p] && BG_PROPS[p](g, r)); }
+
 function drawBadger(g, o) {
   prep(g); const GY = '#8c9097', WH = '#f4f1ea', BK = '#2f2c33', VEST = '#8c3b2e', BELT = '#5b3a22', GOLD = '#e8b632';
   sh(g, BK, RR(200, 412, 66, 70, 26)); sh(g, BK, RR(292, 412, 66, 70, 26));
@@ -6075,13 +9160,14 @@ async function loadAssets() {
   const res = await Promise.all(names.map(loadImg));
   names.forEach((n, i) => { if (res[i]) PNG[n] = res[i]; });
   const A = CFG.assets.sprites, keyed = n => { const c = toCanvas(PNG[n], 512); return CFG.assets.autoKeyWhite ? keyWhite(c) : c; };
-  const rivalDraw = { hokus: drawRabbit, flytrap: drawFlytrap, nimbus: drawWolf, beaver: drawBeaver, octo: drawOcto, chamel: drawChamel, bat: drawBat, rat: drawRat, fox: drawFox, sloth: drawSloth, cat: drawCat, weasel: drawWeasel, raccoon: drawRaccoon, owl: drawOwl, snowman: drawSnowman, badger: drawBadger };
+  const rivalDraw = { ...Object.fromEntries(CFG.rivals.filter(r => r.critter).map(r => [r.id, (g, o) => drawCritter(g, o && o.phase2 && r.critter.p2 ? Object.assign({}, r.critter, r.critter.p2) : r.critter, { villain: true, phase2: o && o.phase2 })])), hokus: drawRabbit, flytrap: drawFlytrap, nimbus: drawWolf, beaver: drawBeaver, octo: drawOcto, chamel: drawChamel, bat: drawBat, rat: drawRat, fox: drawFox, sloth: drawSloth, cat: drawCat, weasel: drawWeasel, raccoon: drawRaccoon, owl: drawOwl, snowman: drawSnowman, badger: drawBadger };
   CFG.rivals.forEach(({ id, phase2 }) => { const f = A[id]; SPR[id] = spriteFrom(PNG[f] ? keyed(f) : proc(rivalDraw[id] || drawCat, { villain: true }, 512, true)); THUMB[id] = thumb(SPR[id].img); if (phase2) { const f2 = f + '_phase2'; SPR[id + '_p2'] = spriteFrom(PNG[f2] ? keyed(f2) : PNG[f] ? SPR[id].img : proc(rivalDraw[id] || drawCat, { villain: true, phase2: true }, 512, true)); } });
   CFG.heroes.forEach(d => { const f = A[d.id]; const sp = spriteFrom(PNG[f] ? keyed(f) : proc(HERO_DRAW[d.id] || HERO_DRAW.bello, {}, 512)); sp.png = !!PNG[f]; SPR['h_' + d.id] = sp; });
   CFG.items.forEach(it => { const c = PNG[it.icon] ? keyed(it.icon) : proc(ICON_DRAW[it.id] || ICON_DRAW.biscuit, {}, 256); ICON[it.id] = { img: c, url: thumb(c, 96) }; });
   buildHero();
 }
 const HERO_DRAW = {
+  ...Object.fromEntries(CFG.heroes.filter(d => d.critter).map(d => [d.id, g => drawCritter(g, d.critter, { live: true })])),
   bello: g => drawDog(g, { scarf: '#d9443a', scarf2: 'rgba(242,201,76,.95)', mask: '#d9443a', emblem: true }),
   bari: g => drawDog(g, { body: '#e3e9f0', cream: '#ffffff', ear: '#bfe6f7', scarf: '#8fd0f5', scarf2: 'rgba(255,255,255,.8)', goggles: true, blaster: true }),
   karla: g => drawCrow(g, {}),
@@ -6125,7 +9211,7 @@ function bgSource(scene) {
     const k = 'kiosk:' + th.id; if (!BGSRC[k]) BGSRC[k] = procBg(g => drawKioskBg(g, th.colors));
     return BGSRC[k];
   }
-  if (scene === 'map') { const ch = mapChap(), f = CFG.assets.backgrounds[ch.bg]; if (PNG[f]) return PNG[f]; return BGSRC[ch.bg] || (BGSRC[ch.bg] = procBg(ch.bg === 'map4' ? drawMap4Bg : ch.bg === 'map3' ? drawMap3Bg : ch.bg === 'map2' ? drawMap2Bg : drawMapBg)); }
+  if (scene === 'map') { const ch = mapChap(), f = CFG.assets.backgrounds[ch.bg]; if (PNG[f]) return PNG[f]; return BGSRC[ch.bg] || (BGSRC[ch.bg] = procBg(ch.tint ? (g => mapThemeBg(g, ch.tint, ch.decor)) : ch.bg === 'map4' ? drawMap4Bg : ch.bg === 'map3' ? drawMap3Bg : ch.bg === 'map2' ? drawMap2Bg : drawMapBg)); }
   const loc = LOCS[curLoc()], bgId = loc ? loc.bg : 'park', f = CFG.assets.backgrounds[bgId];
   if (f && PNG[f]) return PNG[f];
   return BGSRC['loc:' + bgId] || (BGSRC['loc:' + bgId] = procBg(LOC_DRAW[bgId] || drawBattleBg));
@@ -6219,7 +9305,8 @@ function drawMapBg(g) {
   for (let i = 0; i < 80; i++) { const x = r() * 1600, y = r() * 900, w = 40 + r() * 50, h = 30 + r() * 40; sh(g, cols[i % 4], RR(x, y, w, h, 6), 4); sh(g, 'rgba(138,74,58,.5)', RR(x + 5, y + 5, w - 10, (h - 10) / 2, 3), 0); }
   for (let i = 0; i < 60; i++) { const x = r() * 1600, y = r() * 900; sh(g, '#2f6b5a', E(x, y, 15, 15), 4); sh(g, '#f4f7fb', E(x - 4, y - 5, 7, 5), 0); }
 }
-const LOC_DRAW = { zirkus: drawCircusBg, glashaus: drawGreenhouseBg, sternwarte: drawObservatoryBg, fabrik: drawFactoryBg, aquarium: drawAquariumBg, rathaus: drawTownHallBg, altstadt: drawOldTownBg, ubahn: drawSubwayBg, eispalast: drawIcePalaceBg, park: drawBattleBg, bahnhof: drawStationBg, hafen: drawHarborBg, bibliothek: drawLibraryBg, freibad: drawPoolBg, markt: drawMarketBg };
+const LOC_DRAW_EXTRA = {}; CFG.map.locations.forEach(l => { if (l.scene) LOC_DRAW_EXTRA[l.id] = g => sceneBg(g, l.scene); });
+const LOC_DRAW = { ...LOC_DRAW_EXTRA, zirkus: drawCircusBg, glashaus: drawGreenhouseBg, sternwarte: drawObservatoryBg, fabrik: drawFactoryBg, aquarium: drawAquariumBg, rathaus: drawTownHallBg, altstadt: drawOldTownBg, ubahn: drawSubwayBg, eispalast: drawIcePalaceBg, park: drawBattleBg, bahnhof: drawStationBg, hafen: drawHarborBg, bibliothek: drawLibraryBg, freibad: drawPoolBg, markt: drawMarketBg };
 function procBg(fn) { const c = mkCanvas(1600, 900); fn(c.getContext('2d')); return c; }
 
 /* ---------- Bühne, Layout, Querformat ---------- */
@@ -6348,9 +9435,9 @@ function drawEpicBattleFx(hx, rx, gy, s) {
     cx.save(); cx.translate(x, y); cx.rotate(0.5); cx.drawImage(img, -s / 2, -s / 2, s, s); cx.restore();
     if (Math.random() < 0.6) FX.parts.push({ x, y, vx: rand(-40, 40), vy: rand(-40, 40), g: 0, rot: 0, vr: 0, t: 0, life: 0.5, kind: 'ember', col: '#d8b4ff', size: rand(5, 10), drag: 0.95 }); }
   if (B.neckFx) { const t = B.neckFx.t, sw = Math.sin(t * Math.PI * 2 / 0.3) , ax = hx + s * 0.05, ay = gy - s * 0.55, ex = rx - s * 0.05 + sw * s * 0.05, ey = gy - s * 0.95 + Math.abs(sw) * s * 0.4, cxp = (ax + ex) / 2, cyp = gy - s * 1.6;
-    cx.save(); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(ax, ay); cx.quadraticCurveTo(cxp, cyp, ex, ey); cx.lineWidth = s * 0.13; cx.strokeStyle = OUT; cx.stroke(); cx.lineWidth = s * 0.1; cx.strokeStyle = '#f0c24b'; cx.stroke();
-    for (let i = 1; i < 8; i++) { const u = i / 8, x = (1 - u) * (1 - u) * ax + 2 * (1 - u) * u * cxp + u * u * ex, y = (1 - u) * (1 - u) * ay + 2 * (1 - u) * u * cyp + u * u * ey; cx.fillStyle = '#b8733a'; cx.beginPath(); cx.ellipse(x, y, s * 0.025, s * 0.018, 0, 0, 6.29); cx.fill(); }
-    sh(cx, '#f0c24b', E(ex, ey, s * 0.09, s * 0.06), 5); sh(cx, '#e8b48a', E(ex + s * 0.06, ey + s * 0.02, s * 0.05, s * 0.035), 4); cx.restore(); }
+    cx.save(); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(ax, ay); cx.quadraticCurveTo(cxp, cyp, ex, ey); cx.lineWidth = s * 0.13; cx.strokeStyle = OUT; cx.stroke(); const NU = heroDef().ulti; cx.lineWidth = s * 0.1; cx.strokeStyle = NU.neckC || '#f0c24b'; cx.stroke();
+    for (let i = 1; i < 8; i++) { const u = i / 8, x = (1 - u) * (1 - u) * ax + 2 * (1 - u) * u * cxp + u * u * ex, y = (1 - u) * (1 - u) * ay + 2 * (1 - u) * u * cyp + u * u * ey; cx.fillStyle = NU.patchC || '#b8733a'; cx.beginPath(); cx.ellipse(x, y, s * 0.025, s * 0.018, 0, 0, 6.29); cx.fill(); }
+    sh(cx, NU.headC || '#f0c24b', E(ex, ey, s * 0.09, s * 0.06), 5); sh(cx, NU.headC ? '#c9ccd6' : '#e8b48a', E(ex + s * 0.06, ey + s * 0.02, s * 0.05, s * 0.035), 4); cx.restore(); }
   if (B.cloudFx) { const cf = B.cloudFx, t = cf.t, mv = Math.min(1, t / 0.7), x = cf.x0 + (cf.x1 - cf.x0) * (1 - Math.pow(1 - mv, 2)), y = gy - s * (0.95 + 0.25 * Math.sin(mv * Math.PI)) + Math.sin(t * 3) * 6, k = t > 3.3 ? Math.max(0, 1 - (t - 3.3) / 0.5) : Math.min(1, t / 0.2), R0 = s * 0.2;
     cx.save(); cx.globalAlpha = k; [[-1, 0.1, 0.8], [-0.4, -0.25, 1], [0.35, -0.2, 0.95], [0.95, 0.12, 0.75], [0, 0.18, 1]].forEach(([dx, dy, r]) => sh(cx, '#e6dcff', E(x + dx * R0, y + dy * R0, R0 * 0.62 * r, R0 * 0.52 * r), 5));
     [[-0.4, 0.05, 0], [0.35, 0.02, 1]].forEach(([dx, dy]) => { cx.beginPath(); cx.arc(x + dx * R0, y + dy * R0, R0 * 0.09, Math.PI * 0.1, Math.PI * 0.9); cx.lineWidth = 3; cx.strokeStyle = OUT; cx.stroke(); });
@@ -6367,7 +9454,7 @@ function drawEpicBattleFx(hx, rx, gy, s) {
     cx.save(); cx.globalAlpha = k; for (let i = 0; i < 17; i++) { const a = -Math.PI + i * (Math.PI / 16), ex = hx + Math.cos(a) * R0, ey = gy - s * 0.4 + Math.sin(a) * R0; cx.strokeStyle = '#bfe6f7'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(hx, gy - s * 0.4); cx.lineTo(ex, ey); cx.stroke();
       const gl = 0.6 + 0.4 * Math.sin(clock * 12 + i); cx.fillStyle = '#1f8a9f'; cx.beginPath(); cx.ellipse(ex, ey, s * 0.07, s * 0.06, a, 0, 6.29); cx.fill(); cx.fillStyle = `rgba(230,247,255,${gl})`; cx.beginPath(); cx.ellipse(ex, ey, s * 0.04, s * 0.035, a, 0, 6.29); cx.fill(); } cx.restore(); }
   if (B.rollFx) { const rf = B.rollFx, t = rf.t, x = t < 0.3 ? rf.x0 + (rf.x1 - rf.x0) * (t / 0.3) : t < 0.95 ? rf.x1 - Math.abs(Math.sin((t - 0.3) / 0.65 * Math.PI * 3)) * s * 0.18 : rf.x1 + (rf.x0 - rf.x1) * Math.min(1, (t - 0.95) / 0.25), R0 = s * 0.26, y = gy - R0 - (t > 0.3 && t < 0.95 ? Math.abs(Math.sin((t - 0.3) / 0.65 * Math.PI * 3)) * s * 0.25 : 0);
-    cx.save(); cx.translate(x, y); cx.rotate(t * 22); sh(cx, '#9a7b4f', E(0, 0, R0, R0), 6); for (let i = 0; i < 8; i++) { cx.rotate(Math.PI / 4); sh(cx, '#b8945e', c => { c.moveTo(R0 * 0.2, -R0 * 0.25); c.quadraticCurveTo(R0 * 0.75, 0, R0 * 0.2, R0 * 0.25); c.closePath(); }, 3); } cx.restore();
+    const RU = heroDef().ulti; cx.save(); cx.translate(x, y); cx.rotate(t * 22); sh(cx, RU.ballC || '#9a7b4f', E(0, 0, R0, R0), 6); for (let i = 0; i < 8; i++) { cx.rotate(Math.PI / 4); sh(cx, RU.ballC2 || '#b8945e', c => { c.moveTo(R0 * 0.2, -R0 * 0.25); c.quadraticCurveTo(R0 * 0.75, 0, R0 * 0.2, R0 * 0.25); c.closePath(); }, 3); } cx.restore();
     if (Math.random() < 0.6) FX.parts.push({ x, y: gy, vx: rand(-80, 80), vy: rand(-120, -40), g: 400, rot: 0, vr: 0, t: 0, life: 0.5, kind: 'snow', col: '#fff', size: rand(4, 8), drag: 0.98 }); }
   if (B.dashFx && B.dashFx.t < 0.9) { const k = 1 - B.dashFx.t / 0.9, img = heroBake(B.hid); cx.save(); for (let i = 0; i < 5; i++) { const u = ((B.dashFx.t * 3 + i / 5) % 1), x = hx + (rx - s * 0.35 - hx) * u; cx.globalAlpha = 0.35 * k * (1 - u * 0.5); cx.drawImage(img, x - s / 2, gy - s + s * CFG.assets.footPad, s, s); } cx.restore();
     cx.save(); cx.globalAlpha = 0.5 * k; cx.strokeStyle = '#d8b4ff'; cx.lineWidth = 4; for (let i = 0; i < 8; i++) { const y = gy - s * (0.2 + i * 0.09); cx.beginPath(); cx.moveTo(hx, y); cx.lineTo(rx - s * 0.3, y + rand(-6, 6)); cx.stroke(); } cx.restore(); }
@@ -7040,7 +10127,7 @@ function renderHome() {
   el.classList.toggle('on', show); if (!show) return;
   const next = MAPC.locations.find(l => locUnlocked(l) && !locState(l.id).stars) || MAPC.locations.find(l => locUnlocked(l) && locState(l.id).stars < 3) || MAPC.locations[MAPC.locations.length - 1];
   const ch = MAPC.chapters.find(c => c.id === (next.chapter || 1)), all = MAPC.locations.length * 3, got = totalStars(), done = got >= all;
-  const chCol = { 1: '#d9443a,#ff8a5c', 2: '#2e4a8a,#6fa3dd', 3: '#5b2a8a,#ff6a8a', 4: '#1f2a6a,#7c6ad6' }[ch.id] || '#d9443a,#ff8a5c';
+  const chCol = { 1: '#d9443a,#ff8a5c', 2: '#2e4a8a,#6fa3dd', 3: '#5b2a8a,#ff6a8a', 4: '#1f2a6a,#7c6ad6', 5: '#3a8a2a,#9ad84a', 6: '#2a6fb0,#4bd8d8', 7: '#1a4a2a,#3aa86a' }[ch.id] || '#d9443a,#ff8a5c';
   const qOpen = S.quests.list.filter(q => q.done && !q.claimed).length, qDone = S.quests.list.filter(q => q.claimed).length, sT = seasonTier(), sIn = sT >= SEA.tiers.length ? 1 : (S.season.xp % SEA.xpPerTier) / SEA.xpPerTier, sc = seasonClaimable();
   const pd = partnerId(S.activeHero), hd = heroDef(S.activeHero);
   $('#hMenu').innerHTML = `<button class="hst" data-act="homeStory" style="background:linear-gradient(110deg,${chCol})"><img src="${THUMB[next.rival]}" alt=""><div class="t"><span class="k">${esc(ch.name)} · ${esc(ch.title)}</span><b>${done ? 'Alle Sterne geholt!' : esc(next.name)}</b><small>${done ? 'Spiele Orte erneut oder ab in die Arena' : 'Gegner: ' + esc(RIVALS[next.rival].name) + ' ' + ELT[elOf(next.rival)].icon}</small><div class="pb"><i style="width:${got / all * 100}%"></i></div><small>${got}/${all} ★ Stadt befreit</small></div><span class="go">${locState(next.id).stars ? 'Spielen' : 'Weiter ▶'}</span></button>
