@@ -6792,12 +6792,25 @@ const Online = {
     else { const se = this.sess(); this.board.forEach(r => { if (se && se.user && r.id === se.user.id) r.me = true; }); }
     refresh();
   },
+  dedupe(list, myName) { const by = {}; (list || []).forEach(x => { if (!x || !x.ghost || !HEROES[x.ghost.hero]) return; if (myName && x.name === myName) return; const k = (x.name || '').toLowerCase(); if (!by[k] || String(x.updated_at || '') > String(by[k].updated_at || '')) by[k] = x; }); return Object.values(by); },
   async findOpps() {
-    let list = null; const myR = S.online.rating;
-    if (this.mode === 'supabase') { try { const se = await this.auth(); list = (await this.api(`/rest/v1/${OC.table}?select=id,name,hero,level,element,rating,ghost&id=neq.${se.user.id}&rating=gte.${myR - 250}&rating=lte.${myR + 250}&limit=30`)) || []; if (list.length < OC.pvp.opponents) list = list.concat((await this.api(`/rest/v1/${OC.table}?select=id,name,hero,level,element,rating,ghost&id=neq.${se.user.id}&order=updated_at.desc&limit=30`)) || []); list = list.filter(x => x.ghost && HEROES[x.ghost.hero]); } catch (e) { this.status = 'err'; this.err = String(e.message || e); list = null; } }
-    if (!list || !list.length) list = this.demoPlayers();
-    const seen = new Set(); list = list.filter(x => !seen.has(x.id) && seen.add(x.id));
-    this.opps = list.sort(() => Math.random() - 0.5).sort((a, b) => Math.abs(a.rating - myR) - Math.abs(b.rating - myR)).slice(0, OC.pvp.opponents);
+    let real = []; const myR = S.online.rating, me = onlineName(); this.searchMsg = '';
+    if (this.mode === 'supabase') { try { const se = await this.auth(); await this.push(); const sel = 'select=id,name,hero,level,element,rating,ghost,updated_at';
+        let list = (await this.api(`/rest/v1/${OC.table}?${sel}&id=neq.${se.user.id}&rating=gte.${myR - 300}&rating=lte.${myR + 300}&order=updated_at.desc&limit=40`)) || [];
+        if (this.dedupe(list, me).length < OC.pvp.opponents) list = list.concat((await this.api(`/rest/v1/${OC.table}?${sel}&id=neq.${se.user.id}&order=updated_at.desc&limit=40`)) || []);
+        real = this.dedupe(list, me); this.status = 'ok'; this.err = ''; } catch (e) { this.status = 'err'; this.err = String(e.message || e); } }
+    real.sort((a, b) => Math.abs(a.rating - myR) - Math.abs(b.rating - myR));
+    let opps = real.slice(0, OC.pvp.opponents);
+    if (opps.length < OC.pvp.opponents) opps = opps.concat(this.demoPlayers().sort(() => Math.random() - 0.5).slice(0, OC.pvp.opponents - opps.length));
+    this.opps = opps; refresh();
+  },
+  async searchName(term) {
+    term = (term || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 20); if (term.length < 2) { toast('Mindestens 2 Buchstaben eingeben'); return; }
+    if (this.mode !== 'supabase') { toast('Die Suche funktioniert nur mit Online-Datenbank'); return; }
+    try { const se = await this.auth(); await this.push(); const list = (await this.api(`/rest/v1/${OC.table}?select=id,name,hero,level,element,rating,ghost,updated_at&id=neq.${se.user.id}&name=ilike.*${encodeURIComponent(term)}*&order=updated_at.desc&limit=20`)) || [];
+      const found = this.dedupe(list, onlineName()); this.status = 'ok'; this.err = '';
+      if (!found.length) { this.searchMsg = `Niemand mit „${term}“ gefunden. Hat die Person das Spiel schon einmal unter Liga → Online geöffnet?`; } else { this.searchMsg = ''; this.opps = found.slice(0, 6); }
+    } catch (e) { this.status = 'err'; this.err = String(e.message || e); this.searchMsg = 'Suche fehlgeschlagen: ' + this.err; }
     refresh();
   }
 };
@@ -6831,12 +6844,13 @@ function vOnline() {
   const live = Online.mode === 'supabase', ok = live && Online.status !== 'err', O = S.online;
   if (!Online.board && !Online.loading) { Online.loading = true; Online.loadBoard().finally(() => { Online.loading = false; }); }
   const st = live ? (ok ? '<span class="elx good">● Online verbunden</span>' : `<span class="elx bad">● Keine Verbindung</span><small class="note" style="display:block">${esc(Online.err)} – Demo-Gegner werden genutzt.</small>`) : '<span class="elx">● Demo-Modus</span><small class="note" style="display:block">Noch keine Datenbank eingetragen. Die Gegner sind Demo-Spieler. Anleitung in der README.</small>';
-  const opps = Online.opps ? Online.opps.map(o => `<div class="row"><img src="${THUMB['h_' + o.ghost.hero]}" alt="" style="width:46px;height:46px"><div class="t"><b>${esc(o.name)} ${ELT[o.ghost.element || 'neutral'].icon}</b><small>${esc(HEROES[o.ghost.hero].name)} · Lv ${o.ghost.level} · Wertung ${o.rating}${o.demo ? ' · Demo' : ''}</small><div>${elInfo(elOf(S.activeHero), o.ghost.element || 'neutral')}</div></div><button class="btn gold sm" data-act="pvpGo" data-id="${esc(String(o.id))}">Kämpfen</button></div>`).join('') : '';
+  const opps = Online.opps ? Online.opps.map(o => `<div class="row"><img src="${THUMB['h_' + o.ghost.hero]}" alt="" style="width:46px;height:46px"><div class="t"><b>${esc(o.name)} ${ELT[o.ghost.element || 'neutral'].icon}</b> ${o.demo ? '<span class="elx">Demo</span>' : '<span class="elx good">● Echter Spieler</span>'}<small>${esc(HEROES[o.ghost.hero].name)} · Lv ${o.ghost.level} · Wertung ${o.rating}</small><div>${elInfo(elOf(S.activeHero), o.ghost.element || 'neutral')}</div></div><button class="btn gold sm" data-act="pvpGo" data-id="${esc(String(o.id))}">Kämpfen</button></div>`).join('') : '';
   const col = { rating: 'Wertung', arena: 'Arena', stars: 'Sterne' };
   const board = Online.board ? Online.board.map((r, i) => `<div class="olb ${r.me ? 'me' : ''}"><b>${i + 1}.</b><img src="${THUMB['h_' + (HEROES[r.hero] ? r.hero : 'bello')]}" alt=""><span>${esc(r.name)}${r.me ? ' (du)' : ''}</span><em>${r[Online.sort]} ${Online.sort === 'stars' ? '★' : Online.sort === 'arena' ? 'W.' : ''}</em></div>`).join('') : '<p class="note">Lade Rangliste …</p>';
   return `<div class="season-h" style="background:linear-gradient(90deg,#1f2a4d,#4b8fd6)"><b>Online-Liga</b><small>Kämpfe gegen die Kampf-Geister anderer Spieler. Dein Geist kämpft automatisch für dich, wenn andere dich herausfordern.</small></div>
   <div>${st}</div>
-  <div class="row"><div class="t"><b>${esc(onlineName())}</b><small>Wertung ${O.rating} · ${O.wins} Siege · ${O.losses} Niederlagen</small></div><button class="btn alt sm" data-act="onName">Name ändern</button></div>
+  <div class="row"><div class="t"><small>Dein Online-Name – den brauchen andere, um dich zu finden:</small><b style="font-size:17px">${esc(onlineName())}</b><small>Wertung ${O.rating} · ${O.wins} Siege · ${O.losses} Niederlagen</small></div><button class="btn alt sm" data-act="onName">Name ändern</button></div>
+  <div class="row"><div class="t"><b>Freund herausfordern</b><small>Namen eingeben, z. B. den Online-Namen deiner Frau</small><div style="display:flex;gap:6px;margin-top:4px"><input id="onSearch" type="search" maxlength="20" placeholder="Name suchen …" value="${esc(Online.lastTerm || '')}" style="flex:1;min-width:0;font:inherit;padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff"><button class="btn gold sm" data-act="pvpSearch">Suchen</button></div>${Online.searchMsg ? `<small class="note" style="display:block;margin-top:4px">${esc(Online.searchMsg)}</small>` : ''}</div></div>
   <div class="row"><div class="t"><b>Online-Duell</b><small>Dein Geist: ${esc(heroDef(S.activeHero).name)} ${ELT[elOf(S.activeHero)].icon} · Stärke ${totalHeroPower(S.activeHero)}</small></div><button class="btn gold" data-act="pvpFind">Gegner suchen</button></div>
   ${opps}
   <div class="tabs" style="margin-top:8px">${Object.entries(col).map(([k, l]) => `<button class="${Online.sort === k ? 'on' : ''}" data-act="lbSort" data-id="${k}">${l}</button>`).join('')}</div>
@@ -6889,6 +6903,7 @@ const ACT = {
   homeStory: () => { const next = MAPC.locations.find(l => locUnlocked(l) && !locState(l.id).stars) || MAPC.locations.find(l => locUnlocked(l) && locState(l.id).stars < 3); if (next) ui.mapSel = next.id; Sfx.play('ui'); openMap(); },
   homeGo: el => { ui.tab[el.dataset.s] = el.dataset.t; Sfx.play('ui'); openSheet(el.dataset.s, true); if (el.dataset.t === 'online' && !Online.board) Online.loadBoard(); },
   pvpFind: () => { toast('Suche Gegner …'); Online.findOpps(); },
+  pvpSearch: () => { const v = ($('#onSearch') || {}).value || ''; Online.lastTerm = v; toast('Suche …'); Online.searchName(v); },
   pvpGo: el => pvpStart(el.dataset.id),
   lbSort: el => Online.loadBoard(el.dataset.id),
   onName: () => { const n = prompt('Dein Online-Name (2–16 Zeichen):', onlineName()); if (n == null) return; const c = n.replace(/[<>"'&]/g, '').trim().slice(0, 16); if (c.length < 2) { toast('Name zu kurz'); return; } S.online.name = c; Save.queue(); Online.submit('name'); if (Online.board) Online.board = null; refresh(); },
@@ -7665,6 +7680,7 @@ $('#tutBtn').addEventListener('click', () => { Sfx.unlock(); Sfx.play('ui'); Tut
 $('#tutSkip').addEventListener('click', () => Tut.finish(true));
 addEventListener('keydown', e => {
   if (e.repeat) return; const k = e.key.toLowerCase();
+  if (e.target && e.target.id === 'onSearch') { if (k === 'enter') { e.preventDefault(); ACT.pvpSearch(); } return; }
   if (B) { if (k === 'a' || k === ' ') { e.preventDefault(); heroAttack(false); } else if (k === 's') heroBlock(); else if (k === 'd' || k === 'w') heroAttack(true); else if (k === 'q') heroSkill('heal'); else if (k === 'e') heroSkill('stun'); }
   else if (k === 'escape') { closeModal(); closeSheet(); }
 });
