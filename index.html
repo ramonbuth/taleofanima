@@ -496,7 +496,10 @@ h4{margin:12px 0 6px;font-size:15px}
       "borsti": "hero_borsti",
       "avo": "hero_avo",
       "zara": "hero_zara",
-      "gigi": "hero_gigi"
+      "gigi": "hero_gigi",
+      "hokus": "villain_hokus",
+      "flytrap": "villain_flytrap",
+      "nimbus": "villain_nimbus"
     },
     "backgrounds": {
       "battle": "bg_battle",
@@ -515,7 +518,11 @@ h4{margin:12px 0 6px;font-size:15px}
       "map3": "bg_map3",
       "fabrik": "bg_fabrik",
       "aquarium": "bg_aquarium",
-      "rathaus": "bg_rathaus"
+      "rathaus": "bg_rathaus",
+      "map4": "bg_map4",
+      "zirkus": "bg_zirkus",
+      "glashaus": "bg_glashaus",
+      "sternwarte": "bg_sternwarte"
     },
     "liveCape": "auto"
   },
@@ -2061,6 +2068,178 @@ h4{margin:12px 0 6px;font-size:15px}
           }
         ]
       }
+    },
+    {
+      "id": "hokus",
+      "name": "Hase Hokus",
+      "title": "Magier des Winterzirkus",
+      "style": "spiegelnd",
+      "element": "neutral",
+      "desc": "Ein Zauberspiegel wirft 25 % deiner normalen Treffer auf dich zurück.",
+      "taunt": "Simsalabim! Jeder Schlag gegen mich trifft – dich selbst!",
+      "sprite": "hokus",
+      "xp": 52,
+      "stats": {
+        "hp": 620,
+        "atk": 17,
+        "def": 7
+      },
+      "pattern": {
+        "interval": [
+          1.7,
+          2.5
+        ],
+        "windup": 0.75,
+        "combo": 2,
+        "dodge": 0.15,
+        "block": 0.15,
+        "counter": 0.15,
+        "reflect": 0.25
+      },
+      "ulti": {
+        "name": "Hut-Trick",
+        "hits": 5,
+        "mult": 0.6,
+        "color": "#ff6a8a"
+      },
+      "reward": {
+        "coins": [
+          60,
+          78
+        ],
+        "drops": [
+          {
+            "item": "ticket",
+            "chance": 0.3
+          },
+          {
+            "item": "maske",
+            "chance": 0.2
+          },
+          {
+            "item": "emblem",
+            "chance": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "id": "flytrap",
+      "name": "Fiona Fliegenfalle",
+      "title": "Königin des Glashauses",
+      "style": "verwurzelnd",
+      "element": "water",
+      "desc": "Ihre Ranken verwurzeln dich: 2 s lang greifst du viel langsamer an.",
+      "taunt": "Schnapp! Bleib doch noch ein bisschen … für immer.",
+      "sprite": "flytrap",
+      "xp": 54,
+      "stats": {
+        "hp": 660,
+        "atk": 16,
+        "def": 8
+      },
+      "pattern": {
+        "interval": [
+          1.8,
+          2.6
+        ],
+        "windup": 0.8,
+        "combo": 2,
+        "dodge": 0.05,
+        "block": 0.25,
+        "counter": 0.15,
+        "root": 2
+      },
+      "ulti": {
+        "name": "Ranken-Griff",
+        "hits": 4,
+        "mult": 0.75,
+        "stun": 1.2,
+        "color": "#6aa83a"
+      },
+      "reward": {
+        "coins": [
+          62,
+          80
+        ],
+        "drops": [
+          {
+            "item": "brezel",
+            "chance": 0.4
+          },
+          {
+            "item": "thermo",
+            "chance": 0.2
+          },
+          {
+            "item": "cape",
+            "chance": 0.08
+          }
+        ]
+      }
+    },
+    {
+      "id": "nimbus",
+      "name": "Nimbus der Nachtwolf",
+      "title": "Dieb der Anima-Kristalle",
+      "style": "Endboss",
+      "element": "ice",
+      "desc": "Mondgeheul betäubt, und in Phase 2 verschluckt die Mondfinsternis fast alles Licht.",
+      "taunt": "Die Anima-Kristalle gehören mir. Mit ihrer Kraft heule ich den Mond vom Himmel!",
+      "sprite": "nimbus",
+      "xp": 80,
+      "stats": {
+        "hp": 900,
+        "atk": 23,
+        "def": 10
+      },
+      "pattern": {
+        "interval": [
+          1.9,
+          2.7
+        ],
+        "windup": 0.9,
+        "combo": 2,
+        "dodge": 0.12,
+        "block": 0.22,
+        "counter": 0.22
+      },
+      "ulti": {
+        "name": "Mondgeheul",
+        "hits": 3,
+        "mult": 1.05,
+        "stun": 1.6,
+        "color": "#9fb4ff"
+      },
+      "phase2": {
+        "at": 0.5,
+        "name": "Phase 2: Mondfinsternis",
+        "desc": "Es wird stockdunkel – nur Held und Wolf leuchten noch",
+        "speed": 0.65,
+        "atkMult": 1.2,
+        "windupMult": 0.85,
+        "dark": true
+      },
+      "reward": {
+        "coins": [
+          95,
+          120
+        ],
+        "drops": [
+          {
+            "item": "emblem",
+            "chance": 0.18
+          },
+          {
+            "item": "cape",
+            "chance": 0.25
+          },
+          {
+            "item": "klingel",
+            "chance": 0.3
+          }
+        ]
+      }
     }
   ],
   "items": [
@@ -2899,6 +3078,34 @@ h4{margin:12px 0 6px;font-size:15px}
       "desc": "Schalte alle 5 exotischen Helden frei",
       "icon": "hero",
       "color": "#ff6a3d"
+    },
+    {
+      "id": "st_hokus",
+      "name": "Entzaubert",
+      "desc": "Besiege Hase Hokus",
+      "icon": "rival:hokus",
+      "color": "#ff6a8a"
+    },
+    {
+      "id": "st_flytrap",
+      "name": "Unkraut gejätet",
+      "desc": "Besiege Fiona Fliegenfalle",
+      "icon": "rival:flytrap",
+      "color": "#6aa83a"
+    },
+    {
+      "id": "st_nimbus",
+      "name": "Mondretter",
+      "desc": "Besiege Nimbus den Nachtwolf",
+      "icon": "rival:nimbus",
+      "color": "#9fb4ff"
+    },
+    {
+      "id": "st_story4",
+      "name": "Hüter der Anima",
+      "desc": "Schließe Kapitel 4 der Story ab",
+      "icon": "hero",
+      "color": "#9fb4ff"
     }
   ],
   "revenge": {
@@ -3331,6 +3538,45 @@ h4{margin:12px 0 6px;font-size:15px}
         ],
         "par": 65,
         "chapter": 3
+      },
+      {
+        "id": "zirkus",
+        "name": "Winterzirkus",
+        "desc": "Hase Hokus verzaubert das Publikum – und versteckt einen leuchtenden Kristall im Zylinder.",
+        "rival": "hokus",
+        "bg": "zirkus",
+        "pos": [
+          0.2,
+          0.45
+        ],
+        "par": 55,
+        "chapter": 4
+      },
+      {
+        "id": "glashaus",
+        "name": "Glashaus",
+        "desc": "Im Botanischen Garten wuchert alles. Fiona Fliegenfalle bewacht den zweiten Kristall.",
+        "rival": "flytrap",
+        "bg": "glashaus",
+        "pos": [
+          0.5,
+          0.27
+        ],
+        "par": 55,
+        "chapter": 4
+      },
+      {
+        "id": "sternwarte",
+        "name": "Sternwarte",
+        "desc": "Nimbus der Nachtwolf will mit allen Anima-Kristallen den Mond vom Himmel heulen.",
+        "rival": "nimbus",
+        "bg": "sternwarte",
+        "pos": [
+          0.8,
+          0.45
+        ],
+        "par": 70,
+        "chapter": 4
       }
     ],
     "chapters": [
@@ -3351,6 +3597,12 @@ h4{margin:12px 0 6px;font-size:15px}
         "name": "Kapitel 3",
         "title": "Das Silvester-Chaos",
         "bg": "map3"
+      },
+      {
+        "id": 4,
+        "name": "Kapitel 4",
+        "title": "Die Anima-Kristalle",
+        "bg": "map4"
       }
     ]
   },
@@ -3559,11 +3811,13 @@ h4{margin:12px 0 6px;font-size:15px}
     },
     "chapterStart": {
       "after:markt": 2,
-      "after:eispalast": 3
+      "after:eispalast": 3,
+      "after:rathaus": 4
     },
     "endStamp": {
       "after:eispalast": "st_story2",
-      "after:rathaus": "st_story3"
+      "after:rathaus": "st_story3",
+      "after:sternwarte": "st_story4"
     },
     "scenes": {
       "before:park": {
@@ -3962,7 +4216,113 @@ h4{margin:12px 0 6px;font-size:15px}
           },
           {
             "who": "narrator",
-            "text": "Ende von Kapitel 3. Die Kiosk-Liga hat Silvester gerettet – bis zum nächsten Abenteuer!"
+            "text": "Doch als das Feuerwerk verglüht, fallen funkelnde Kristalle vom Himmel … Kapitel 4 ist frei!"
+          }
+        ]
+      },
+      "before:zirkus": {
+        "title": "Kapitel 4 · Die Anima-Kristalle",
+        "lines": [
+          {
+            "who": "narrator",
+            "text": "Seit Neujahr leuchten überall in der Stadt seltsame Kristalle. Wer sie berührt, spürt eine uralte Tierkraft: Anima."
+          },
+          {
+            "who": "hero",
+            "text": "Jemand sammelt die Kristalle ein – die Spur führt in den Winterzirkus!"
+          },
+          {
+            "who": "hokus",
+            "text": "Simsalabim! Der Kristall ist weg … und gleich seid ihr es auch!"
+          },
+          {
+            "who": "narrator",
+            "text": "Vorsicht: Hokus' Zauberspiegel wirft manche Treffer auf dich zurück."
+          }
+        ]
+      },
+      "after:zirkus": {
+        "lines": [
+          {
+            "who": "hokus",
+            "text": "Mein schönster Trick … ruiniert!"
+          },
+          {
+            "who": "hokus",
+            "text": "Ich hab den Kristall doch nur geliehen! Für den großen Grauen aus der Sternwarte."
+          },
+          {
+            "who": "hero",
+            "text": "Ein großer Grauer? Wir finden ihn. Aber erst holen wir den nächsten Kristall."
+          }
+        ]
+      },
+      "before:glashaus": {
+        "lines": [
+          {
+            "who": "flytrap",
+            "text": "Schnapp! Mein Kristall lässt meine Ranken wachsen und wachsen …"
+          },
+          {
+            "who": "narrator",
+            "text": "Achtung: Ihre Ranken verwurzeln dich – blocken lohnt sich doppelt!"
+          }
+        ]
+      },
+      "after:glashaus": {
+        "lines": [
+          {
+            "who": "flytrap",
+            "text": "Na gut … ich lass los. Aber Nimbus wird euch das nie verzeihen."
+          },
+          {
+            "who": "fuchsia",
+            "text": "Nimbus? Den kenne ich. Er war früher mein Wächter – bevor er die Dunkelheit lieben lernte."
+          },
+          {
+            "who": "hero",
+            "text": "Dann auf zur Sternwarte, bevor er alle Kristalle hat!"
+          }
+        ]
+      },
+      "before:sternwarte": {
+        "lines": [
+          {
+            "who": "nimbus",
+            "text": "Die Anima-Kristalle gehören mir. Mit ihrer Kraft heule ich den Mond vom Himmel!"
+          },
+          {
+            "who": "hero",
+            "text": "Die Anima gehört allen Tieren der Stadt – nicht nur dir!"
+          },
+          {
+            "who": "nimbus",
+            "text": "Dann zeigt mir, was eure Anima wert ist."
+          }
+        ]
+      },
+      "after:sternwarte": {
+        "fx": "fireworks",
+        "lines": [
+          {
+            "who": "nimbus",
+            "text": "Der Mond … er leuchtet wieder …"
+          },
+          {
+            "who": "nimbus",
+            "text": "Ich wollte nur, dass mich jemand sieht. In der Dunkelheit sieht einen niemand."
+          },
+          {
+            "who": "fuchsia",
+            "text": "Wir sehen dich, Nimbus. Komm mit uns – im Kiosk ist es hell und warm."
+          },
+          {
+            "who": "narrator",
+            "text": "Die Anima-Kristalle kehren zu den Tieren der Stadt zurück. Jeder Held spürt neue Kraft."
+          },
+          {
+            "who": "narrator",
+            "text": "Ende von Kapitel 4 – die Geschichte von TaleOfAnima geht weiter …"
           }
         ]
       }
@@ -4523,7 +4883,7 @@ const Story = {
   play(key, done, replay) {
     const sc = STORY.scenes[key]; if (!sc) { done && done(); return; }
     const el = $('#story'); this.cur = { key, sc, i: -1, done, replay, typing: null };
-    el.classList.add('on'); renderHome(); el.querySelectorAll('.sp').forEach(i => { i.className = 'sp ' + (i.classList.contains('l') ? 'l' : 'r'); i.removeAttribute('src'); });
+    el.classList.add('on'); renderHome(); el.querySelectorAll('.sp').forEach(i => { i.className = 'sp ' + (i.classList.contains('l') ? 'l' : 'r'); i.removeAttribute('src'); delete i.dataset.who; });
     const ch = el.querySelector('.stitle'); ch.className = 'stitle'; this.hudWas = $('#hud').classList.contains('hide'); $('#hud').classList.add('hide'); ch.textContent = '';
     if (sc.title) { ch.textContent = sc.title; void ch.offsetWidth; ch.classList.add('go'); Sfx.play('crit'); Haptics.buzz('heavy'); }
     el.querySelector('.sbox').style.visibility = sc.title ? 'hidden' : '';
@@ -4537,7 +4897,7 @@ const Story = {
     c.i++; if (c.i >= c.sc.lines.length) { this.end(); return; }
     const ln = c.line = c.sc.lines[c.i], P = portraitOf(ln.who), el = $('#story'), box = el.querySelector('.sbox');
     box.className = 'sbox ' + (P ? P.side : 'nar'); el.querySelector('.snm').textContent = P ? P.name : '';
-    ['l', 'r'].forEach(side => { const im = el.querySelector('.sp.' + side); if (P && P.side === side) { if (im.dataset.who !== ln.who) { im.src = P.url; im.dataset.who = ln.who; im.classList.remove('in'); void im.offsetWidth; } im.classList.add('in', 'talk'); im.classList.remove('dim'); } else if (im.classList.contains('in')) { im.classList.add('dim'); im.classList.remove('talk'); } });
+    ['l', 'r'].forEach(side => { const im = el.querySelector('.sp.' + side); if (P && P.side === side) { if (im.dataset.who !== ln.who || !im.getAttribute('src')) { im.src = P.url; im.dataset.who = ln.who; im.classList.remove('in'); void im.offsetWidth; } im.classList.add('in', 'talk'); im.classList.remove('dim'); } else if (im.classList.contains('in')) { im.classList.add('dim'); im.classList.remove('talk'); } });
     const tx = el.querySelector('.stx'); tx.textContent = ''; let k = 0;
     if (RM) { tx.textContent = ln.text; return; }
     c.typing = setInterval(() => { k += 2; tx.textContent = ln.text.slice(0, k); if (k % 6 === 0) Sfx.play('ui', { vol: 0.25 }); if (k >= ln.text.length) { clearInterval(c.typing); c.typing = null; const im = el.querySelector('.sp.talk'); im && im.classList.remove('talk'); } }, 28);
@@ -5375,6 +5735,93 @@ function zebraWing(g, t, st, x, y, sc, far) {
   for (let i = 0; i < 5; i++) { g.save(); g.rotate(0.22 * i); sh(g, far ? '#d8c8ff' : (i % 2 ? '#f3eeff' : '#ffffff'), E(-92 + i * 4, 0, 100 - i * 10, 22), 6); if (!far) sh(g, '#b48cff', E(-172 + i * 14, 0, 14, 12), 0); g.restore(); }
   sh(g, far ? '#c9b8f0' : '#e6dcff', E(-34, 4, 48, 28), 6); g.restore();
 }
+function drawRabbit(g, o) {
+  prep(g); const WH = '#f4f2f7', PK = '#f3b7c6', BK = '#2f2c33', RD = '#c0304e';
+  sh(g, RD, POLY(210, 260, 140, 470, 250, 440), 7); sh(g, '#7b1f34', POLY(214, 268, 160, 450, 236, 430), 0);
+  sh(g, WH, E(246, 482, 30, 11), 6); sh(g, WH, E(316, 482, 30, 11), 6);
+  sh(g, WH, RR(224, 400, 44, 78, 20)); sh(g, WH, RR(294, 400, 44, 78, 20));
+  sh(g, BK, E(280, 340, 74, 98)); sh(g, '#fff', POLY(262, 260, 300, 260, 292, 400, 270, 400), 0); sh(g, RD, POLY(266, 266, 296, 266, 281, 290), 4);
+  sh(g, WH, E(234, 104, 22, 70, -0.15)); sh(g, PK, E(234, 108, 11, 52, -0.15), 0);
+  sh(g, WH, E(300, 96, 22, 70, 0.12)); sh(g, PK, E(300, 100, 11, 52, 0.12), 0);
+  sh(g, WH, E(288, 200, 80, 68)); sh(g, PK, E(354, 212, 10, 8), 4);
+  sh(g, '#ff6a8a', E(316, 192, 15, 13), 5); sh(g, OUT, E(319, 193, 6, 7), 0); sh(g, '#ff6a8a', E(352, 188, 12, 11), 5); sh(g, OUT, E(354, 189, 5, 6), 0);
+  line(g, OUT, 6, [300, 168, 330, 176]); line(g, OUT, 6, [342, 170, 364, 164]);
+  g.beginPath(); g.moveTo(322, 236); g.quadraticCurveTo(342, 250, 360, 232); g.lineWidth = 5; g.strokeStyle = OUT; g.stroke();
+  [[350, 218, 400, 210], [350, 226, 398, 232]].forEach(p => line(g, OUT, 3, p));
+  sh(g, BK, RR(232, 128, 110, 16, 6), 6); sh(g, BK, RR(248, 46, 78, 88, 8), 6); sh(g, RD, RR(248, 110, 78, 14, 3), 3);
+  line(g, OUT, 12, [348, 330, 420, 260]); line(g, BK, 7, [348, 330, 420, 260]); sh(g, '#fff', RR(410, 248, 20, 20, 4), 4); sh(g, '#ffd35c', STAR(430, 240, 14, 6), 3);
+  sh(g, WH, E(346, 334, 18, 16), 6);
+}
+function drawFlytrap(g, o) {
+  prep(g); const GR = '#5fa83a', DG = '#3a7a24', RD = '#d9443a', PK = '#f3a0a8';
+  sh(g, '#c98b2c', POLY(190, 410, 370, 410, 350, 484, 210, 484), 8); sh(g, '#a86a1e', RR(180, 398, 200, 24, 8), 7);
+  g.beginPath(); g.moveTo(280, 400); g.bezierCurveTo(250, 330, 310, 300, 286, 240); g.lineWidth = 34; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 22; g.strokeStyle = DG; g.stroke();
+  sh(g, GR, c => { c.moveTo(270, 380); c.quadraticCurveTo(170, 360, 150, 300); c.quadraticCurveTo(220, 320, 272, 360); c.closePath(); }, 7);
+  sh(g, GR, c => { c.moveTo(292, 360); c.quadraticCurveTo(390, 350, 420, 290); c.quadraticCurveTo(350, 310, 290, 340); c.closePath(); }, 7);
+  [[160, 420, 120, 380], [400, 420, 440, 370]].forEach(([x0, y0, x1, y1]) => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 - 10, y1 - 30, x1, y1); g.lineWidth = 14; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 8; g.strokeStyle = DG; g.stroke(); });
+  const mo = o.phase2 ? 0.5 : 0.35;
+  sh(g, GR, c => { c.moveTo(250, 220); c.quadraticCurveTo(300, 90, 420, 140); c.quadraticCurveTo(360, 190, 250, 220); c.closePath(); }, 8);
+  sh(g, PK, c => { c.moveTo(262, 214); c.quadraticCurveTo(310, 130, 400, 146); c.quadraticCurveTo(350, 184, 262, 214); c.closePath(); }, 0);
+  sh(g, GR, c => { c.moveTo(250, 228); c.quadraticCurveTo(320, 320, 420, 250); c.quadraticCurveTo(350, 220, 250, 228); c.closePath(); }, 8);
+  sh(g, PK, c => { c.moveTo(262, 232); c.quadraticCurveTo(320, 298, 404, 254); c.quadraticCurveTo(350, 236, 262, 232); c.closePath(); }, 0);
+  for (let i = 0; i < 7; i++) { const x = 290 + i * 18; sh(g, '#fff', POLY(x, 176 + i * 2, x + 6, 196, x + 12, 178 + i * 2), 2); sh(g, '#fff', POLY(x, 266 - i * 2, x + 6, 246, x + 12, 264 - i * 2), 2); }
+  sh(g, '#fff', E(300, 132, 16, 14), 5); sh(g, OUT, E(304, 134, 6, 7), 0); sh(g, '#fff', E(340, 120, 14, 12), 5); sh(g, OUT, E(343, 122, 5, 6), 0);
+  line(g, OUT, 5, [286, 112, 312, 122]); line(g, OUT, 5, [330, 104, 354, 110]);
+  sh(g, RD, STAR(244, 160, 18, 7, 5), 4); sh(g, '#ffd35c', E(244, 160, 6, 6), 0);
+}
+function drawWolf(g, o) {
+  prep(g); const BL = o.phase2 ? '#2a2a5a' : '#4a5a8a', LT = '#c9d6f0', DK = '#1f2a4d', GL = o.phase2 ? '#7cf0ff' : '#ffd35c';
+  if (o.phase2) { g.save(); g.globalAlpha = 0.3; sh(g, '#9fb4ff', E(280, 300, 210, 210), 0); g.restore(); }
+  g.beginPath(); g.moveTo(200, 380); g.bezierCurveTo(120, 380, 90, 300, 120, 250); g.lineCap = 'round'; g.lineWidth = 56; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 42; g.strokeStyle = BL; g.stroke(); sh(g, LT, E(118, 254, 16, 16), 0);
+  sh(g, DK, E(244, 482, 30, 11), 6); sh(g, DK, E(320, 482, 30, 11), 6);
+  sh(g, BL, RR(220, 396, 48, 82, 22)); sh(g, BL, RR(292, 396, 48, 82, 22));
+  sh(g, BL, E(280, 330, 90, 110)); sh(g, LT, E(302, 350, 50, 76), 0);
+  sh(g, DK, c => { c.moveTo(196, 280); c.quadraticCurveTo(160, 380, 190, 470); c.lineTo(240, 440); c.quadraticCurveTo(220, 360, 240, 290); c.closePath(); }, 7);
+  sh(g, GL, c => { c.arc(288, 300, 24, 0.6, 5.7); c.arc(300, 300, 20, 5.4, 0.9, true); c.closePath(); }, 4);
+  sh(g, BL, POLY(240, 160, 236, 80, 284, 140), 7); sh(g, LT, POLY(246, 150, 244, 104, 272, 140), 0);
+  sh(g, BL, POLY(300, 136, 330, 66, 346, 150), 7); sh(g, LT, POLY(308, 134, 328, 92, 336, 146), 0);
+  sh(g, BL, E(298, 200, 80, 66)); sh(g, BL, POLY(330, 190, 430, 226, 340, 256), 0);
+  g.beginPath(); g.moveTo(330, 188); g.lineTo(430, 226); g.lineTo(340, 258); g.lineWidth = 12; g.strokeStyle = OUT; g.stroke();
+  sh(g, LT, c => { c.moveTo(340, 240); c.quadraticCurveTo(390, 250, 428, 230); c.quadraticCurveTo(400, 262, 342, 258); c.closePath(); }, 0);
+  sh(g, OUT, E(428, 226, 11, 9), 0);
+  sh(g, GL, E(318, 196, 13, 9, -0.2), 4); sh(g, OUT, E(320, 197, 4, 7), 0); sh(g, GL, E(354, 192, 11, 8, -0.2), 4); sh(g, OUT, E(356, 193, 3, 6), 0);
+  line(g, OUT, 6, [300, 178, 332, 186]); line(g, OUT, 6, [344, 182, 368, 174]);
+  sh(g, '#fff', POLY(366, 252, 372, 268, 378, 252), 2); sh(g, '#fff', POLY(392, 248, 398, 262, 404, 246), 2);
+  sh(g, BL, E(392, 340, 18, 16), 6); line(g, OUT, 10, [392, 340, 430, 300]); sh(g, '#9fe3ff', POLY(420, 290, 434, 260, 448, 290, 434, 316), 5);
+}
+function drawCircusBg(g) {
+  prep(g); g.fillStyle = '#3a1a3e'; g.fillRect(0, 0, 1600, 900);
+  for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#c0304e' : '#f4efe6'; g.beginPath(); g.moveTo(800, -40); g.lineTo(-200 + i * 125, 640); g.lineTo(-200 + (i + 1) * 125, 640); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(30,10,40,.35)'; g.fillRect(0, 0, 1600, 640);
+  [[300, '#ffd35c'], [1300, '#7cf0c8']].forEach(([x, col]) => { const gr = g.createLinearGradient(800, 0, x, 640); gr.addColorStop(0, 'rgba(255,255,255,.0)'); gr.addColorStop(1, 'rgba(255,240,180,.35)'); g.fillStyle = gr; g.beginPath(); g.moveTo(780, 0); g.lineTo(820, 0); g.lineTo(x + 160, 640); g.lineTo(x - 160, 640); g.closePath(); g.fill(); });
+  for (let i = 0; i < 26; i++) { const x = 40 + i * 62, y = 560 + (i % 2) * 14; g.fillStyle = ['#ffd35c', '#ff6a8a', '#7cf0c8', '#9fb4ff'][i % 4]; g.beginPath(); g.arc(x, y, 9, 0, 6.3); g.fill(); }
+  sh(g, '#c0304e', c => { c.ellipse(800, 700, 760, 110, 0, 0, 6.29); }, 8); sh(g, '#d9a066', c => { c.ellipse(800, 700, 700, 90, 0, 0, 6.29); }, 0);
+  for (let i = 0; i < 12; i++) { g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(140 + i * 110, 640, 4, 140); }
+  sh(g, '#3a7ad6', RR(160, 560, 140, 80, 12), 6); sh(g, '#ffd35c', STAR(230, 600, 26, 11), 4);
+}
+function drawGreenhouseBg(g) {
+  prep(g); const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#bfe6d0'); gr.addColorStop(1, '#e9f7ea'); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900);
+  g.strokeStyle = '#4a6a5a'; g.lineWidth = 10; for (let x = 0; x <= 1600; x += 160) { g.beginPath(); g.moveTo(x, 640); g.lineTo(x, 120); g.lineTo(800, -60); g.stroke(); } for (let y = 160; y < 640; y += 120) { g.beginPath(); g.moveTo(0, y); g.lineTo(1600, y); g.stroke(); }
+  const r = seeded('gh'); for (let i = 0; i < 14; i++) { const x = r() * 1600, y = 420 + r() * 200, h = 120 + r() * 200; g.beginPath(); g.moveTo(x, 650); g.bezierCurveTo(x - 40, 650 - h * 0.5, x + 40, 650 - h * 0.8, x + r() * 40 - 20, 650 - h); g.lineWidth = 14; g.strokeStyle = '#3a7a24'; g.stroke(); sh(g, ['#5fa83a', '#7cc84a', '#3a7a24'][i % 3], E(x + r() * 40 - 20, 650 - h, 30 + r() * 30, 18 + r() * 14, r() * 3), 5); }
+  [[260, '#ff6a8a'], [1340, '#ffd35c'], [900, '#b48cff']].forEach(([x, col]) => { for (let k = 0; k < 6; k++) sh(g, col, E(x + Math.cos(k) * 22, 470 + Math.sin(k) * 22, 16, 16), 3); sh(g, '#fff6ea', E(x, 470, 12, 12), 3); });
+  for (let i = 0; i < 6; i++) { g.save(); g.globalAlpha = 0.35; sh(g, '#fff', E(200 + i * 260, 160 + (i % 2) * 60, 90, 40), 0); g.restore(); }
+  sh(g, '#8a6a4a', RR(-10, 640, 1620, 280, 0), 6); for (let x = 0; x < 1600; x += 90) sh(g, '#a07a54', RR(x, 660 + (x / 90 % 2) * 20, 70, 30, 8), 0);
+}
+function drawObservatoryBg(g) {
+  prep(g); const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#0b1030'); gr.addColorStop(1, '#2a2a6a'); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900);
+  const r = seeded('obs'); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${0.4 + r() * 0.6})`; g.beginPath(); g.arc(r() * 1600, r() * 560, 1 + r() * 2.5, 0, 6.3); g.fill(); }
+  sh(g, '#fff6d8', E(1280, 170, 110, 110), 6); sh(g, 'rgba(200,190,150,.5)', E(1250, 140, 22, 18), 0); sh(g, 'rgba(200,190,150,.5)', E(1320, 210, 16, 12), 0);
+  sh(g, '#cfd6e6', c => { c.moveTo(380, 640); c.lineTo(380, 380); c.arc(640, 380, 260, Math.PI, 0); c.lineTo(900, 640); c.closePath(); }, 9);
+  sh(g, '#1f2a4d', RR(600, 130, 80, 250, 6), 0); line(g, OUT, 30, [640, 330, 820, 150]); line(g, '#9aa0ab', 20, [640, 330, 820, 150]); sh(g, '#e8b632', E(820, 150, 22, 22), 6);
+  for (let i = 0; i < 5; i++) line(g, 'rgba(0,0,0,.15)', 4, [420 + i * 110, 640, 420 + i * 110, 400 - Math.sin(i / 4 * Math.PI) * 120]);
+  [[180, 520], [1100, 500], [1460, 560]].forEach(([x, y]) => { sh(g, '#9fe3ff', POLY(x, y - 60, x + 26, y, x, y + 30, x - 26, y), 5); g.save(); g.globalAlpha = 0.4; sh(g, '#e6f7ff', E(x, y - 10, 50, 50), 0); g.restore(); });
+  sh(g, '#3a3a6a', RR(-10, 640, 1620, 280, 0), 6); for (let x = 0; x < 1600; x += 120) line(g, 'rgba(255,255,255,.08)', 3, [x, 640, x - 60, 900]);
+}
+function drawMap4Bg(g) {
+  drawMapBg(g); g.fillStyle = 'rgba(40,20,90,.45)'; g.fillRect(0, 0, 1600, 900);
+  const r = seeded('m4'); for (let i = 0; i < 18; i++) { const x = r() * 1600, y = r() * 900; g.save(); g.globalAlpha = 0.35; sh(g, '#e6f7ff', E(x, y, 30, 30), 0); g.restore(); sh(g, '#9fe3ff', POLY(x, y - 22, x + 10, y, x, y + 12, x - 10, y), 3); }
+  sh(g, '#fff6d8', E(1400, 140, 70, 70), 6);
+}
 function drawBadger(g, o) {
   prep(g); const GY = '#8c9097', WH = '#f4f1ea', BK = '#2f2c33', VEST = '#8c3b2e', BELT = '#5b3a22', GOLD = '#e8b632';
   sh(g, BK, RR(200, 412, 66, 70, 26)); sh(g, BK, RR(292, 412, 66, 70, 26));
@@ -5628,7 +6075,7 @@ async function loadAssets() {
   const res = await Promise.all(names.map(loadImg));
   names.forEach((n, i) => { if (res[i]) PNG[n] = res[i]; });
   const A = CFG.assets.sprites, keyed = n => { const c = toCanvas(PNG[n], 512); return CFG.assets.autoKeyWhite ? keyWhite(c) : c; };
-  const rivalDraw = { beaver: drawBeaver, octo: drawOcto, chamel: drawChamel, bat: drawBat, rat: drawRat, fox: drawFox, sloth: drawSloth, cat: drawCat, weasel: drawWeasel, raccoon: drawRaccoon, owl: drawOwl, snowman: drawSnowman, badger: drawBadger };
+  const rivalDraw = { hokus: drawRabbit, flytrap: drawFlytrap, nimbus: drawWolf, beaver: drawBeaver, octo: drawOcto, chamel: drawChamel, bat: drawBat, rat: drawRat, fox: drawFox, sloth: drawSloth, cat: drawCat, weasel: drawWeasel, raccoon: drawRaccoon, owl: drawOwl, snowman: drawSnowman, badger: drawBadger };
   CFG.rivals.forEach(({ id, phase2 }) => { const f = A[id]; SPR[id] = spriteFrom(PNG[f] ? keyed(f) : proc(rivalDraw[id] || drawCat, { villain: true }, 512, true)); THUMB[id] = thumb(SPR[id].img); if (phase2) { const f2 = f + '_phase2'; SPR[id + '_p2'] = spriteFrom(PNG[f2] ? keyed(f2) : PNG[f] ? SPR[id].img : proc(rivalDraw[id] || drawCat, { villain: true, phase2: true }, 512, true)); } });
   CFG.heroes.forEach(d => { const f = A[d.id]; const sp = spriteFrom(PNG[f] ? keyed(f) : proc(HERO_DRAW[d.id] || HERO_DRAW.bello, {}, 512)); sp.png = !!PNG[f]; SPR['h_' + d.id] = sp; });
   CFG.items.forEach(it => { const c = PNG[it.icon] ? keyed(it.icon) : proc(ICON_DRAW[it.id] || ICON_DRAW.biscuit, {}, 256); ICON[it.id] = { img: c, url: thumb(c, 96) }; });
@@ -5678,7 +6125,7 @@ function bgSource(scene) {
     const k = 'kiosk:' + th.id; if (!BGSRC[k]) BGSRC[k] = procBg(g => drawKioskBg(g, th.colors));
     return BGSRC[k];
   }
-  if (scene === 'map') { const ch = mapChap(), f = CFG.assets.backgrounds[ch.bg]; if (PNG[f]) return PNG[f]; return BGSRC[ch.bg] || (BGSRC[ch.bg] = procBg(ch.bg === 'map3' ? drawMap3Bg : ch.bg === 'map2' ? drawMap2Bg : drawMapBg)); }
+  if (scene === 'map') { const ch = mapChap(), f = CFG.assets.backgrounds[ch.bg]; if (PNG[f]) return PNG[f]; return BGSRC[ch.bg] || (BGSRC[ch.bg] = procBg(ch.bg === 'map4' ? drawMap4Bg : ch.bg === 'map3' ? drawMap3Bg : ch.bg === 'map2' ? drawMap2Bg : drawMapBg)); }
   const loc = LOCS[curLoc()], bgId = loc ? loc.bg : 'park', f = CFG.assets.backgrounds[bgId];
   if (f && PNG[f]) return PNG[f];
   return BGSRC['loc:' + bgId] || (BGSRC['loc:' + bgId] = procBg(LOC_DRAW[bgId] || drawBattleBg));
@@ -5772,7 +6219,7 @@ function drawMapBg(g) {
   for (let i = 0; i < 80; i++) { const x = r() * 1600, y = r() * 900, w = 40 + r() * 50, h = 30 + r() * 40; sh(g, cols[i % 4], RR(x, y, w, h, 6), 4); sh(g, 'rgba(138,74,58,.5)', RR(x + 5, y + 5, w - 10, (h - 10) / 2, 3), 0); }
   for (let i = 0; i < 60; i++) { const x = r() * 1600, y = r() * 900; sh(g, '#2f6b5a', E(x, y, 15, 15), 4); sh(g, '#f4f7fb', E(x - 4, y - 5, 7, 5), 0); }
 }
-const LOC_DRAW = { fabrik: drawFactoryBg, aquarium: drawAquariumBg, rathaus: drawTownHallBg, altstadt: drawOldTownBg, ubahn: drawSubwayBg, eispalast: drawIcePalaceBg, park: drawBattleBg, bahnhof: drawStationBg, hafen: drawHarborBg, bibliothek: drawLibraryBg, freibad: drawPoolBg, markt: drawMarketBg };
+const LOC_DRAW = { zirkus: drawCircusBg, glashaus: drawGreenhouseBg, sternwarte: drawObservatoryBg, fabrik: drawFactoryBg, aquarium: drawAquariumBg, rathaus: drawTownHallBg, altstadt: drawOldTownBg, ubahn: drawSubwayBg, eispalast: drawIcePalaceBg, park: drawBattleBg, bahnhof: drawStationBg, hafen: drawHarborBg, bibliothek: drawLibraryBg, freibad: drawPoolBg, markt: drawMarketBg };
 function procBg(fn) { const c = mkCanvas(1600, 900); fn(c.getContext('2d')); return c; }
 
 /* ---------- Bühne, Layout, Querformat ---------- */
@@ -5924,6 +6371,10 @@ function drawEpicBattleFx(hx, rx, gy, s) {
     if (Math.random() < 0.6) FX.parts.push({ x, y: gy, vx: rand(-80, 80), vy: rand(-120, -40), g: 400, rot: 0, vr: 0, t: 0, life: 0.5, kind: 'snow', col: '#fff', size: rand(4, 8), drag: 0.98 }); }
   if (B.dashFx && B.dashFx.t < 0.9) { const k = 1 - B.dashFx.t / 0.9, img = heroBake(B.hid); cx.save(); for (let i = 0; i < 5; i++) { const u = ((B.dashFx.t * 3 + i / 5) % 1), x = hx + (rx - s * 0.35 - hx) * u; cx.globalAlpha = 0.35 * k * (1 - u * 0.5); cx.drawImage(img, x - s / 2, gy - s + s * CFG.assets.footPad, s, s); } cx.restore();
     cx.save(); cx.globalAlpha = 0.5 * k; cx.strokeStyle = '#d8b4ff'; cx.lineWidth = 4; for (let i = 0; i < 8; i++) { const y = gy - s * (0.2 + i * 0.09); cx.beginPath(); cx.moveTo(hx, y); cx.lineTo(rx - s * 0.3, y + rand(-6, 6)); cx.stroke(); } cx.restore(); }
+  if (B.hero.rootT > 0) { const k = Math.min(1, B.hero.rootT / 0.4); cx.save(); cx.globalAlpha = k; cx.lineCap = 'round'; for (let i = 0; i < 5; i++) { const x0 = hx - s * 0.3 + i * s * 0.15, w = Math.sin(clock * 3 + i) * s * 0.04; cx.beginPath(); cx.moveTo(x0, gy + 4); cx.quadraticCurveTo(x0 + w + s * 0.05, gy - s * 0.25, x0 - w, gy - s * (0.35 + (i % 2) * 0.1)); cx.lineWidth = 12; cx.strokeStyle = OUT; cx.stroke(); cx.lineWidth = 7; cx.strokeStyle = '#5fa83a'; cx.stroke(); sh(cx, '#7cc84a', E(x0 - w, gy - s * (0.35 + (i % 2) * 0.1), 10, 6, 0.6), 3); } cx.restore(); }
+  if (B.rival.phase2 && B.R.phase2 && B.R.phase2.dark && B.phase !== 'end') { cx.save(); cx.setTransform(DPR, 0, 0, DPR, 0, 0); const dk = cx.createRadialGradient(0, 0, 0, 0, 0, 1); cx.fillStyle = 'rgba(5,6,24,.82)'; cx.beginPath(); cx.rect(0, 0, W, H); [[hx, gy - s * 0.45], [rx, gy - s * 0.45]].forEach(([x, y]) => { cx.moveTo(x + s * 0.62, y); cx.arc(x, y, s * 0.62, 0, 6.3, true); }); cx.fill('evenodd');
+    [[hx, gy - s * 0.45], [rx, gy - s * 0.45]].forEach(([x, y]) => { const g2 = cx.createRadialGradient(x, y, s * 0.35, x, y, s * 0.62); g2.addColorStop(0, 'rgba(5,6,24,0)'); g2.addColorStop(1, 'rgba(5,6,24,.82)'); cx.fillStyle = g2; cx.beginPath(); cx.arc(x, y, s * 0.62, 0, 6.3); cx.fill(); });
+    for (let i = 0; i < 20; i++) { cx.fillStyle = `rgba(255,255,255,${0.3 + 0.3 * Math.sin(clock * 2 + i)})`; cx.beginPath(); cx.arc((i * 137) % W, (i * 71) % (H * 0.5), 1.5, 0, 6.3); cx.fill(); } cx.restore(); }
   if (B.inkT > 0 && B.ink) { const k = Math.min(1, B.inkT / 0.6); cx.save(); cx.globalAlpha = k; B.ink.forEach(b => { const x = b.x * W, y = b.y * H, R0 = b.r * Math.max(W, H); cx.fillStyle = '#2a1840'; cx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, d = R0 * (0.82 + 0.12 * Math.sin(a * 3 + b.k) + 0.06 * Math.sin(a * 7 + b.k * 2)); cx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } cx.closePath(); cx.fill(); cx.beginPath(); cx.arc(x - R0 * 0.7, y - R0 * 0.8, R0 * 0.12, 0, 6.3); cx.fill(); cx.beginPath(); cx.arc(x + R0 * 0.9, y + R0 * 0.6, R0 * 0.18, 0, 6.3); cx.fill(); }); cx.restore(); }
   if (B.tidal) { const td = B.tidal, k = Math.min(1, td.t / 0.6), x = td.x0 + (td.x1 - td.x0) * k, hW = s * 0.9 * Math.min(1, td.t / 0.15) * (td.t > 0.7 ? Math.max(0, 1 - (td.t - 0.7) / 0.3) : 1);
     if (hW > 0) { cx.save(); cx.beginPath(); cx.moveTo(-20, gy + 10); cx.lineTo(x - s * 0.5, gy + 10); cx.quadraticCurveTo(x - s * 0.1, gy - hW * 1.1, x + s * 0.25, gy - hW * 0.8); cx.quadraticCurveTo(x + s * 0.05, gy - hW * 0.55, x + s * 0.3, gy - hW * 0.3); cx.quadraticCurveTo(x + s * 0.3, gy, x + s * 0.4, gy + 10); cx.lineTo(-20, gy + 10); cx.closePath();
@@ -5993,7 +6444,7 @@ function heroAttack(special) {
   if (heroBusy()) return;
   if (B.tut) B.tut.hits++;
   const h = B.hero, counter = B.t < h.counterUntil; if (!counter && h.cdT > 0) return; if (counter) h.counterUntil = 0;
-  h.cdT = h.cd; setAnim(h.anim, 'attack', counter ? 0.3 : 0.42); Sfx.play('whoosh'); later(counter ? 0.15 : 0.21, () => resolveHeroHit(counter));
+  h.cdT = h.cd * (h.rootT > 0 ? 1.9 : 1); setAnim(h.anim, 'attack', counter ? 0.3 : 0.42); Sfx.play('whoosh'); later(counter ? 0.15 : 0.21, () => resolveHeroHit(counter));
 }
 function heroBlock() { if (heroBusy()) return; const h = B.hero; if (h.blockCd > 0) return; h.blockAt = B.t; h.blockCd = CFG.battle.blockCooldown; setAnim(h.anim, 'block', CFG.battle.blockWindow); }
 function resolveHeroHit(counter) {
@@ -6010,6 +6461,7 @@ function resolveHeroHit(counter) {
     dmg *= 0.25; blocked = true; setAnim(r.anim, 'block', 0.45); addFloat(rx, y - 26, 'Block', '#cfe6ff', 20);
     if (P.counter && Math.random() < P.counter) { r.quick = true; r.next = Math.min(r.next, 0.12); }
   }
+  if (!counter && !blocked && P.reflect && Math.random() < P.reflect) { const v = Math.max(1, Math.round(dmg * 0.5)); h.hp = Math.max(1, h.hp - v); B.stats.taken += v; addFloat(rx, y - 30, 'Gespiegelt!', '#ff6a8a', 24); addFloat(hx0, y, '-' + v, '#ffb0a0', 24); burst(rx - s * 0.2, y + s * 0.1, 'confetti', 14, { cols: ['#ff6a8a', '#fff', '#ffd35c'], g: 200 }); Sfx.play('block'); setAnim(h.anim, 'hit', 0.25); return; }
   dmg = Math.max(1, Math.round(dmg)); r.hp = Math.max(0, r.hp - dmg); lifeSteal(dmg, blocked);
   { const st = B.stats, kind = counter ? 'Konter' : crit ? 'Krit' : 'Treffer'; st.dealt += dmg; if (crit) st.crits++; if (counter) { st.counters++; questEvent('counter'); } if (dmg > st.best.dmg) st.best = { dmg, kind, t: B.t }; }
   if (blocked) Sfx.play('block'); else { Sfx.play(crit || counter ? 'crit' : 'hit'); Haptics.buzz(crit || counter ? 'heavy' : 'hit'); }
@@ -6165,6 +6617,7 @@ function resolveRivalHit(ult) {
   const PP = B.R.pattern;
   if (dmg > 0 && PP.drain) { const v = Math.round(Math.min(r.max - r.hp, dmg * PP.drain)); if (v > 0) { r.hp += v; addFloat(rx0, y - 30, '+' + v, '#ff7a8a', 24); burst(hx, y + 20, 'ember', 6, { col: '#c0392b', dir: 0, spread: 0.3, g: 0, vmin: 200, vmax: 360, lmin: 0.4, lmax: 0.6 }); } }
   { const pn = passive('powerNap'); if (pn && !h.napped && h.hp > 0 && h.hp / h.max < 0.3) { h.napped = true; const v = Math.round(h.max * pn); h.hp = Math.min(h.max, h.hp + v); addFloat(hx, y - 80, 'Powernap! +' + v, '#e6dcff', 26); burst(hx, y - 40, 'bubble', 16, { col: '#e6dcff', g: -60, vmin: 40, vmax: 140 }); Sfx.play('heal'); } }
+  if (dmg > 0 && PP.root) { h.rootT = PP.root; addFloat(hx, y - 60, 'Verwurzelt!', '#7cc84a', 20); }
   if (dmg > 0 && PP.burn) { h.burnT = PP.burn.dur; h.burnDps = PP.burn.dps; addFloat(hx, y - 60, 'Brennt!', '#ff8a5c', 20); }
   if (dmg > 0 && PP.ink && Math.random() < PP.ink) { B.inkT = 3.5; B.ink = Array.from({ length: 5 }, () => ({ x: rand(0.15, 0.85), y: rand(0.2, 0.7), r: rand(0.09, 0.16), k: Math.random() * 6 })); addFloat(hx, y - 70, 'Tinte!', '#d8b4ff', 24); Sfx.play('whoosh'); }
   if (!blocking && PP.steal && h.en > 0) { const v = Math.min(h.en, PP.steal); h.en -= v; addFloat(hx, y - 70, '−' + v + ' Energie', '#ffd35c', 20); }
@@ -6572,7 +7025,7 @@ function renderHome() {
   el.classList.toggle('on', show); if (!show) return;
   const next = MAPC.locations.find(l => locUnlocked(l) && !locState(l.id).stars) || MAPC.locations.find(l => locUnlocked(l) && locState(l.id).stars < 3) || MAPC.locations[MAPC.locations.length - 1];
   const ch = MAPC.chapters.find(c => c.id === (next.chapter || 1)), all = MAPC.locations.length * 3, got = totalStars(), done = got >= all;
-  const chCol = { 1: '#d9443a,#ff8a5c', 2: '#2e4a8a,#6fa3dd', 3: '#5b2a8a,#ff6a8a' }[ch.id] || '#d9443a,#ff8a5c';
+  const chCol = { 1: '#d9443a,#ff8a5c', 2: '#2e4a8a,#6fa3dd', 3: '#5b2a8a,#ff6a8a', 4: '#1f2a6a,#7c6ad6' }[ch.id] || '#d9443a,#ff8a5c';
   const qOpen = S.quests.list.filter(q => q.done && !q.claimed).length, qDone = S.quests.list.filter(q => q.claimed).length, sT = seasonTier(), sIn = sT >= SEA.tiers.length ? 1 : (S.season.xp % SEA.xpPerTier) / SEA.xpPerTier, sc = seasonClaimable();
   const pd = partnerId(S.activeHero), hd = heroDef(S.activeHero);
   $('#hMenu').innerHTML = `<button class="hst" data-act="homeStory" style="background:linear-gradient(110deg,${chCol})"><img src="${THUMB[next.rival]}" alt=""><div class="t"><span class="k">${esc(ch.name)} · ${esc(ch.title)}</span><b>${done ? 'Alle Sterne geholt!' : esc(next.name)}</b><small>${done ? 'Spiele Orte erneut oder ab in die Arena' : 'Gegner: ' + esc(RIVALS[next.rival].name) + ' ' + ELT[elOf(next.rival)].icon}</small><div class="pb"><i style="width:${got / all * 100}%"></i></div><small>${got}/${all} ★ Stadt befreit</small></div><span class="go">${locState(next.id).stars ? 'Spielen' : 'Weiter ▶'}</span></button>
@@ -7097,7 +7550,7 @@ function update(dt) {
     else if (B.phase === 'fight') { B.t += bdt; h.cdT = Math.max(0, h.cdT - bdt); h.blockCd = Math.max(0, h.blockCd - bdt); B.sk.heal = Math.max(0, B.sk.heal - bdt); B.sk.stun = Math.max(0, B.sk.stun - bdt); B.sk.assist = Math.max(0, B.sk.assist - bdt); if (B.assist && (B.assist.t += bdt) > 0.9) B.assist = null;
       h.stunT = Math.max(0, h.stunT - bdt); h.buffT = Math.max(0, h.buffT - bdt); if (h.shieldT > 0) { h.shieldT -= bdt; if (h.shieldT <= 0) h.shield = 0; }
       r.slowT = Math.max(0, r.slowT - bdt); r.blindT = Math.max(0, r.blindT - bdt);
-      if (B.inkT > 0) B.inkT -= bdt;
+      if (B.inkT > 0) B.inkT -= bdt; if (h.rootT > 0) h.rootT -= bdt;
       if (B.phase === 'fight') {
         const rg = passive('regen'); if (rg && h.hp > 0 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + h.max * rg * bdt);
         if (h.regenT > 0) { h.regenT -= bdt; h.hp = Math.min(h.max, h.hp + h.regenPS * bdt); if (Math.random() < 0.15) { const [hx1] = fighterX(); FX.parts.push({ x: hx1 + rand(-40, 40), y: groundY('battle') - spriteSize() * rand(0.1, 0.7), vx: 0, vy: rand(-90, -40), g: -20, rot: 0, vr: 0, t: 0, life: 0.8, kind: 'bubble', col: '#8fe39a', size: rand(4, 8), drag: 0.98 }); } }
