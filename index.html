@@ -4946,7 +4946,7 @@ function renderMap() {
       <small>${esc(R.name)} – ${esc(l.desc)}</small>
       <div class="crit">${crit.map((c, k) => `<span class="${st.stars > k ? 'got' : ''}">${st.stars > k ? '★' : '☆'} ${esc(c)}${st.stars > k ? '' : ' · +' + starCoins(l, k)}</span>`).join('')}</div>
       ${m < 1 ? `<small>Duell-Münzen heute ${Math.round(m * 100)} % (Sterne-Belohnungen zählen voll)</small>` : ''}</div>
-    <div class="side"><button class="mhero" data-act="toHeroes" aria-label="Held wechseln"><img src="${THUMB['h_' + hd.id]}" alt=""><span>${esc(hd.name)} Lv ${hs.level} · ${Math.round(Math.max(HR.minStartHp, hs.hp) * 100)} % HP<br><u>wechseln</u></span></button>
+    <div class="side"><button class="mhero" data-act="toHeroes" aria-label="Held wechseln"><img src="${THUMB['h_' + hd.id]}" alt=""><span>${esc(hd.name)} Lv ${hs.level} · volle HP<br><u>wechseln</u></span></button>
       <div>${elInfo(elOf(S.activeHero), elOf(l.rival)) || `<span class="elx">${ELT[elOf(l.rival)].icon} ${esc(ELT[elOf(l.rival)].name)}</span>`}</div>${Story.seenAny(l.id) ? `<button class="mstory" data-act="storyReplay" data-loc="${l.id}">▶ Story ansehen</button>` : ''}${open ? `<button class="btn" data-act="mapFight" data-loc="${l.id}">Kämpfen</button>` : `<button class="btn" disabled>Gesperrt</button><small>Erst ${esc(prev.name)} befreien</small>`}</div>`;
   const lockSvg = '<svg class="lk" viewBox="0 0 24 24" fill="#fff6ea" stroke="#4a2e1f" stroke-width="2.4" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none"/></svg>';
   $('#mapCh').innerHTML = MAPC.chapters.map(ch => `<button data-act="mapCh" data-ch="${ch.id}" class="${ch.id === mapChap().id ? 'on' : ''}" ${chapOpen(ch.id) ? '' : 'disabled'}>${chapOpen(ch.id) ? '' : '🔒 '}${esc(ch.name)} · ${esc(ch.title)}</button>`).join('');
@@ -6409,7 +6409,7 @@ function startBattle(rid, opts = {}) {
   regenHeroes();
   if (Tut.active() && Tut.cur() && Tut.cur().id === 'pick') { rid = 'cat'; opts = { mode: 'tutorial', scale: 0.6 }; }
   const R = RIVALS[rid], sc = opts.scale || 1, d = heroDef(S.activeHero), st = S.heroes[d.id], hs = heroStats(d.id), bf = S.buffs, cap = ECO.buffCaps;
-  const maxHp = hs.hp, startHp = opts.heroHp != null ? Math.min(opts.heroHp, maxHp) : Math.round(maxHp * Math.max(HR.minStartHp, st.hp));
+  const maxHp = hs.hp, startHp = opts.heroHp != null ? Math.min(opts.heroHp, maxHp) : maxHp;
   const mod = opts.mod || null;
   const loc = opts.loc || (opts.mode === 'tutorial' ? MAPC.locations[0].id : homeLoc(rid)); S.lastLoc = loc;
   B = { rid, R, mod, loc, hid: d.id, tut: opts.mode === 'tutorial' ? { hits: 0, blocked: false, pending: false } : null, mode: opts.mode || 'free', scale: sc, t: 0, limit: (mod && mod.timeLimit) || CFG.battle.timeLimit, phase: 'intro', introT: CFG.battle.intro, timers: [],
@@ -7166,7 +7166,7 @@ function vHeroes() {
       <div class="hcard ult"><b>⚡ ${esc(d.ulti.name)}</b><small>${esc(d.ulti.desc)}</small></div>
       <div class="hcard pas"><b>✦ ${esc(d.passive.name)}</b><small>${esc(d.passive.desc)}</small></div>
       <div class="acts">${act}</div>
-      <p class="note">HP regenerieren mit ${Math.round(HR.regenPerMin * 100)} % pro Minute oder sofort mit einer Brezel. XP aus Kämpfen und Magazinen.</p></div></div>`;
+      <p class="note">Jeder Kampf startet mit vollen HP (Arena und Turnier ausgenommen). XP gibt es aus Kämpfen und Magazinen.</p></div></div>`;
 }
 const HeroStage = {
   raf: 0, t: 0, last: 0, prev: null, pop: 0, ult: 0, parts: [],
