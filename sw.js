@@ -1,5 +1,5 @@
 /* Kiosk-Battler Service Worker: Offline-Start + Cache für Grafiken und Schrift */
-const VERSION = 'kiosk-liga-v24';
+const VERSION = 'kiosk-liga-v25';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
