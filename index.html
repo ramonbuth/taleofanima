@@ -11568,7 +11568,7 @@ const Brawl = {
     this.cv = this.el.querySelector('#bwc'); this.bindPlay(); this.on = true; this.last = performance.now();
     this.el.onclick = e => { const em = e.target.closest('[data-emo]'); if (em) { this.myEmote(em.dataset.emo); this.el.querySelector('.bwemos').classList.remove('on'); return; } if (e.target.closest('[data-b="emo"]')) { this.el.querySelector('.bwemos').classList.toggle('on'); return; }
       if (e.target.closest('[data-b="quit"]')) { if (this.over) return; if (confirm(this.net && this.net.role === 'host' ? 'Match beenden? Das Spiel endet dann für alle.' : 'Match verlassen? Das zählt als Niederlage.')) { if (this.net) BrawlNet.leave(); this.finish(false, true); } } };
-    const loop = ts => { if (!this.on) return; const dt = Math.min(0.033, (ts - this.last) / 1000); this.last = ts; this.update(dt); this.draw(); this.raf = requestAnimationFrame(loop); };
+    const loop = ts => { if (!this.on) return; const dt = Math.min(0.033, (ts - this.last) / 1000); this.last = ts; try { this.update(dt); } catch (e) { console.warn('brawl update', e); } try { this.draw(); } catch (e) { console.warn('brawl draw', e); } this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop); b.played++; Analytics.track('brawl_start', { mode, hero: myId, net: net ? net.role : 'off', humans: R.filter(r => !r.bot).length }); Sfx.play('bell');
   },
   /* ---- Steuerung ---- */
@@ -12125,7 +12125,7 @@ const Brawl = {
     const shk = f.hitT > 0 ? (Math.random() - 0.5) * 7 : 0, fly = (HEROES[f.id] && HEROES[f.id].fly ? 26 + Math.sin(t * 3 + f.x) * 5 : 0) + (f.jz || 0);
     f.trail.forEach(p => { g.save(); g.globalAlpha = (1 - p.t / 0.25) * 0.45; g.translate(p.x, p.y); if (f.face !== f.nat) g.scale(-1, 1); g.drawImage(f.wimg, -s / 2, -s * 0.82, s, s); g.restore(); });
     const sk = f.skin && BR_SKIN[f.skin], skc = sk ? (sk.rainbow ? 'hsl(' + Math.round((t * 200) % 360) + ',90%,65%)' : sk.p) : null; if (sk && Math.random() < 0.3) this.parts.push({ x: f.x + (Math.random() - 0.5) * 50, y: f.y - Math.random() * 70, vx: 0, vy: -50, t: 0, T: 0.7, c: skc, r: 2.5 });
-    g.save(); g.translate(f.x, f.y); if (sk) { g.globalAlpha = 0.35; g.fillStyle = skc; g.beginPath(); g.ellipse(0, 6, 40, 16, 0, 0, 7); g.fill(); g.globalAlpha = 1; } g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 6, 28 * (1 - hop / 30) - fly * 0.2, 11, 0, 0, 7); g.fill();
+    g.save(); g.translate(f.x, f.y); if (sk) { g.globalAlpha = 0.35; g.fillStyle = skc; g.beginPath(); g.ellipse(0, 6, 40, 16, 0, 0, 7); g.fill(); g.globalAlpha = 1; } g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 6, Math.max(8, 28 * (1 - hop / 30) - fly * 0.12), Math.max(4, 11 - fly * 0.03), 0, 0, 7); g.fill();
     g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 6, 30, 12, 0, 0, 7); g.stroke();
     if (f.me) { g.fillStyle = col; g.beginPath(); g.moveTo(0, -s * 0.95 - 34 - Math.abs(Math.sin(t * 4)) * 5); g.lineTo(-7, -s * 0.95 - 44 - Math.abs(Math.sin(t * 4)) * 5); g.lineTo(7, -s * 0.95 - 44 - Math.abs(Math.sin(t * 4)) * 5); g.fill(); }
     if (f.sup >= 1) { g.save(); g.scale(1, 0.4); g.globalAlpha = 0.45 + 0.3 * Math.sin(t * 8); g.strokeStyle = '#ffd35c'; g.lineWidth = 6; g.setLineDash([14, 10]); g.lineDashOffset = -t * 80; g.beginPath(); g.arc(0, 15, 42, 0, 7); g.stroke(); g.restore(); }
