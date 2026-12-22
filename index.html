@@ -13157,7 +13157,7 @@ function updateBattleHud() {
 }
 function frame(ts) {
   const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
-  try { update(dt); draw(); } catch (e) { console.error(e); }
+  try { update(dt); const KB = window.KioskBattler, hid = (KB.Brawl && KB.Brawl.el) || (KB.Base && KB.Base.el) || (KB.Cine && KB.Cine.el); if (!hid) draw(); } catch (e) { console.error(e); }
   requestAnimationFrame(frame);
 }
 
@@ -14226,7 +14226,7 @@ const Brawl = {
     this.cv = this.el.querySelector('#bwc'); this.bindPlay(); this.on = true; this.last = performance.now();
     this.el.onclick = e => { const em = e.target.closest('[data-emo]'); if (em) { this.myEmote(em.dataset.emo); this.el.querySelector('.bwemos').classList.remove('on'); return; } if (e.target.closest('[data-b="emo"]')) { this.el.querySelector('.bwemos').classList.toggle('on'); return; }
       if (e.target.closest('[data-b="quit"]')) { if (this.over) return; if (confirm(this.net && this.net.role === 'host' ? 'Match beenden? Das Spiel endet dann für alle.' : 'Match verlassen? Das zählt als Niederlage.')) { if (this.net) BrawlNet.leave(); this.finish(false, true); } } };
-    const loop = ts => { if (!this.on) return; const dt = Math.min(0.033, (ts - this.last) / 1000); this.last = ts; try { this.update(dt); } catch (e) { console.warn('brawl update', e); } try { this.draw(); } catch (e) { console.warn('brawl draw', e); } this.raf = requestAnimationFrame(loop); };
+    this.pf = { n: 0, s: 0 }; const loop = ts => { if (!this.on) return; const raw = (ts - this.last) / 1000, dt = Math.min(0.033, raw); this.last = ts; if (this.t > 3 && raw < 0.5) { const P = this.pf; P.n++; P.s += raw; if (P.n >= 90) { const avg = P.s / P.n; P.n = 0; P.s = 0; if (avg > 0.024 && this.q > 0) { this.q--; S.brawl.q = this.q; } else if (avg < 0.0175 && this.q < 2 && (S.brawl.qUp || 0) < 2) { this.q++; S.brawl.q = this.q; S.brawl.qUp = (S.brawl.qUp || 0) + 1; } } } try { this.update(dt); } catch (e) { console.warn('brawl update', e); } try { this.draw(); } catch (e) { console.warn('brawl draw', e); } this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop); b.played++; Analytics.track('brawl_start', { mode, hero: myId, net: net ? net.role : 'off', humans: R.filter(r => !r.bot).length }); Sfx.play('bell');
   },
   /* ---- Steuerung ---- */
@@ -14379,7 +14379,7 @@ const Brawl = {
       else { g.shadowColor = b.col; g.shadowBlur = 12; g.fillStyle = b.col; g.beginPath(); g.arc(0, 0, (k === 'seed' ? 9 : k === 'ember' ? 11 : 12) * s, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(-3, -3, 4 * s, 0, 7); g.fill(); }
       return; }
     const ang = Math.atan2(b.vy, b.vx), k = b.kind;
-    if (k !== 'hook' && k !== 'bubble' && b.col) { const L = Math.min(80, b.d || 0); if (L > 6) { g.save(); const gr = g.createLinearGradient(b.x - b.vx * L, b.y - b.vy * L, b.x, b.y); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, b.col); g.strokeStyle = gr; g.globalAlpha = 0.6; g.lineCap = 'round'; g.lineWidth = Math.max(4, (b.r || 8) * 1.3); g.beginPath(); g.moveTo(b.x - b.vx * L, b.y - b.vy * L); g.lineTo(b.x, b.y); g.stroke(); g.lineWidth = Math.max(1.5, (b.r || 8) * 0.4); g.strokeStyle = 'rgba(255,255,255,.7)'; g.stroke(); g.restore(); } if (Math.random() < 0.25) this.parts.push({ x: b.x, y: b.y, vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60, t: 0, T: 0.25, c: b.col, r: 2 }); }
+    if (k !== 'hook' && k !== 'bubble' && b.col && !this.lowQ) { const L = Math.min(70, b.d || 0); if (L > 6) { g.save(); g.strokeStyle = b.col; g.globalAlpha = 0.4; g.lineCap = 'round'; g.lineWidth = Math.max(4, (b.r || 8) * 1.3); g.beginPath(); g.moveTo(b.x - b.vx * L, b.y - b.vy * L); g.lineTo(b.x, b.y); g.stroke(); g.lineWidth = Math.max(1.5, (b.r || 8) * 0.4); g.strokeStyle = 'rgba(255,255,255,.7)'; g.stroke(); g.restore(); } if (Math.random() < 0.12) this.parts.push({ x: b.x, y: b.y, vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60, t: 0, T: 0.25, c: b.col, r: 2 }); }
     g.translate(b.x, b.y);
     if (k === 'hook' && b.owner) { g.strokeStyle = '#a8c850'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(b.owner.x - b.x, b.owner.y - 30 - b.y); g.stroke(); }
     if (k === 'twister') { g.rotate(this.t * 14); for (let i = 0; i < 3; i++) { g.strokeStyle = ['#ff8ac0', '#ffd0e8', '#ff5aa0'][i]; g.globalAlpha = 0.8; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 14 + i * 11, i, i + 3.6); g.stroke(); } return; }
@@ -14659,7 +14659,7 @@ const Brawl = {
       g.fillStyle = '#fff'; g.strokeStyle = '#2a2a2a'; g.lineWidth = 3; [y0, y1].forEach(py => { g.beginPath(); g.arc(s > 0 ? 0 : this.W, py, 9, 0, 7); g.fill(); g.stroke(); }); g.fillRect(x, y0 - 4, 64, 8); g.fillRect(x, y1 - 4, 64, 8); });
     const spd = b.c ? 0 : Math.hypot(b.vx, b.vy), fire = spd > 1000; b.tr = b.tr || []; if (!b.c && spd > 220) { b.tr.push({ x: b.x, y: b.y }); if (b.tr.length > 12) b.tr.shift(); } else if (b.tr.length) b.tr.shift();
     if (b.tr.length > 1) { g.save(); g.lineCap = 'round'; for (let i = 1; i < b.tr.length; i++) { const k = i / b.tr.length; g.globalAlpha = k * (fire ? 0.8 : 0.45); g.strokeStyle = fire ? (i % 2 ? '#ff5a2a' : '#ffd35c') : '#ffffff'; g.lineWidth = (fire ? 26 : 16) * k; g.beginPath(); g.moveTo(b.tr[i - 1].x, b.tr[i - 1].y); g.lineTo(b.tr[i].x, b.tr[i].y); g.stroke(); } g.restore(); }
-    if (fire) { for (let i = 0; i < 3; i++) this.parts.push({ x: b.x + (Math.random() - 0.5) * 16, y: b.y + (Math.random() - 0.5) * 16, vx: -b.vx * 0.15 + (Math.random() - 0.5) * 80, vy: -b.vy * 0.15 + (Math.random() - 0.5) * 80 - 40, t: 0, T: 0.35, c: Math.random() < 0.5 ? '#ff7a2a' : '#ffd35c', r: 5, grow: 1 }); g.save(); g.globalAlpha = 0.55; g.fillStyle = '#ff8a3a'; g.shadowColor = '#ff5a2a'; g.shadowBlur = 30; g.beginPath(); g.arc(b.x, b.y, 22, 0, 7); g.fill(); g.restore(); }
+    if (fire) { for (let i = 0; i < (this.lowQ ? 1 : 2); i++) this.parts.push({ x: b.x + (Math.random() - 0.5) * 16, y: b.y + (Math.random() - 0.5) * 16, vx: -b.vx * 0.15 + (Math.random() - 0.5) * 80, vy: -b.vy * 0.15 + (Math.random() - 0.5) * 80 - 40, t: 0, T: 0.35, c: Math.random() < 0.5 ? '#ff7a2a' : '#ffd35c', r: 5, grow: 1 }); g.save(); g.globalAlpha = 0.35; g.fillStyle = '#ff8a3a'; g.beginPath(); g.arc(b.x, b.y, 30, 0, 7); g.fill(); g.globalAlpha = 0.5; g.beginPath(); g.arc(b.x, b.y, 21, 0, 7); g.fill(); g.restore(); }
     if (b.c) { const c = b.c; g.save(); g.globalAlpha = 0.5 + 0.3 * Math.sin(this.t * 8); g.strokeStyle = '#ffd35c'; g.lineWidth = 4; g.setLineDash([10, 8]); g.lineDashOffset = -this.t * 60; g.beginPath(); g.ellipse(c.x, c.y + 6, 44, 17, 0, 0, 7); g.stroke(); g.restore(); }
     const z = b.c ? Math.abs(Math.sin(this.t * 11)) * 9 : Math.min(18, spd * 0.012) * Math.abs(Math.sin(b.rot * 0.6));
     g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(b.x, b.y + 12, 16, 6, 0, 0, 7); g.fill();
@@ -14731,6 +14731,7 @@ const Brawl = {
     this.fx = this.fx.filter(r => (r.t += dt) < r.T); this.txt = this.txt.filter(x => (x.t += dt) < 0.9); this.zoom = Math.max(0, this.zoom - dt * 0.25);
     (this.corpses || []).forEach(c => c.t += dt); this.corpses = (this.corpses || []).filter(c => c.t < 0.9);
     this.fx.forEach(r => { if (r.kind === 'tornado' && r.f) { r.x = r.f.x; r.y = r.f.y; if (Math.random() < 0.8) { const a = Math.random() * 6.28; this.parts.push({ x: r.x + Math.cos(a) * 150, y: r.y + Math.sin(a) * 150, vx: -Math.sin(a) * 300, vy: Math.cos(a) * 300 - 60, t: 0, T: 0.4, c: Math.random() < 0.5 ? '#ffb03a' : '#ff5a2a', r: 6 }); } } });
+    if (this.parts.length > (this.lowQ ? 110 : 220)) this.parts.splice(0, this.parts.length - (this.lowQ ? 110 : 220));
     this.parts = this.parts.filter(p => { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.92; p.vy *= p.star ? 1 : 0.92; if (p.star) p.vy += 400 * dt; return p.t < p.T; });
   },
   muzzle(f, a, col) { const x = f.x + Math.cos(a) * 34, y = f.y - 30 + Math.sin(a) * 34; this.fx.push({ kind: 'flash', x, y, a, col, t: 0, T: 0.14 }); this.fx.push({ x, y, R: 30, col, t: 0, T: 0.18 }); for (let i = 0; i < 4; i++) { const b = a + Math.PI + (Math.random() - 0.5) * 1.4, v = 40 + Math.random() * 90; this.parts.push({ x: f.x, y: f.y + 4, vx: Math.cos(b) * v, vy: Math.sin(b) * v * 0.5, t: 0, T: 0.35, c: 'rgba(230,220,200,.7)', r: 4, grow: 1 }); } for (let i = 0; i < 9; i++) { const b = a + (Math.random() - 0.5) * 0.9, v = 150 + Math.random() * 200; this.parts.push({ x, y, vx: Math.cos(b) * v, vy: Math.sin(b) * v, t: 0, T: 0.18, c: col, r: 2.5 }); } },
@@ -14807,8 +14808,8 @@ const Brawl = {
     this.dirty = false;
   },
   draw() {
-    const c = this.cv, dpr = Math.min(2, devicePixelRatio || 1), w = W, h = H; if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
-    if (this.dirty) this.bake(); const g = c.getContext('2d'), me = this.me, T = this.T;
+    const q = this.q == null ? ((S.brawl && S.brawl.q) != null ? S.brawl.q : 1) : this.q; this.q = q; const c = this.cv, dpr = Math.min([1, 1.4, 2][q], devicePixelRatio || 1), w = W, h = H; this.lowQ = q === 0; if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    if (this.dirty) this.bake(); const g = c.getContext('2d'), me = this.me, T = this.T; if (q <= 1 && !g.__ns) { Object.defineProperty(g, 'shadowBlur', { set() {}, get() { return 0; }, configurable: true }); g.__ns = 1; } else if (q === 2 && g.__ns) { delete g.shadowBlur; g.__ns = 0; }
     const sc = h / 530 * (1 + (this.zoom || 0)), vw = w / sc, vh = h / sc; let cx = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, me.x)), cy = Math.max(vh / 2 - 60, Math.min(this.H - vh / 2 + 60, me.y));
     if (this.W < vw) cx = this.W / 2; const shx = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0, shy = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = this.TH.bg; g.fillRect(0, 0, w, h);
@@ -14824,7 +14825,7 @@ const Brawl = {
     if (this.mode === 'sd' && this.cores) this.cores.forEach(c => { const bob = Math.sin(this.t * 4 + c.x) * 5; g.save(); g.globalAlpha = 0.35; g.strokeStyle = c.cont ? '#ffd35c' : '#7ad3ff'; g.lineWidth = 3; g.setLineDash([10, 8]); g.lineDashOffset = -this.t * 40; g.beginPath(); g.ellipse(c.x, c.y + 6, 70, 34, 0, 0, 7); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
       if (c.p > 0 && c.who) { g.lineWidth = 7; g.strokeStyle = c.who.me ? '#43d17a' : '#ff6a6a'; g.beginPath(); g.ellipse(c.x, c.y + 6, 70, 34, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, c.p)); g.stroke(); }
       const gr = g.createRadialGradient(c.x, c.y - 34 + bob, 2, c.x, c.y - 34 + bob, 34); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.35, '#9fe8ff'); gr.addColorStop(1, 'rgba(60,160,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(c.x, c.y - 34 + bob, 34, 0, 7); g.fill();
-      g.font = '26px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('⚡', c.x, c.y - 34 + bob); if (Math.random() < 0.15) this.fx.push({ kind: 'zap', x: c.x, y: c.y - 34 + bob, x2: c.x + (Math.random() - 0.5) * 120, y2: c.y + (Math.random() - 0.5) * 60, t: 0, T: 0.12 }); g.restore(); });
+      g.font = '26px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('⚡', c.x, c.y - 34 + bob); if (Math.random() < 0.06) this.fx.push({ kind: 'zap', x: c.x, y: c.y - 34 + bob, x2: c.x + (Math.random() - 0.5) * 120, y2: c.y + (Math.random() - 0.5) * 60, t: 0, T: 0.12 }); g.restore(); });
     // Ziel-Anzeige
     { const I = this.inp, ai = I.aim || I.sAim; if (ai && me.alive) this.drawAim(g, me, ai, ai === I.sAim); }
     for (let i = 0; i < this.G.t.length; i++) if (this.G.t[i] === 'w') { const x = (i % this.G.w) * T, y = Math.floor(i / this.G.w) * T, ph = this.t * 1.6 + x * 0.05 + y * 0.03; g.strokeStyle = this.TH.lava ? 'rgba(255,230,120,' + (0.4 + 0.4 * Math.sin(ph * 2)) + ')' : 'rgba(255,255,255,' + (0.25 + 0.25 * Math.sin(ph * 2)) + ')'; g.lineWidth = this.TH.lava ? 3 : 2; g.beginPath(); const o = (ph * 10) % T; g.moveTo(x + 4, y + o); g.quadraticCurveTo(x + T / 2, y + o - 5, x + T - 4, y + o); g.stroke(); }
@@ -14842,7 +14843,7 @@ const Brawl = {
     // Geschosse
     this.B.forEach(b => { g.save(); this.drawBullet(g, b); g.restore(); });
     this.fx.forEach(r => { const u = r.t / r.T; g.save();
-      if (r.kind === 'zap') { g.globalAlpha = 1 - u; g.strokeStyle = '#bff0ff'; g.shadowColor = '#7ad3ff'; g.shadowBlur = 16; g.lineWidth = 4; g.beginPath(); g.moveTo(r.x, r.y); const n = 6; for (let i = 1; i < n; i++) { const k = i / n; g.lineTo(r.x + (r.x2 - r.x) * k + (Math.random() - 0.5) * 28, r.y + (r.y2 - r.y) * k + (Math.random() - 0.5) * 28); } g.lineTo(r.x2, r.y2); g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }
+      if (r.kind === 'zap') { g.globalAlpha = 1 - u; g.strokeStyle = '#bff0ff'; g.lineWidth = 5; g.beginPath(); g.moveTo(r.x, r.y); const n = 6; for (let i = 1; i < n; i++) { const k = i / n; g.lineTo(r.x + (r.x2 - r.x) * k + (Math.random() - 0.5) * 28, r.y + (r.y2 - r.y) * k + (Math.random() - 0.5) * 28); } g.lineTo(r.x2, r.y2); g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }
       else if (r.kind === 'lines') { g.globalAlpha = 1 - u; g.strokeStyle = r.col; g.lineWidth = 4; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.28 + i, r0 = 60 + u * 140; g.beginPath(); g.moveTo(r.x + Math.cos(a) * r0, r.y + Math.sin(a) * r0 * 0.7); g.lineTo(r.x + Math.cos(a) * (r0 + 50), r.y + Math.sin(a) * (r0 + 50) * 0.7); g.stroke(); } }
       else if (r.kind === 'swoosh') { g.translate(r.x, r.y); g.rotate(r.a); g.globalAlpha = 1 - u; g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.strokeStyle = k === 0 ? r.col : '#ffffff'; g.lineWidth = 14 - k * 4; g.beginPath(); g.arc(0, 0, r.R * (0.7 + 0.3 * u) - k * 6, -1.1 + u * 0.4, 1.1 * (0.3 + u)); g.stroke(); } }
       else if (r.kind === 'flash') { g.translate(r.x, r.y); g.rotate(r.a); g.globalAlpha = 1 - u; g.fillStyle = '#fff'; g.shadowColor = r.col; g.shadowBlur = 20; g.beginPath(); g.moveTo(0, -10); g.lineTo(34, 0); g.lineTo(0, 10); g.lineTo(-6, 0); g.closePath(); g.fill(); }
@@ -14900,7 +14901,7 @@ const Brawl = {
     if (f.rage > 0 && Math.random() < 0.5) this.parts.push({ x: f.x + (Math.random() - 0.5) * 40, y: f.y - 20 - Math.random() * 50, vx: 0, vy: -90, t: 0, T: 0.4, c: Math.random() < 0.5 ? '#ff5a2a' : '#ffb03a', r: 4, grow: 1 });
     g.save(); g.translate(lx + shk, ly - hop - fly); g.rotate(tilt + (f.dash ? (f.dash.roll ? f.dash.d * 0.05 : 0.35 * f.face) : 0) + (f.whirl > 0 ? t * 16 : 0)); g.scale(sqx * (at ? 1 + 0.16 * Math.sin(at * Math.PI) : 1), sqy * (at ? 1 - 0.1 * Math.sin(at * Math.PI) : 1)); if (at) g.rotate(Math.cos(f.atkA) * (f.atkM ? 0.22 : -0.12) * Math.sin(at * Math.PI) * (f.face || 1)); if (f.face !== f.nat) g.scale(-1, 1);
     const img = f.fr ? f.fr[Math.floor(t * 9 + f.x) % 14 < 8 ? Math.floor(t * 9 + f.x) % 14 : 14 - Math.floor(t * 9 + f.x) % 14] || f.fr[0] : f.img;
-    if (at > 0.25 && f.K) { g.save(); g.globalAlpha = 0.5 * at; g.shadowColor = f.K.col; g.shadowBlur = 26; g.drawImage(f.wimg, -s / 2, -s * 0.82, s, s); g.restore(); }
+    if (at > 0.25 && f.K && !this.lowQ) { g.save(); g.globalAlpha = 0.45 * at; const s2 = s * 1.12; g.drawImage(f.wimg, -s2 / 2, -s * 0.82 - (s2 - s) * 0.6, s2, s2); g.restore(); }
     g.drawImage(img, -s / 2, -s * 0.82, s, s);
     if (f.hitT > 0) { g.globalAlpha = f.hitT / 0.14 * 0.85; g.drawImage(f.wimg, -s / 2, -s * 0.82, s, s); }
     if (f.stun > 0) { g.globalAlpha = 0.55; g.fillStyle = '#bff0ff'; g.fillRect(-s * 0.32, -s * 0.72, s * 0.64, s * 0.78); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(-s * 0.32, -s * 0.72, s * 0.64, s * 0.78); }
