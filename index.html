@@ -539,6 +539,25 @@ h4{margin:12px 0 6px;font-size:15px}
 #brawl.lobby .bwstrip .bwlist button.on{transform:none;background:rgba(255,211,92,.28);box-shadow:inset 0 0 0 2px #ffd35c,0 0 12px rgba(255,211,92,.6)}
 #brawl .bwseg button[data-m=ball].on{background:linear-gradient(150deg,#3aa0ff,#1a5ab0)}
 @media (max-width:760px){#brawl .bwseg small{display:none}#brawl .bwseg button{padding:5px 7px}#brawl .bwseg b{font-size:12px}}
+#brawl .bwrank{position:relative;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:2px solid var(--rc);border-radius:12px;padding:3px 10px 3px 6px;color:#fff;font:inherit;min-width:0}
+#brawl .bwrank em{font-style:normal;font-size:22px}#brawl .bwrank span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;min-width:96px}#brawl .bwrank b{font-size:13.5px;color:var(--rc);white-space:nowrap}
+#brawl .bwrank i,#brawl .bwlcur i,#brawl .bwrk i{display:block;width:100%;height:5px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin:2px 0}#brawl .bwrank u,#brawl .bwlcur u,#brawl .bwrk u{display:block;height:100%;background:var(--rc);border-radius:4px}
+#brawl .bwrank small{font-size:10px;opacity:.85}#brawl .bwrank s{position:absolute;top:-6px;right:-6px;background:#ff3a5a;color:#fff;text-decoration:none;font-size:11px;font-weight:700;border-radius:99px;padding:0 6px;animation:bwpulse 1s infinite}
+#brawl .bwlist button{position:relative}#brawl .hrk{position:absolute;top:2px;left:3px;font-style:normal;font-size:9px;font-weight:700;background:rgba(0,0,0,.5);border-radius:5px;padding:0 3px;color:#ffd35c}
+#brawl .bwliga{position:absolute;inset:6px;z-index:5;background:linear-gradient(160deg,#2a1460,#140a30);border:3px solid #ffd35c;border-radius:16px;display:flex;flex-direction:column;padding:6px 8px;gap:6px;animation:bwin .25s}
+#brawl .bwlh{display:flex;align-items:center;gap:10px}#brawl .bwlh>b{font-size:17px;color:#ffd35c}#brawl .bwlh .bwx{margin-left:auto;width:32px;height:32px;font-size:14px}
+#brawl .bwlt{display:flex;gap:4px;background:rgba(0,0,0,.35);border-radius:10px;padding:2px}#brawl .bwlt button{border:0;background:none;color:#fff;font:600 13px Fredoka,sans-serif;padding:4px 12px;border-radius:8px;opacity:.7}#brawl .bwlt button.on{background:#ffd35c;color:#3a1d10;opacity:1}
+#brawl .bwlp{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}#brawl .bwlcur{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.3);border-radius:12px;padding:4px 10px}#brawl .bwlcur em{font-style:normal;font-size:30px}#brawl .bwlcur>div{flex:1}#brawl .bwlcur b{color:var(--rc);font-size:16px}#brawl .bwlcur small{font-size:11px;opacity:.85}
+#brawl .bwtiers{flex:1;min-height:0;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+#brawl .bwtier{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:2px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;padding:4px;opacity:.6}
+#brawl .bwtier.got{opacity:1;border-color:var(--rc)}#brawl .bwtier.cur{box-shadow:0 0 14px var(--rc);background:rgba(255,255,255,.12)}#brawl .bwtier em{font-style:normal;font-size:24px}#brawl .bwtier b{font-size:13px;color:var(--rc)}#brawl .bwtier small{font-size:10px}
+#brawl .bwtier .rw2{font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center}#brawl .bwtier .rw2 .cn{width:12px;height:12px}#brawl .bwtier .ok{color:#7ae8a0;font-weight:600}#brawl .bwtier .lk{opacity:.8}#brawl .bwtier .btn{padding:3px 8px;font-size:12px;animation:bwpulse 1s infinite}
+#brawl .bwlb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px}#brawl .bwlr{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:10px;padding:2px 8px;font-size:13px}
+#brawl .bwlr.me{background:rgba(255,211,92,.25);outline:2px solid #ffd35c}#brawl .bwlr .pos{width:26px;text-align:center;font-weight:700}#brawl .bwlr img{width:28px;height:28px;object-fit:contain}#brawl .bwlr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#brawl .bwlr .rk{font-size:11.5px;white-space:nowrap}#brawl .bwlr .tr{width:70px;text-align:right;font-weight:600}
+#brawl .bwlemp{flex:1;display:grid;place-items:center;text-align:center;opacity:.8;font-size:14px;padding:10px}
+#brawl .bwrk{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);border:2px solid var(--rc);border-radius:12px;padding:4px 12px;min-width:min(380px,80%)}#brawl .bwrk em{font-style:normal;font-size:28px}#brawl .bwrk>div{flex:1}#brawl .bwrk b{color:var(--rc);font-size:15px}#brawl .bwrk small{font-size:11px;opacity:.9}
+#brawl .bwrk.up{animation:bwpulse .8s 3}#brawl .bwnew{color:#ffd35c;font-weight:600}
+@media (max-width:760px){#brawl .bwrank span{min-width:80px}#brawl .bwrank b{font-size:12px}}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--night);color:var(--paper);font-size:22px;font-weight:600;z-index:9}
 </style>
 <div id="modal" role="dialog" aria-modal="true"></div>
@@ -9972,7 +9991,7 @@ const Online = {
     if (!r.ok) throw new Error('Anmeldung fehlgeschlagen (anonyme Anmeldung in Supabase aktiviert?)');
     se = await r.json(); this.saveSess(se); return se;
   },
-  row() { const g = myGhost(); return { name: onlineName(), hero: g.hero, level: g.level, element: g.element, stars: totalStars(), arena: S.arena.best || 0, rating: S.online.rating, ghost: g, updated_at: new Date().toISOString() }; },
+  row() { const g = myGhost(); if (S.brawl) { g.brawl = S.brawl.total || 0; g.bhero = Brawl.hid(); } return { name: onlineName(), hero: g.hero, level: g.level, element: g.element, stars: totalStars(), arena: S.arena.best || 0, rating: S.online.rating, ghost: g, updated_at: new Date().toISOString() }; },
   demoPlayers() {
     const rng = seeded('demo' + dayKey()), heroes = CFG.heroes.map(d => d.id), my = totalHeroPower(S.activeHero);
     return OC.demoNames.map((n, i) => { const hero = heroes[Math.floor(rng() * heroes.length)], d = HEROES[hero], lv = 1 + Math.floor(rng() * 10), f = 1 + (lv - 1) * HR.levelStep, pw = (0.75 + rng() * 0.55);
@@ -11121,21 +11140,45 @@ const BRAWL_KINDS = {
   wind:    { name: 'Windklingen', sup: 'Sturmsprung', range: 440, reload: 1.25, col: '#b6f0c8' },
   neutral: { name: 'Wurfbrezel', sup: 'Riesenbrezel', range: 430, reload: 1.5, col: '#e8b632' }
 };
+const BRAWL_TH = {
+  gem: { g1: '#e9d7b8', g2: '#e2cfae', wall: '#8a5a35', top: '#c08850', bush: '#3f9a4a', bush2: '#358a40', water: '#3f8fd0', bg: '#4a3a2a' },
+  ball: { g1: '#5fb04a', g2: '#56a443', stripes: 1, wall: '#8a5a35', top: '#c08850', bush: '#3a8a6a', bush2: '#2f7a5c', water: '#9fd4f0', bg: '#2f5a2a', lines: 'rgba(255,255,255,.75)' },
+  sd: { g1: '#e8f0f4', g2: '#dde8ee', wall: '#6a7a8a', top: '#a8bccc', bush: '#3a8a6a', bush2: '#2f7a5c', water: '#9fd4f0', bg: '#2a3a4a' }
+};
 const BRAWL_MAPS = {
-  gem: { name: 'Kiosk-Platz', left: [
+  gem: [{ id: 'kiosk', name: 'Kiosk-Platz', left: [
     'bbb.......##........', 'bbb.......##....bb..', '...........#....bb..', '......bb...........w', '..##..bb..........ww', '..##..........##....',
     '..........#...##....', 'bb........#.........', 'bb...###.......bb...', '...............bb...', 'A.......ww..........', 'A.......ww....#.....',
     'A.......ww....#.....', '........ww..........', '...............bb...', 'bb...###.......bb...', 'bb........#.........', '..........#...##....',
     '..##..........##....', '..##..bb..........ww', '......bb...........w', '...........#....bb..', 'bbb.......##....bb..', 'bbb.......##........'] },
-  ball: { name: 'Bolzplatz', left: [
+    { id: "hafen", name: "Hafenkai", th: {"g1": "#c9a27a", "g2": "#bf986f", "wall": "#2f5a86", "top": "#4f86ba", "water": "#2f7fc0", "bg": "#2a3a4a"}, left: ["....ww..............", "....ww......bb......", "............bb...##.", "..##...............w", "..##.....ww.......ww", ".........ww.........", "bb..................", "bb....#......##.....", "......#......##..bb.", ".................bb.", "A..bb...............", "A..bb.....#.....ww..", "A.........#.....ww..", "....................", "...bb...........bb..", "......#......##.bb..", "......#......##.....", "bb..................", "bb.......ww.........", "..##.....ww.......ww", "..##...............w", "............bb...##.", "....ww......bb......", "....ww.............."] },
+    { id: "nacht", name: "Nachtmarkt", th: {"g1": "#4c4160", "g2": "#463b59", "wall": "#7a2f52", "top": "#c0507a", "bush": "#2f8a7a", "bush2": "#287a6c", "water": "#3a3aa0", "bg": "#1a1428", "dark": 1}, left: ["bbbb................", "bbbb.....##.....##..", ".........##.....##..", "..#.................", "..#...bb......bb....", "......bb......bb...#", "...................#", ".....##.............", ".....##......ww.....", "bb...........ww.....", "A...................", "A........#.......bbb", "A........#.......bbb", "....................", "bb...........ww.....", ".....##......ww.....", ".....##.............", "...................#", "......bb......bb...#", "..#...bb......bb....", "..#.................", ".........##.....##..", "bbbb.....##.....##..", "bbbb................"] }],
+  ball: [{ id: 'bolz', name: 'Bolzplatz', left: [
     '....................', '..bb.......##.......', '..bb.......##.......', '......#.............', '......#......bb.....', '#............bb.....',
     '#...................', '........##..........', '...bb...##..........', '...bb...............', '..A.................', '..A........ww.......',
     '..A........ww.......', '....................', '...bb...............', '...bb...##..........', '........##..........', '#...................',
     '#............bb.....', '......#......bb.....', '......#.............', '..bb.......##.......', '..bb.......##.......', '....................'] },
-  sd: { name: 'Winterwald', quad: [
+    { id: "zeche", name: "Zechenplatz", th: {"g1": "#9a6a52", "g2": "#90624b", "wall": "#6a2a1e", "top": "#a8503a", "bush": "#4a7a3a", "bush2": "#406a32", "water": "#3a4a5a", "bg": "#3a2a24", "lines": "rgba(255,255,255,.6)"}, left: ["....................", "..##.......bb.......", "..##.......bb.......", ".......#............", ".......#......##....", "#.............##....", "#...................", "....bb..............", "....bb....#.........", "..........#.........", "..A.................", "..A.........bb......", "..A.........bb......", "....................", "..........#.........", "....bb....#.........", "....bb..............", "#...................", "#.............##....", ".......#......##....", ".......#............", "..##.......bb.......", "..##.......bb.......", "...................."] },
+    { id: "strand", name: "Strandkick", th: {"g1": "#f0d9a0", "g2": "#e8cf8f", "wall": "#8a6a3a", "top": "#c09a5a", "bush": "#4aa860", "bush2": "#3f9a54", "water": "#3aa8d8", "bg": "#2a7aa8", "lines": "rgba(255,255,255,.8)"}, left: ["wwwwwwww............", "wwww.........bb.....", "ww...........bb.....", "......##............", "......##......#.....", "..............#.....", "bb..................", "bb.........##.......", "...........##.......", "....................", "..A.....ww..........", "..A.....ww.....bb...", "..A.....ww.....bb...", "........ww..........", "....................", "...........##.......", "bb.........##.......", "bb..................", "..............#.....", "......##......#.....", "......##............", "ww...........bb.....", "wwww.........bb.....", "wwwwwwww............"] }],
+  sd: [{ id: 'winter', name: 'Winterwald', quad: [
     'bbbb........b.......', 'bbbb...P....bb......', '..........#.bb...##.', '..##......#......##.', '..##..P.............', '...........bbb...P..',
-    'bb....##...bbb......', 'bb....##..........ww', '....P.........##..ww', '..............##....', '..bb....P...........', '..bb.........#......'] }
+    'bb....##...bbb......', 'bb....##..........ww', '....P.........##..ww', '..............##....', '..bb....P...........', '..bb.........#......'] },
+    { id: "vulkan", name: "Vulkaninsel", th: {"g1": "#5a4848", "g2": "#544242", "wall": "#2a2224", "top": "#4a3a3c", "bush": "#6a7a3a", "bush2": "#5a6a32", "water": "#ff6a1a", "lava": 1, "bg": "#2a1414"}, quad: ["ww....bb..........ww", "w.....bb...P.......w", "....P.......##......", "..##........##......", "..##..........P.....", "........ww..........", ".bb.....ww.....bbb..", ".bb..P..........bb..", ".......##..........P", "...P...##....ww.....", "..............ww....", "bb.....P.........#.."] },
+    { id: "pilz", name: "Pilzwald", th: {"g1": "#7aa860", "g2": "#72a058", "wall": "#8a4a3a", "top": "#d0604a", "bush": "#2f7a3a", "bush2": "#276a30", "water": "#4a9ad0", "bg": "#1f3a22"}, quad: ["bbbbbb......bbbb....", "bb.....P....bbbb..P.", "bb..##..........##..", "....##..bbb.....##..", "..P.....bbb.........", ".............bbbb...", "bbb....P.....bbbb.P.", "bbb.....##..........", "........##....ww....", "..P...........ww..bb", ".....bbbb.........bb", ".....bbbb...P......."] }],
 };
+const BR_RANKS = [
+  { n: 'Holz', min: 0, c: '#b07a40', ic: '🪵', coins: 0 }, { n: 'Bronze', min: 40, c: '#d08a4a', ic: '🥉', coins: 100 }, { n: 'Silber', min: 120, c: '#c8d0d8', ic: '🥈', coins: 200, hero: 1 },
+  { n: 'Gold', min: 250, c: '#ffd35c', ic: '🥇', coins: 300, hero: 1 }, { n: 'Platin', min: 450, c: '#7ad8e8', ic: '💠', coins: 500, hero: 1 }, { n: 'Diamant', min: 750, c: '#6ab0ff', ic: '💎', coins: 800, hero: 1 },
+  { n: 'Mythisch', min: 1150, c: '#c86bff', ic: '🔮', coins: 1200 }, { n: 'Legendär', min: 1700, c: '#ff5a5a', ic: '🔥', coins: 1800 }, { n: 'Meister', min: 2500, c: '#ffe07a', ic: '👑', coins: 3000 }];
+function brRank(t) { let i = 0; while (i + 1 < BR_RANKS.length && t >= BR_RANKS[i + 1].min) i++; const r = BR_RANKS[i], nx = BR_RANKS[i + 1];
+  if (!nx) return { i, r, div: '', name: r.n, prog: 1, next: null, key: i * 3 + 2 };
+  const span = (nx.min - r.min) / 3, d = Math.min(2, Math.floor((t - r.min) / span)), lo = r.min + span * d; return { i, r, div: ['I', 'II', 'III'][d], name: r.n + ' ' + ['I', 'II', 'III'][d], prog: (t - lo) / span, next: Math.round(lo + span), key: i * 3 + d }; }
+function brHeroRank(t) { return Math.min(30, 1 + Math.floor(t / 20)); }
+const BrawlBoard = { rows: null, loading: false, err: '',
+  async load() { if (this.loading) return; if (Online.mode !== 'supabase') { this.err = 'Die Rangliste braucht die Online-Datenbank.'; return; } this.loading = true; this.err = ''; Brawl.render();
+    try { let r = await Online.api('/rest/v1/players?select=name,hero,ghost,updated_at&order=ghost->brawl.desc.nullslast&limit=60');
+      r = (r || []).filter(x => x.ghost && (x.ghost.brawl | 0) > 0); const seen = {}; this.rows = r.filter(x => { if (seen[x.name]) return false; seen[x.name] = 1; return true; }).sort((a, b) => b.ghost.brawl - a.ghost.brawl).slice(0, 50); }
+    catch (e) { this.err = 'Rangliste nicht erreichbar (in der Vorschau gesperrt)'; } this.loading = false; Brawl.render(); } };
 const Brawl = {
   T: 48, on: false, el: null,
   st() { if (!S.brawl) S.brawl = { trophies: {}, total: 0, wins: 0, played: 0, mode: 'gem', best: 0 }; return S.brawl; },
@@ -11148,6 +11191,22 @@ const Brawl = {
     this.el = el; el.className = 'lobby'; el.innerHTML = this.lobbyHtml(); this.bindLobby(); Analytics.track('brawl_lobby', {});
   },
   hid() { const b = this.st(); return HEROES[b.hero] && S.heroes[b.hero] && S.heroes[b.hero].unlocked ? b.hero : S.activeHero; },
+  claimable() { const b = this.st(), c = b.claimed || {}; return BR_RANKS.filter((r, i) => i > 0 && (b.best || 0) >= r.min && !c[i]).length; },
+  ligaHtml() {
+    const b = this.st(), rk = brRank(b.total), c = b.claimed || {}, tab = this.liga;
+    let body;
+    if (tab === 'path') body = `<div class="bwlp"><div class="bwlcur" style="--rc:${rk.r.c}"><em>${rk.r.ic}</em><div><b>${rk.name}</b><i><u style="width:${Math.round(rk.prog * 100)}%"></u></i><small>${rk.next ? `noch ${rk.next - b.total} 🏆 bis zur nächsten Stufe` : 'Höchster Rang erreicht!'} · Rekord ${b.best || 0} 🏆</small></div></div>
+      <div class="bwtiers">${BR_RANKS.map((r, i) => { const got = (b.best || 0) >= r.min, cur = rk.i === i;
+        return `<div class="bwtier ${got ? 'got' : ''} ${cur ? 'cur' : ''}" style="--rc:${r.c}"><em>${r.ic}</em><b>${r.n}</b><small>ab ${r.min} 🏆</small><div class="rw2">${r.coins ? `+${r.coins} ${COIN}` : 'Start'}${r.hero ? '<br>🎁 Neuer Held' : ''}</div>
+          ${i === 0 ? '<small class="ok">✓</small>' : c[i] ? '<small class="ok">✓ Abgeholt</small>' : got ? `<button class="btn sm" data-b="claim" data-i="${i}">Abholen</button>` : `<small class="lk">🔒 noch ${r.min - (b.best || 0)}</small>`}</div>`; }).join('')}</div></div>`;
+    else { const B = BrawlBoard, me = onlineName();
+      body = B.loading ? '<div class="bwlemp">Lade Rangliste …</div>' : B.err ? `<div class="bwlemp">${esc(B.err)}</div>` : !B.rows || !B.rows.length ? '<div class="bwlemp">Noch niemand in der Rangliste – spiel ein Match und sei der Erste!</div>'
+        : `<div class="bwlb">${B.rows.map((x, i) => { const r2 = brRank(x.ghost.brawl), h = x.ghost.bhero || x.hero; return `<div class="bwlr ${x.name === me ? 'me' : ''}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><img src="${THUMB['h_' + h] || ''}" alt=""><b>${esc(x.name)}</b><span class="rk" style="color:${r2.r.c}">${r2.r.ic} ${r2.name}</span><span class="tr">🏆 ${x.ghost.brawl}</span></div>`; }).join('')}</div>`; }
+    return `<div class="bwliga"><div class="bwlh"><b>🏆 BRAWL-LIGA</b><div class="bwlt"><button data-b="ltab" data-t="path" class="${tab === 'path' ? 'on' : ''}">Rangpfad</button><button data-b="ltab" data-t="board" class="${tab === 'board' ? 'on' : ''}">Rangliste</button></div><button class="bwx" data-b="lclose">✕</button></div>${body}</div>`;
+  },
+  claim(i) { const b = this.st(), r = BR_RANKS[i]; b.claimed = b.claimed || {}; if (!r || b.claimed[i] || (b.best || 0) < r.min) return; b.claimed[i] = true; earn(r.coins, 'brawl_rank'); let msg = `+${r.coins} Münzen`;
+    if (r.hero) { const locked = CFG.heroes.filter(h => S.heroes[h.id] && !S.heroes[h.id].unlocked); if (locked.length) { const h = locked[Math.floor(Math.random() * locked.length)]; S.heroes[h.id].unlocked = true; S.heroes[h.id].hp = 1; S.heroes[h.id].at = Date.now(); msg += ` · Neuer Held: ${h.name}!`; } else { earn(500, 'brawl_rank'); msg += ' · +500 Bonus'; } }
+    Sfx.play('upgrade'); toast(`${r.ic} ${r.n}: ${msg}`); Save.queue(); updateHud(); Analytics.track('brawl_rank_claim', { tier: r.n }); this.render(); },
   owned() { return CFG.heroes.filter(h => S.heroes[h.id] && S.heroes[h.id].unlocked); },
   lobbyHtml() {
     const b = this.st(), hid = this.hid(), d = HEROES[hid], k = BRAWL_KINDS[this.kindOf(d.element)], own = this.owned();
@@ -11164,14 +11223,14 @@ const Brawl = {
     else act = `<button class="btn bwgo" data-b="mmGo"><span>🌍 ONLINE SPIELEN</span><small>Gegner aus aller Welt</small></button>
       <div class="bwrow2"><button class="btn bwsec" data-b="go">⚔️ Gegen Bots</button><button class="btn bwsec" data-b="friends">👥 Mit Freunden</button></div>${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}`;
     return `<div class="bwbg"></div><div class="bwlay">
-    <div class="bwhead"><button class="bwx" data-b="close">✕</button><div class="bwtt"><b>ANIMA-BRAWL</b><small>🏆 ${b.total} · ${b.wins} Siege</small></div>
+    <div class="bwhead"><button class="bwx" data-b="close">✕</button>${(() => { const rk = brRank(b.total), cl = this.claimable(); return `<button class="bwrank" data-b="liga" style="--rc:${rk.r.c}"><em>${rk.r.ic}</em><span><b>${rk.name}</b><i><u style="width:${Math.round(rk.prog * 100)}%"></u></i><small>🏆 ${b.total}${rk.next ? ' / ' + rk.next : ''}</small></span>${cl ? `<s>${cl}</s>` : ''}</button>`; })()}
       <div class="bwseg">${[['gem', '💎', 'Kristall-Raub', '3 gegen 3'], ['ball', '⚽', 'Bolzplatz-Ball', '2 Tore gewinnen'], ['sd', '☠️', 'Letzter steht', 'Jeder gegen jeden']].map(([m, e, n, sub]) => `<button data-b="mode" data-m="${m}" class="${b.mode === m ? 'on' : ''}" ${guestRoom || BrawlMM.state !== 'idle' ? 'disabled' : ''}><em>${e}</em><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div></div>
     <div class="bwmid"><div class="bwcard"><div class="bwcv"><canvas id="bwLobC"></canvas></div><div class="bwinfo"><b>${esc(d.name)}</b><small>${ELT[elOf(hid)].icon} ${k.name}</small><small>⭐ Super: ${k.sup}</small>
-      ${bar('Leben', st.hp, '#43d17a')}${bar('Schaden', st.dmg, '#ff6a3d')}${bar('Tempo', st.spd, '#4bd8ff')}<small class="bwtro">🏆 ${this.tro(hid)} Pokale</small></div></div>
+      ${bar('Leben', st.hp, '#43d17a')}${bar('Schaden', st.dmg, '#ff6a3d')}${bar('Tempo', st.spd, '#4bd8ff')}<small class="bwtro">🏆 ${this.tro(hid)} Pokale · Helden-Rang ${brHeroRank(this.tro(hid))}</small></div></div>
       <div class="bwact">${act}</div></div>
     <div class="bwstrip">${els.length > 1 && own.length > 5 ? `<div class="bwflt">${['all'].concat(els).map(id => `<button data-b="flt" data-f="${id}" class="${flt === id ? 'on' : ''}">${IC[id]}</button>`).join('')}</div>` : ''}
-      <div class="bwlist">${list.map(h => `<button data-b="hero" data-id="${h.id}" class="${h.id === hid ? 'on' : ''}" style="--ec:${BRAWL_KINDS[this.kindOf(h.element)].col}"><img src="${THUMB['h_' + h.id] || ''}" alt=""><b>${esc(h.name)}</b><small>🏆${this.tro(h.id)}</small></button>`).join('')}
-      ${CFG.heroes.length > own.length ? `<div class="bwmore">🔒 ${CFG.heroes.length - own.length} weitere Helden in der Story freischalten</div>` : ''}</div></div></div>`;
+      <div class="bwlist">${list.map(h => `<button data-b="hero" data-id="${h.id}" class="${h.id === hid ? 'on' : ''}" style="--ec:${BRAWL_KINDS[this.kindOf(h.element)].col}"><img src="${THUMB['h_' + h.id] || ''}" alt=""><b>${esc(h.name)}</b><small>🏆${this.tro(h.id)}</small><i class="hrk">R${brHeroRank(this.tro(h.id))}</i></button>`).join('')}
+      ${CFG.heroes.length > own.length ? `<div class="bwmore">🔒 ${CFG.heroes.length - own.length} weitere Helden in der Story freischalten</div>` : ''}</div></div>${this.liga ? this.ligaHtml() : ''}</div>`;
   },
   statsOf(id) { const all = CFG.heroes.map(h => this.mkStats(h.id)), me = this.mkStats(id), mx = k => Math.max(...all.map(a => a[k])), mn = k => Math.min(...all.map(a => a[k]));
     const n = k => 0.15 + 0.85 * (me[k] - mn(k)) / ((mx(k) - mn(k)) || 1); return { hp: n('hp'), dmg: n('dmg'), spd: n('spd') }; },
@@ -11198,6 +11257,7 @@ const Brawl = {
       else if (a === 'flt') { this.flt = t.dataset.f; this.render(); }
       else if (a === 'rnd') { const ids = this.owned().map(h => h.id); b.hero = ids[Math.floor(Math.random() * ids.length)]; Sfx.play('perfect'); BrawlNet.heroChanged(); this.render(); }
       else if (a === 'go') { cancelAnimationFrame(this.lraf); this.start(b.mode); }
+      else if (a === 'liga') { this.liga = 'path'; this.render(); } else if (a === 'lclose') { this.liga = null; this.render(); } else if (a === 'ltab') { this.liga = t.dataset.t; if (this.liga === 'board') BrawlBoard.load(); this.render(); } else if (a === 'claim') this.claim(+t.dataset.i);
       else if (a === 'friends') { this.friends = true; BrawlNet.err = ''; this.render(); } else if (a === 'frBack') { this.friends = false; BrawlNet.err = ''; this.render(); }
       else if (a === 'mmGo') BrawlMM.start(b.mode); else if (a === 'mmStop') { BrawlMM.stop(); this.render(); } else if (a === 'mmBots') { BrawlMM.stop(); this.start(b.mode); }
       else if (a === 'nHost') { BrawlNet.pub = false; BrawlNet.auto = null; BrawlNet.open('host'); } else if (a === 'nJoin') { BrawlNet.pub = false; BrawlNet.auto = null; } if (a === 'nJoin') BrawlNet.open('guest', (this.el.querySelector('#bwCode') || {}).value);
@@ -11212,8 +11272,8 @@ const Brawl = {
   close() { BrawlMM.stop(); BrawlNet.pub = false; BrawlNet.leave(); this.stop(); cancelAnimationFrame(this.lraf); if (this.el) this.el.remove(); this.el = null; if (typeof refresh === 'function') refresh(); },
   stop() { this.on = false; cancelAnimationFrame(this.raf); },
   /* ---- Karte ---- */
-  buildMap(mode) {
-    let rows; const M = BRAWL_MAPS[mode];
+  buildMap(mode, mapId) {
+    const L = BRAWL_MAPS[mode], M = L.find(m => m.id === mapId) || L[Math.floor(Math.random() * L.length)]; let rows; this.mapId = M.id; this.TH = Object.assign({}, BRAWL_TH[mode], M.th || {});
     if (M.left) rows = M.left.map(r => r + [...r].reverse().join('').replace(/A/g, 'B'));
     else { const top = M.quad.map(r => r + [...r].reverse().join('')); rows = top.concat([...top].reverse()); }
     const G = this.G = { w: rows[0].length, h: rows.length, t: [], hp: [] }, sp = { A: [], B: [] };
@@ -11260,7 +11320,7 @@ const Brawl = {
     return R;
   },
   start(mode, net) {
-    this.mode = mode; this.buildMap(mode); const b = this.st(), myId = this.hid();
+    this.mode = mode; this.buildMap(mode, net && net.map); const b = this.st(), myId = this.hid();
     this.net = net || null; const guest = net && net.role === 'guest', myPid = net ? BrawlNet.id : 'me';
     const R = net ? net.roster : this.roster(mode, [{ pid: 'me', name: onlineName(), hero: myId, lv: (S.heroes[myId] || {}).level || 1 }], true);
     this.rosterList = R; this.F = R.map(r => { const f = this.mkFighter({ id: r.id, hero: r.hero, team: r.team, me: r.pid === myPid, name: r.name, ai: r.bot && !guest, diff: r.diff, acc: r.acc, lv: r.lv }); f.pid = r.pid; f.human = !r.bot; this.place(f, r.sp[0], r.sp[1]); return f; });
@@ -11577,11 +11637,12 @@ const Brawl = {
     if (this.mode !== 'sd') { dT = win === true ? 8 : win === null ? 0 : -5; coins = win === true ? 35 : win === null ? 15 : 10; title = win === true ? 'SIEG!' : win === null ? 'UNENTSCHIEDEN' : 'NIEDERLAGE'; }
     else { place = place || (this.F.filter(f => f.alive).length + (me.alive ? 0 : 1)); dT = [0, 10, 7, 4, 0, -2, -4][place] || -4; coins = [0, 40, 30, 20, 12, 8, 5][place] || 5; title = place === 1 ? 'PLATZ 1 – SIEG!' : 'PLATZ ' + place; }
     if (quit) { dT = Math.min(dT, -5); coins = 0; title = 'AUFGEGEBEN'; } if (abort) { dT = 0; coins = 0; title = abort.toUpperCase(); win = null; } if (this.net && !quit && !abort) { coins += 10; }
-    const before = this.tro(id); b.trophies[id] = Math.max(0, before + dT); b.total = Object.values(b.trophies).reduce((a, x) => a + x, 0); b.best = Math.max(b.best || 0, b.total);
-    if (win === true || place === 1) b.wins++; if (coins) earn(coins, 'brawl'); Save.queue(); Analytics.track('brawl_end', { mode: this.mode, win, place, dT, kills: me.kills });
-    this.over = { win, title }; Sfx.play(win === true || place === 1 ? 'win' : win === null ? 'bell' : 'lose');
+    const before = this.tro(id), totBefore = b.total || 0; b.trophies[id] = Math.max(0, before + dT); b.total = Object.values(b.trophies).reduce((a, x) => a + x, 0); b.best = Math.max(b.best || 0, b.total);
+    if (win === true || place === 1) b.wins++; if (coins) earn(coins, 'brawl'); Save.queue(); if (Online.mode === 'supabase' && !abort) Online.submit('brawl');
+    const rk0 = brRank(totBefore), rk1 = brRank(b.total), up = rk1.key > rk0.key, down = rk1.key < rk0.key, newTier = rk1.i > rk0.i && !(b.claimed || {})[rk1.i]; Analytics.track('brawl_end', { mode: this.mode, win, place, dT, kills: me.kills });
+    this.over = { win, title }; if (up) setTimeout(() => { Sfx.play('upgrade'); this.puff(this.me.x, this.me.y - 60, rk1.r.c, 40); }, 1200); Sfx.play(win === true || place === 1 ? 'win' : win === null ? 'bell' : 'lose');
     setTimeout(() => { if (!this.el) return; const ov = document.createElement('div'); ov.className = 'bwend ' + (win === true || place === 1 ? 'w' : 'l');
-      ov.innerHTML = `<b class="bwt">${title}</b><div class="bwst"><span>🏆 ${dT >= 0 ? '+' : ''}${dT}</span><span>+${coins} ${COIN}</span><span>💥 ${me.kills} K.O.</span></div><small>${esc(HEROES[id].name)}: ${b.trophies[id]} Pokale · Gesamt ${b.total}</small><div class="irow">${this.net && BrawlNet.pub ? '<button class="btn" data-e="again">🔍 Nochmal suchen</button><button class="btn alt" data-e="lobby">Zur Lobby</button>' : this.net ? (BrawlNet.state === 'game' || BrawlNet.state === 'lobby' ? '<button class="btn" data-e="lobby">Zurück in den Raum</button>' : '<button class="btn alt" data-e="lobby">Zur Lobby</button>') : '<button class="btn" data-e="again">Nochmal</button><button class="btn alt" data-e="lobby">Zur Lobby</button>'}</div>${this.net ? '<small>Online-Bonus: +10 Münzen</small>' : ''}`;
+      ov.innerHTML = `<b class="bwt">${title}</b><div class="bwst"><span>🏆 ${dT >= 0 ? '+' : ''}${dT}</span><span>+${coins} ${COIN}</span><span>💥 ${me.kills} K.O.</span></div><div class="bwrk ${up ? 'up' : ''}" style="--rc:${rk1.r.c}"><em>${rk1.r.ic}</em><div><b>${up ? '⬆ AUFGESTIEGEN: ' : down ? '⬇ ' : ''}${rk1.name}</b><i><u style="width:${Math.round(rk1.prog * 100)}%"></u></i><small>${esc(HEROES[id].name)}: ${b.trophies[id]} 🏆 (Rang ${brHeroRank(b.trophies[id])}) · Gesamt ${b.total} 🏆</small></div></div>${newTier ? '<small class="bwnew">🎁 Neue Belohnung im Rangpfad!</small>' : ''}<div class="irow">${this.net && BrawlNet.pub ? '<button class="btn" data-e="again">🔍 Nochmal suchen</button><button class="btn alt" data-e="lobby">Zur Lobby</button>' : this.net ? (BrawlNet.state === 'game' || BrawlNet.state === 'lobby' ? '<button class="btn" data-e="lobby">Zurück in den Raum</button>' : '<button class="btn alt" data-e="lobby">Zur Lobby</button>') : '<button class="btn" data-e="again">Nochmal</button><button class="btn alt" data-e="lobby">Zur Lobby</button>'}</div>${this.net ? '<small>Online-Bonus: +10 Münzen</small>' : ''}`;
       ov.onclick = e => { const t = e.target.closest('[data-e]'); if (!t) return; Sfx.play('ui'); this.stop();
         if (this.net && BrawlNet.pub) { const md = this.mode; BrawlNet.pub = false; BrawlNet.leave(); this.net = null; this.el.className = 'lobby'; this.render(); this.bindLobby(); if (t.dataset.e === 'again') BrawlMM.start(md); return; }
         if (t.dataset.e === 'again' && !this.net) this.start(this.mode); else if (this.net) { BrawlNet.backToRoom(); this.net = null; this.el.className = 'lobby'; this.render(); this.bindLobby(); } else { this.el.className = 'lobby'; this.el.innerHTML = this.lobbyHtml(); this.bindLobby(); } };
@@ -11591,10 +11652,10 @@ const Brawl = {
   bake() {
     const T = this.T, c = this.bk || (this.bk = mkCanvas(1, 1)); c.width = this.W; c.height = this.H; const g = c.getContext('2d'), G = this.G, gem = this.mode === 'gem';
     for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) { const ch = G.t[y * G.w + x], px = x * T, py = y * T;
-      g.fillStyle = this.mode === 'ball' ? (Math.floor(x / 4) % 2 ? '#5fb04a' : '#56a443') : gem ? ((x + y) % 2 ? '#e9d7b8' : '#e2cfae') : ((x + y) % 2 ? '#e8f0f4' : '#dde8ee'); g.fillRect(px, py, T, T);
+      const TH = this.TH; g.fillStyle = TH.stripes ? (Math.floor(x / 4) % 2 ? TH.g1 : TH.g2) : ((x + y) % 2 ? TH.g1 : TH.g2); g.fillRect(px, py, T, T);
       if (gem && x < 4) { g.fillStyle = 'rgba(63,140,255,.12)'; g.fillRect(px, py, T, T); } if (gem && x >= G.w - 4) { g.fillStyle = 'rgba(255,74,74,.12)'; g.fillRect(px, py, T, T); }
-      if (ch === 'w') { g.fillStyle = gem ? '#3f8fd0' : '#9fd4f0'; g.fillRect(px, py, T, T); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(px + 8, py + 18); g.quadraticCurveTo(px + 16, py + 12, px + 24, py + 18); g.moveTo(px + 22, py + 34); g.quadraticCurveTo(px + 30, py + 28, px + 38, py + 34); g.stroke(); } }
-    if (this.mode === 'ball') { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 5; g.strokeRect(4, 4, this.W - 8, this.H - 8); g.beginPath(); g.moveTo(this.W / 2, 4); g.lineTo(this.W / 2, this.H - 4); g.stroke(); g.beginPath(); g.arc(this.W / 2, this.H / 2, 110, 0, 7); g.stroke();
+      if (ch === 'w') { g.fillStyle = TH.water; g.fillRect(px, py, T, T); if (TH.lava) { g.fillStyle = '#ffb03a'; g.beginPath(); g.arc(px + 14, py + 16, 6, 0, 7); g.arc(px + 34, py + 32, 5, 0, 7); g.fill(); g.fillStyle = '#c03a10'; g.fillRect(px, py + T - 6, T, 6); } g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(px + 8, py + 18); g.quadraticCurveTo(px + 16, py + 12, px + 24, py + 18); g.moveTo(px + 22, py + 34); g.quadraticCurveTo(px + 30, py + 28, px + 38, py + 34); g.stroke(); } }
+    if (this.mode === 'ball') { g.strokeStyle = this.TH.lines || 'rgba(255,255,255,.75)'; g.lineWidth = 5; g.strokeRect(4, 4, this.W - 8, this.H - 8); g.beginPath(); g.moveTo(this.W / 2, 4); g.lineTo(this.W / 2, this.H - 4); g.stroke(); g.beginPath(); g.arc(this.W / 2, this.H / 2, 110, 0, 7); g.stroke();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(this.W / 2, this.H / 2, 7, 0, 7); g.fill(); [[4, 1], [this.W - 4, -1]].forEach(([x, s]) => { g.strokeRect(s > 0 ? x : x - 230, this.H / 2 - 260, 230, 520); g.strokeRect(s > 0 ? x : x - 90, this.H / 2 - 130, 90, 260); }); }
     if (gem) { g.fillStyle = '#5a2a8a'; g.beginPath(); g.arc(this.W / 2, this.H / 2, 34, 0, 7); g.fill(); g.strokeStyle = '#d88bff'; g.lineWidth = 5; g.stroke(); }
     this.dirty = false;
@@ -11604,7 +11665,7 @@ const Brawl = {
     if (this.dirty) this.bake(); const g = c.getContext('2d'), me = this.me, T = this.T;
     const sc = h / 600 * (1 + (this.zoom || 0)), vw = w / sc, vh = h / sc; let cx = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, me.x)), cy = Math.max(vh / 2 - 60, Math.min(this.H - vh / 2 + 60, me.y));
     if (this.W < vw) cx = this.W / 2; const shx = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0, shy = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = this.mode === 'gem' ? '#4a3a2a' : this.mode === 'ball' ? '#2f5a2a' : '#2a3a4a'; g.fillRect(0, 0, w, h);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = this.TH.bg; g.fillRect(0, 0, w, h);
     g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (w / 2 - cx * sc + shx), dpr * (h / 2 - cy * sc + shy));
     g.drawImage(this.bk, 0, 0);
     if (this.mode === 'gem') this.gems.forEach(gm => { const bob = Math.sin(gm.t * 5) * 4; g.save(); g.translate(gm.x, gm.y - 10 + bob); g.fillStyle = '#c36bff'; g.strokeStyle = '#3a1060'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -14); g.lineTo(11, -3); g.lineTo(0, 14); g.lineTo(-11, -3); g.closePath(); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.moveTo(-4, -8); g.lineTo(0, -12); g.lineTo(2, -4); g.fill(); const tw = (gm.t * 1.3) % 1; if (tw < 0.25) { g.globalAlpha = Math.sin(tw / 0.25 * Math.PI); g.fillStyle = '#fff'; g.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.28, rr = k % 2 ? 2 : 11; g.lineTo(6 + Math.cos(a) * rr, -10 + Math.sin(a) * rr); } g.fill(); } g.restore(); });
@@ -11617,18 +11678,18 @@ const Brawl = {
       else if (sup && me.el === 'fire') { g.beginPath(); g.arc(me.x, me.y, 170, 0, 7); g.fill(); }
       else { const wd = me.el === 'fire' && !sup ? 0.25 : 0; g.translate(me.x, me.y); g.rotate(a); if (wd) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, rg, -wd, wd); g.fill(); } else g.fillRect(0, -(sup && me.el === 'water' ? 55 : 14), rg, (sup && me.el === 'water' ? 110 : 28)); }
       g.restore(); } }
-    for (let i = 0; i < this.G.t.length; i++) if (this.G.t[i] === 'w') { const x = (i % this.G.w) * T, y = Math.floor(i / this.G.w) * T, ph = this.t * 1.6 + x * 0.05 + y * 0.03; g.strokeStyle = 'rgba(255,255,255,' + (0.25 + 0.25 * Math.sin(ph * 2)) + ')'; g.lineWidth = 2; g.beginPath(); const o = (ph * 10) % T; g.moveTo(x + 4, y + o); g.quadraticCurveTo(x + T / 2, y + o - 5, x + T - 4, y + o); g.stroke(); }
+    for (let i = 0; i < this.G.t.length; i++) if (this.G.t[i] === 'w') { const x = (i % this.G.w) * T, y = Math.floor(i / this.G.w) * T, ph = this.t * 1.6 + x * 0.05 + y * 0.03; g.strokeStyle = this.TH.lava ? 'rgba(255,230,120,' + (0.4 + 0.4 * Math.sin(ph * 2)) + ')' : 'rgba(255,255,255,' + (0.25 + 0.25 * Math.sin(ph * 2)) + ')'; g.lineWidth = this.TH.lava ? 3 : 2; g.beginPath(); const o = (ph * 10) % T; g.moveTo(x + 4, y + o); g.quadraticCurveTo(x + T / 2, y + o - 5, x + T - 4, y + o); g.stroke(); }
     // Wände + Kämpfer sortiert
     const items = []; this.G.t.forEach((ch, i) => { if (ch === '#' || ch === 'P') items.push({ y: Math.floor(i / this.G.w) * T + T, wall: ch, i }); });
     this.F.forEach(f => { if (f.alive) items.push({ y: f.y + f.r, f }); }); items.sort((a, b) => a.y - b.y);
     items.forEach(it => { if (it.wall) { const x = (it.i % this.G.w) * T, y = Math.floor(it.i / this.G.w) * T;
-        if (it.wall === '#') { g.fillStyle = this.mode !== 'sd' ? '#8a5a35' : '#6a7a8a'; g.fillRect(x, y - 14, T, T + 14); g.fillStyle = this.mode !== 'sd' ? '#c08850' : '#a8bccc'; g.fillRect(x, y - 14, T, T - 6); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.strokeRect(x + 1, y - 13, T - 2, T - 8); g.beginPath(); g.moveTo(x + 4, y - 10); g.lineTo(x + T - 4, y + T - 26); g.stroke(); }
+        if (it.wall === '#') { g.fillStyle = this.TH.wall; g.fillRect(x, y - 14, T, T + 14); g.fillStyle = this.TH.top; g.fillRect(x, y - 14, T, T - 6); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.strokeRect(x + 1, y - 13, T - 2, T - 8); g.beginPath(); g.moveTo(x + 4, y - 10); g.lineTo(x + T - 4, y + T - 26); g.stroke(); }
         else { const hp = this.G.hp[it.i] / 3800; g.fillStyle = '#5a3a20'; g.fillRect(x + 2, y - 12, T - 4, T + 10); g.fillStyle = '#b07840'; g.fillRect(x + 2, y - 12, T - 4, T - 8); g.fillStyle = '#4bd8ff'; g.font = '700 22px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('⚡', x + T / 2, y + 18); g.fillStyle = '#000a'; g.fillRect(x + 6, y - 20, T - 12, 5); g.fillStyle = '#7ad3ff'; g.fillRect(x + 6, y - 20, (T - 12) * hp, 5); } return; }
       this.drawF(g, it.f); });
     // Büsche
     for (let i = 0; i < this.G.t.length; i++) if (this.G.t[i] === 'b') { const x = (i % this.G.w) * T, y = Math.floor(i / this.G.w) * T, inside = me.alive && Math.floor(me.x / T) === i % this.G.w && Math.floor(me.y / T) === Math.floor(i / this.G.w);
       const near = me.alive && Math.hypot(me.x - x - T / 2, me.y - y - T / 2) < 110, rus = this.F.some(f => f.alive && f.mv > 0 && Math.abs(f.x - x - T / 2) < T * 0.6 && Math.abs(f.y - y - T / 2) < T * 0.6), sw = Math.sin(this.t * 2 + i * 0.7) * 1.5 + (rus ? Math.sin(this.t * 30) * 3 : 0); g.globalAlpha = near ? 0.55 : 1;
-      for (const [ox, oy, r, sh] of [[12, 14, 16, 0], [34, 12, 15, 1], [24, 30, 18, 0], [10, 36, 13, 1], [38, 36, 13, 0]]) { g.fillStyle = sh ? (this.mode === 'gem' ? '#358a40' : '#2f7a5c') : (this.mode === 'gem' ? '#3f9a4a' : '#3a8a6a'); g.beginPath(); g.arc(x + ox + sw * (oy < 20 ? 1 : 0.4), y + oy - 6, r, 0, 7); g.fill(); } g.fillStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.arc(x + 20, y + 4, 7, 0, 7); g.fill(); g.globalAlpha = 1; }
+      for (const [ox, oy, r, sh] of [[12, 14, 16, 0], [34, 12, 15, 1], [24, 30, 18, 0], [10, 36, 13, 1], [38, 36, 13, 0]]) { g.fillStyle = sh ? this.TH.bush2 : this.TH.bush; g.beginPath(); g.arc(x + ox + sw * (oy < 20 ? 1 : 0.4), y + oy - 6, r, 0, 7); g.fill(); } g.fillStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.arc(x + 20, y + 4, 7, 0, 7); g.fill(); g.globalAlpha = 1; }
     // Geschosse
     this.B.forEach(b => { g.save(); if (b.lob) { g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(b.x, b.y, 14, 6, 0, 0, 7); g.fill(); g.translate(b.x, b.y - b.z); g.rotate(b.lt * 12);
         if (b.kind === 'pretzel') { g.strokeStyle = '#8a4a1a'; g.lineWidth = b.big ? 12 : 8; const s = b.big ? 1.8 : 1; g.beginPath(); g.arc(-6 * s, 0, 8 * s, 0, 7); g.arc(6 * s, 0, 8 * s, 0, 7); g.stroke(); g.strokeStyle = '#d89a4a'; g.lineWidth = b.big ? 7 : 4; g.stroke(); }
@@ -11811,7 +11872,7 @@ const BrawlNet = window.KioskBattler.BrawlNet = {
     if (m.t === 'full' && m.to === this.id) { this.fail('Der Raum ist voll (max. 6)'); return; }
     if (m.t === 'room' && this.state === 'lobby') { this.hostSeen = Date.now(); this.hostId = m.from; const mine = (m.players || []).some(p => p.pid === this.id); if (!mine) return; this.players = m.players; this.coop = !!m.coop; this.mode = m.mode; Brawl.st().mode = m.mode; Brawl.render(); return; }
     if (m.from !== this.hostId) return; this.hostSeen = Date.now();
-    if (m.t === 'start' && this.state === 'lobby' && (m.roster || []).some(r => r.pid === this.id)) { this.state = 'game'; Brawl.start(m.mode, { role: 'guest', roster: m.roster }); return; }
+    if (m.t === 'start' && this.state === 'lobby' && (m.roster || []).some(r => r.pid === this.id)) { this.state = 'game'; Brawl.start(m.mode, { role: 'guest', roster: m.roster, map: m.map }); return; }
     if (m.t === 'sn' && this.state === 'game' && Brawl.on && Brawl.net) { Brawl.applySnap(m); return; }
     if (m.t === 'end' && Brawl.on && Brawl.net && !Brawl.over) { const me = Brawl.me; if (m.mode === 'gem') Brawl.finish(m.wt == null ? null : me.team === m.wt); else Brawl.finish(false, false, (m.pl || {})[this.id] || 6); this.state = 'lobby'; this.hostSeen = Date.now(); return; }
     if (m.t === 'bye') { if (Brawl.on && Brawl.net && !Brawl.over) Brawl.finish(null, false, null, 'Host hat beendet'); this.fail('Der Host hat den Raum geschlossen'); }
@@ -11819,7 +11880,7 @@ const BrawlNet = window.KioskBattler.BrawlNet = {
   startGame() {
     if (this.role !== 'host' || this.state !== 'lobby') return; if (this.players.length < 2) { toast('Warte, bis mindestens ein Freund im Raum ist'); return; }
     this.players[0] = this.meP(); const mode = Brawl.st().mode; Brawl.buildMap(mode); const roster = Brawl.roster(mode, this.players, this.coop);
-    this.state = 'game'; this.send({ t: 'start', mode, roster }); Brawl.start(mode, { role: 'host', roster });
+    const map = Brawl.mapId; this.state = 'game'; this.send({ t: 'start', mode, roster, map }); Brawl.start(mode, { role: 'host', roster, map });
   },
   snap() { if (this.state === 'game') this.send(Brawl.snapshot()); },
   backToRoom() { if (this.state === 'error' || this.state === 'idle') return; this.state = 'lobby'; if (this.role === 'host') { this.players = this.players.filter(p => p.pid === this.id || Date.now() - (this.seen[p.pid] || 0) < 15000); this.room(); } else this.hostSeen = Date.now(); },
