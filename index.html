@@ -505,6 +505,12 @@ h4{margin:12px 0 6px;font-size:15px}
 #brawl .bwrm{display:flex;gap:5px}#brawl .bwrm button{flex:1;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:5px;font:600 13px Fredoka,sans-serif}#brawl .bwrm button.on{background:#ffd35c;color:#3a1d10;border-color:#ffd35c}#brawl .bwrm button[disabled]:not(.on){opacity:.5}
 #brawl .bwti{font-size:11.5px;opacity:.9}#brawl .bwroom .btn[disabled]{opacity:.5}
 #brawl .bwnet{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:600 11px Fredoka,sans-serif;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:99px;pointer-events:none}
+#brawl .bwgos{display:flex;gap:8px}#brawl .bwgos .bwgo{flex:1.6}#brawl .bwbot{flex:1;font-size:15px;background:rgba(255,255,255,.15);color:#fff;border:3px solid #120826;box-shadow:0 4px 0 #120826}
+#brawl .bwon small{font-size:11.5px;opacity:.85}
+#brawl .bwsearch{align-items:center;justify-content:center;text-align:center}#brawl .bwsh{font-size:17px;color:#ffd35c}
+#brawl .bwrad{position:relative;width:64px;height:64px;display:grid;place-items:center;flex-shrink:0}#brawl .bwrad b{font-size:26px;position:relative}
+#brawl .bwrad i{position:absolute;inset:0;border:3px solid #ffd35c;border-radius:50%;animation:bwrad 1.8s ease-out infinite;opacity:0}#brawl .bwrad i:nth-child(2){animation-delay:.6s}#brawl .bwrad i:nth-child(3){animation-delay:1.2s}
+@keyframes bwrad{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.4);opacity:0}}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--night);color:var(--paper);font-size:22px;font-weight:600;z-index:9}
 </style>
 <div id="modal" role="dialog" aria-modal="true"></div>
@@ -11116,10 +11122,10 @@ const Brawl = {
     return `<div class="bwbg"></div><div class="bwtop"><button class="bwx" data-b="close">✕</button><div class="bwtt"><b>ANIMA-BRAWL</b><small>🏆 ${b.total} Pokale · ${b.wins} Siege</small></div></div>
     <div class="bwmain"><div class="bwhero"><canvas id="bwLobC"></canvas><div class="bwinfo"><b>${esc(d.name)}</b><small>${ELT[elOf(hid)].icon} ${k.name} · Super: ${k.sup}</small>
       ${bar('Leben', st.hp, '#43d17a')}${bar('Schaden', st.dmg, '#ff6a3d')}${bar('Tempo', st.spd, '#4bd8ff')}<small>🏆 ${this.tro(hid)} Pokale mit ${esc(d.name)}</small></div></div>
-    ${BrawlNet.state === 'lobby' || BrawlNet.state === 'connecting' ? '' : `<div class="bwmodes"><button data-b="mode" data-m="gem" class="${b.mode === 'gem' ? 'on' : ''}" style="background:linear-gradient(150deg,#b04bff,#4a1d8a)"><em>💎</em><b>Kristall-Raub</b><small>3 gegen 3 · Sammle 10 Kristalle und halte sie</small></button>
+    ${BrawlNet.state === 'lobby' || BrawlNet.state === 'connecting' || BrawlMM.state !== 'idle' ? '' : `<div class="bwmodes"><button data-b="mode" data-m="gem" class="${b.mode === 'gem' ? 'on' : ''}" style="background:linear-gradient(150deg,#b04bff,#4a1d8a)"><em>💎</em><b>Kristall-Raub</b><small>3 gegen 3 · Sammle 10 Kristalle und halte sie</small></button>
     <button data-b="mode" data-m="sd" class="${b.mode === 'sd' ? 'on' : ''}" style="background:linear-gradient(150deg,#3fbf5a,#1d5a2a)"><em>☠️</em><b>Letzter steht</b><small>Jeder gegen jeden · Giftnebel zieht zu</small></button></div>`}
-    ${BrawlNet.state === 'idle' || BrawlNet.state === 'error' ? `<button class="btn bwgo" data-b="go">⚔️ KÄMPFEN <small>gegen Bots</small></button>
-    <div class="bwon"><button class="btn alt sm" data-b="nHost">🌐 Raum erstellen</button><input id="bwCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="btn alt sm" data-b="nJoin">Beitreten</button>${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}</div>` : BrawlNet.roomHtml()}</div>
+    ${BrawlMM.state !== 'idle' ? BrawlMM.html() : BrawlNet.state === 'idle' || BrawlNet.state === 'error' ? `<div class="bwgos"><button class="btn bwgo" data-b="mmGo">🌍 ONLINE SPIELEN</button><button class="btn bwbot" data-b="go">⚔️ Gegen Bots</button></div>
+    <div class="bwon"><small>Mit Freunden:</small><button class="btn alt sm" data-b="nHost">Raum erstellen</button><input id="bwCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="btn alt sm" data-b="nJoin">Beitreten</button>${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}</div>` : BrawlNet.roomHtml()}</div>
     <div class="bwpick"><div class="bwflt">${[['all', 'Alle'], ['fire', '🔥'], ['ice', '❄️'], ['water', '💧'], ['wind', '🌪️'], ['neutral', '⚪']].map(([id, l]) => `<button data-b="flt" data-f="${id}" class="${flt === id ? 'on' : ''}">${l}</button>`).join('')}<button data-b="rnd">🎲</button></div>
     <div class="bwlist">${list.map(h => `<button data-b="hero" data-id="${h.id}" class="${h.id === hid ? 'on' : ''}" style="--ec:${BRAWL_KINDS[this.kindOf(h.element)].col}"><img src="${THUMB['h_' + h.id] || ''}" alt=""><b>${esc(h.name)}</b><small>🏆${this.tro(h.id)}</small></button>`).join('')}</div></div>`;
   },
@@ -11148,8 +11154,9 @@ const Brawl = {
       else if (a === 'flt') { this.flt = t.dataset.f; this.render(); }
       else if (a === 'rnd') { const ids = CFG.heroes.map(h => h.id); b.hero = ids[Math.floor(Math.random() * ids.length)]; Sfx.play('perfect'); BrawlNet.heroChanged(); this.render(); }
       else if (a === 'go') { cancelAnimationFrame(this.lraf); this.start(b.mode); }
-      else if (a === 'nHost') BrawlNet.open('host'); else if (a === 'nJoin') BrawlNet.open('guest', (this.el.querySelector('#bwCode') || {}).value);
-      else if (a === 'nLeave') { BrawlNet.leave(); this.render(); } else if (a === 'nStart') BrawlNet.startGame(); else if (a === 'nCoop') { BrawlNet.coop = !BrawlNet.coop; BrawlNet.room(); this.render(); } };
+      else if (a === 'mmGo') BrawlMM.start(b.mode); else if (a === 'mmStop') { BrawlMM.stop(); this.render(); } else if (a === 'mmBots') { BrawlMM.stop(); this.start(b.mode); }
+      else if (a === 'nHost') { BrawlNet.pub = false; BrawlNet.auto = null; BrawlNet.open('host'); } else if (a === 'nJoin') { BrawlNet.pub = false; BrawlNet.auto = null; } if (a === 'nJoin') BrawlNet.open('guest', (this.el.querySelector('#bwCode') || {}).value);
+      else if (a === 'nLeave') { BrawlNet.pub = false; BrawlNet.leave(); this.render(); } else if (a === 'nStart') BrawlNet.startGame(); else if (a === 'nCoop') { BrawlNet.coop = !BrawlNet.coop; BrawlNet.room(); this.render(); } };
     const ci = this.el.querySelector('#bwCode'); if (ci) ci.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') BrawlNet.open('guest', ci.value); });
   },
   frames(id, size = 192) { const key = id + ':' + size; this.FR = this.FR || {}; if (this.FR[key]) return this.FR[key];
@@ -11157,7 +11164,7 @@ const Brawl = {
     for (let i = 0; i < 8; i++) { const c = mkCanvas(size, size), g = c.getContext('2d'), t = 0.3 + i * 0.11; g.scale(size / 512, size / 512); if (f.back && !png) f.back(g, t, {}); g.drawImage(SPR['h_' + id].img, 0, 0, 512, 512); if (f.front && !png) f.front(g, t, {}); out.push(c); }
     return (this.FR[key] = out); },
   white(img) { const c = mkCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); return c; },
-  close() { BrawlNet.leave(); this.stop(); cancelAnimationFrame(this.lraf); if (this.el) this.el.remove(); this.el = null; if (typeof refresh === 'function') refresh(); },
+  close() { BrawlMM.stop(); BrawlNet.pub = false; BrawlNet.leave(); this.stop(); cancelAnimationFrame(this.lraf); if (this.el) this.el.remove(); this.el = null; if (typeof refresh === 'function') refresh(); },
   stop() { this.on = false; cancelAnimationFrame(this.raf); },
   /* ---- Karte ---- */
   buildMap(mode) {
@@ -11472,8 +11479,10 @@ const Brawl = {
     if (win === true || place === 1) b.wins++; if (coins) earn(coins, 'brawl'); Save.queue(); Analytics.track('brawl_end', { mode: this.mode, win, place, dT, kills: me.kills });
     this.over = { win, title }; Sfx.play(win === true || place === 1 ? 'win' : win === null ? 'bell' : 'lose');
     setTimeout(() => { if (!this.el) return; const ov = document.createElement('div'); ov.className = 'bwend ' + (win === true || place === 1 ? 'w' : 'l');
-      ov.innerHTML = `<b class="bwt">${title}</b><div class="bwst"><span>🏆 ${dT >= 0 ? '+' : ''}${dT}</span><span>+${coins} ${COIN}</span><span>💥 ${me.kills} K.O.</span></div><small>${esc(HEROES[id].name)}: ${b.trophies[id]} Pokale · Gesamt ${b.total}</small><div class="irow">${this.net ? (BrawlNet.state === 'game' || BrawlNet.state === 'lobby' ? '<button class="btn" data-e="lobby">Zurück in den Raum</button>' : '<button class="btn alt" data-e="lobby">Zur Lobby</button>') : '<button class="btn" data-e="again">Nochmal</button><button class="btn alt" data-e="lobby">Zur Lobby</button>'}</div>${this.net ? '<small>Online-Bonus: +10 Münzen</small>' : ''}`;
-      ov.onclick = e => { const t = e.target.closest('[data-e]'); if (!t) return; Sfx.play('ui'); this.stop(); if (t.dataset.e === 'again' && !this.net) this.start(this.mode); else if (this.net) { BrawlNet.backToRoom(); this.net = null; this.el.className = 'lobby'; this.render(); this.bindLobby(); } else { this.el.className = 'lobby'; this.el.innerHTML = this.lobbyHtml(); this.bindLobby(); } };
+      ov.innerHTML = `<b class="bwt">${title}</b><div class="bwst"><span>🏆 ${dT >= 0 ? '+' : ''}${dT}</span><span>+${coins} ${COIN}</span><span>💥 ${me.kills} K.O.</span></div><small>${esc(HEROES[id].name)}: ${b.trophies[id]} Pokale · Gesamt ${b.total}</small><div class="irow">${this.net && BrawlNet.pub ? '<button class="btn" data-e="again">🔍 Nochmal suchen</button><button class="btn alt" data-e="lobby">Zur Lobby</button>' : this.net ? (BrawlNet.state === 'game' || BrawlNet.state === 'lobby' ? '<button class="btn" data-e="lobby">Zurück in den Raum</button>' : '<button class="btn alt" data-e="lobby">Zur Lobby</button>') : '<button class="btn" data-e="again">Nochmal</button><button class="btn alt" data-e="lobby">Zur Lobby</button>'}</div>${this.net ? '<small>Online-Bonus: +10 Münzen</small>' : ''}`;
+      ov.onclick = e => { const t = e.target.closest('[data-e]'); if (!t) return; Sfx.play('ui'); this.stop();
+        if (this.net && BrawlNet.pub) { const md = this.mode; BrawlNet.pub = false; BrawlNet.leave(); this.net = null; this.el.className = 'lobby'; this.render(); this.bindLobby(); if (t.dataset.e === 'again') BrawlMM.start(md); return; }
+        if (t.dataset.e === 'again' && !this.net) this.start(this.mode); else if (this.net) { BrawlNet.backToRoom(); this.net = null; this.el.className = 'lobby'; this.render(); this.bindLobby(); } else { this.el.className = 'lobby'; this.el.innerHTML = this.lobbyHtml(); this.bindLobby(); } };
       this.el.appendChild(ov); }, 900);
   },
   /* ---- Zeichnen ---- */
@@ -11584,15 +11593,69 @@ const Brawl = {
   }
 };
 window.KioskBattler.Brawl = Brawl;
+/* ---------- Anima-Brawl: öffentliche Spielersuche (ohne Code) ---------- */
+const BrawlMM = window.KioskBattler.BrawlMM = {
+  ws: null, ref: 0, topic: '', state: 'idle', mode: 'gem', seen: {}, timers: [], t0: 0, firstOther: 0,
+  start(mode) {
+    if (!BrawlNet.ok()) { BrawlNet.err = 'Online braucht die App oder die Website (nicht die Vorschau).'; BrawlNet.state = 'error'; Brawl.render(); return; }
+    this.stop(); BrawlNet.leave(true); BrawlNet.state = 'idle'; BrawlNet.err = ''; this.mode = mode; this.seen = {}; this.state = 'connecting'; this.t0 = Date.now(); this.firstOther = 0;
+    this.topic = 'realtime:toa-brawl-mm-' + mode; Brawl.render();
+    let ws; try { ws = new WebSocket(OC.supabaseUrl.replace(/^http/, 'ws').replace(/\/$/, '') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(OC.supabaseAnonKey) + '&vsn=1.0.0'); } catch (e) { this.fail(); return; }
+    this.ws = ws;
+    ws.onopen = () => { this.raw({ topic: this.topic, event: 'phx_join', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false } }, ref: String(++this.ref) });
+      this.timers.push(setInterval(() => this.raw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++this.ref) }), 25000)); };
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+      if (m.topic === this.topic && m.event === 'phx_reply' && this.state === 'connecting') { if (m.payload && m.payload.status === 'ok') { this.state = 'search'; this.seek(); this.timers.push(setInterval(() => this.tick(), 1000)); Brawl.render(); } else this.fail(); return; }
+      if (m.event === 'broadcast' && m.payload && m.payload.event === 'mm') this.onMsg(m.payload.payload || {}); };
+    ws.onerror = () => { if (this.state === 'connecting') this.fail(); };
+    Analytics.track('brawl_mm_start', { mode });
+  },
+  raw(o) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(o)); },
+  send(p) { p.from = BrawlNet.id; this.raw({ topic: this.topic, event: 'broadcast', payload: { type: 'broadcast', event: 'mm', payload: p }, ref: String(++this.ref) }); },
+  seek() { const me = BrawlNet.meP(); this.send({ t: 'seek', name: me.name, hero: me.hero, ts: this.t0 }); },
+  others() { const now = Date.now(); return Object.entries(this.seen).filter(([id, v]) => now - v.at < 3500).map(([id, v]) => Object.assign({ id }, v)); },
+  onMsg(m) {
+    if (!m || m.from === BrawlNet.id || this.state !== 'search') return;
+    if (m.t === 'seek') { if (!this.seen[m.from]) { Sfx.play('coin'); if (!this.firstOther) this.firstOther = Date.now(); } this.seen[m.from] = { name: String(m.name || '').slice(0, 16), hero: m.hero, ts: +m.ts || 0, at: Date.now() }; this.paint(); return; }
+    if (m.t === 'match' && Array.isArray(m.ids) && m.ids.includes(BrawlNet.id) && /^[A-Z0-9]{4}$/.test(m.code || '')) {
+      const code = m.code, mode = this.mode; this.stop(); Sfx.play('perfect'); toast('Spieler gefunden!'); Brawl.st().mode = mode;
+      BrawlNet.pub = true; BrawlNet.auto = null; BrawlNet.open('guest', code); return; }
+    if (m.t === 'gone') { delete this.seen[m.from]; this.paint(); }
+  },
+  tick() {
+    if (this.state !== 'search') return; this.seek(); const now = Date.now(), oth = this.others();
+    Object.keys(this.seen).forEach(id => { if (now - this.seen[id].at > 6000) delete this.seen[id]; });
+    if (!oth.length) { this.firstOther = 0; this.paint(); return; }
+    // Host ist, wer am längsten sucht (bei Gleichstand die kleinste Kennung) – alle Geräte entscheiden gleich
+    const all = oth.map(o => ({ id: o.id, ts: o.ts })).concat([{ id: BrawlNet.id, ts: this.t0 }]).sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
+    if (all[0].id !== BrawlNet.id) { this.paint(); return; }
+    const ready = oth.length >= 5 || (this.firstOther && now - this.firstOther >= 4000);
+    if (!ready) { this.paint(); return; }
+    const ids = all.slice(1, 6).map(o => o.id), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let code = ''; for (let i = 0; i < 4; i++) code += A[Math.floor(Math.random() * A.length)];
+    this.send({ t: 'match', code, ids, mode: this.mode }); const mode = this.mode; this.stop(true); Sfx.play('perfect'); toast('Spieler gefunden!'); Brawl.st().mode = mode;
+    BrawlNet.pub = true; BrawlNet.coop = false; BrawlNet.auto = { expect: ids.length + 1, until: Date.now() + 7000 }; BrawlNet.open('host', null, code);
+    Analytics.track('brawl_mm_match', { mode, n: ids.length + 1 });
+  },
+  stop(keepSilent) { if (this.ws && this.ws.readyState === 1 && this.state === 'search' && !keepSilent) this.send({ t: 'gone' }); this.timers.forEach(t => clearInterval(t)); this.timers = []; if (this.ws) { try { this.ws.close(); } catch (_) {} } this.ws = null; this.state = 'idle'; },
+  fail() { this.stop(true); BrawlNet.state = 'error'; BrawlNet.err = 'Keine Verbindung zum Online-Server'; Brawl.render(); },
+  paint() { const el = Brawl.el && Brawl.el.querySelector('.bwsearch'); if (el) el.outerHTML = this.html(); else Brawl.render(); },
+  html() {
+    const n = this.others().length, sec = Math.floor((Date.now() - this.t0) / 1000), long = sec >= 25;
+    return `<div class="bwroom bwsearch"><div class="bwrad"><i></i><i></i><i></i><b>🔍</b></div><b class="bwsh">${this.state === 'connecting' ? 'Verbinde …' : n ? `${n} ${n === 1 ? 'Spieler' : 'Spieler'} gefunden – Match startet gleich …` : 'Suche Spieler …'}</b>
+      <small>${this.mode === 'gem' ? '💎 Kristall-Raub' : '☠️ Letzter steht'} · ${sec} s · Freie Plätze füllen Bots auf</small>
+      <div class="bwpls">${this.others().slice(0, 5).map(o => `<div class="bwpl"><img src="${THUMB['h_' + o.hero] || ''}" alt=""><b>${esc(o.name)}</b></div>`).join('')}</div>
+      <div class="irow">${long && !n ? '<button class="btn sm" data-b="mmBots">⚔️ Mit Bots spielen</button>' : ''}<button class="btn alt sm" data-b="mmStop">Abbrechen</button></div></div>`;
+  }
+};
 /* ---------- Anima-Brawl online: Räume über Supabase Realtime ---------- */
 const BrawlNet = window.KioskBattler.BrawlNet = {
   ws: null, ref: 0, topic: '', code: '', role: '', state: 'idle', err: '', id: Math.random().toString(36).slice(2, 10), players: [], coop: true, mode: 'gem', timers: [], seen: {},
   ok() { return Online.mode === 'supabase' && 'WebSocket' in window; },
   meP() { const h = Brawl.hid(); return { pid: this.id, name: onlineName(), hero: h, lv: (S.heroes[h] || {}).level || 1 }; },
-  open(role, code) {
+  open(role, code, forced) {
     if (!this.ok()) { this.err = 'Online braucht die App oder die Website (nicht die Vorschau).'; Brawl.render(); return; }
     if (role === 'guest') { code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); if (code.length !== 4) { this.err = 'Bitte den 4-stelligen Code eingeben'; Brawl.render(); return; } }
-    else { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; code = ''; for (let i = 0; i < 4; i++) code += A[Math.floor(Math.random() * A.length)]; }
+    else if (forced) code = forced; else { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; code = ''; for (let i = 0; i < 4; i++) code += A[Math.floor(Math.random() * A.length)]; }
     this.leave(true); this.code = code; this.role = role; this.state = 'connecting'; this.err = ''; this.players = role === 'host' ? [this.meP()] : []; this.mode = Brawl.st().mode; this.seen = {};
     this.topic = 'realtime:toa-brawl-' + code; Brawl.render();
     let ws; try { ws = new WebSocket(OC.supabaseUrl.replace(/^http/, 'ws').replace(/\/$/, '') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(OC.supabaseAnonKey) + '&vsn=1.0.0'); } catch (e) { this.fail('Verbindung nicht möglich'); return; }
@@ -11616,19 +11679,22 @@ const BrawlNet = window.KioskBattler.BrawlNet = {
   tick() {
     const now = Date.now();
     if (this.state === 'lobby') {
-      if (this.role === 'host') { const before = this.players.length; this.players = this.players.filter(p => p.pid === this.id || now - (this.seen[p.pid] || now) < 7000); if (this.players.length !== before) Brawl.render(); this.room(); }
+      if (this.role === 'host') { if (this.checkAuto()) return; const before = this.players.length; this.players = this.players.filter(p => p.pid === this.id || now - (this.seen[p.pid] || now) < 7000); if (this.players.length !== before) Brawl.render(); this.room(); }
       else { this.hello(); if (!this.players.length && now - this.joinT > 6000) this.fail('Kein Raum mit diesem Code gefunden'); else if (this.players.length && now - (this.hostSeen || now) > 8000) this.fail('Der Host ist nicht mehr da'); }
     } else if (this.state === 'game' && this.role === 'host' && Brawl.on) {
       Brawl.F.forEach(f => { if (f.human && !f.me && now - (this.seen[f.pid] || now) > 8000 && !f.ai) this.toBot(f); });
     }
   },
+  checkAuto() { const a = this.auto; if (!a || this.role !== 'host' || this.state !== 'lobby') return false; const n = this.players.length, now = Date.now();
+    if (n >= a.expect || (now > a.until && n >= 2)) { this.auto = null; this.startGame(); return true; }
+    if (now > a.until + 3000 && n < 2) { this.auto = null; this.fail('Mitspieler nicht erschienen'); return true; } return false; },
   toBot(f) { f.human = false; f.ai = { t: 0, path: null, tx: 0, ty: 0, wob: Math.random() * 6, react: 0.5, acc: 0.2, goal: null }; Brawl.txt.push({ x: f.x, y: f.y - 90, s: f.name + ' ist raus – Bot übernimmt', c: '#ffd35c', t: 0 }); },
   onMsg(m) {
     if (!m || m.from === this.id) return; this.seen[m.from] = Date.now();
     if (this.role === 'host') {
       if (m.t === 'hello' && this.state === 'lobby') { if (!HEROES[m.hero]) return; const p = { pid: m.from, name: String(m.name || 'Gast').replace(/[<>"'&]/g, '').slice(0, 16), hero: m.hero, lv: Math.max(1, Math.min(HR.levelMax, m.lv | 0)) };
         const i = this.players.findIndex(x => x.pid === m.from); if (i >= 0) this.players[i] = p; else { if (this.players.length >= 6) { this.send({ t: 'full', to: m.from }); return; } this.players.push(p); Sfx.play('coin'); toast(p.name + ' ist im Raum'); }
-        this.room(); Brawl.render(); return; }
+        this.room(); Brawl.render(); this.checkAuto(); return; }
       if (m.t === 'bye') { if (this.state === 'lobby') { this.players = this.players.filter(p => p.pid !== m.from); this.room(); Brawl.render(); } else if (Brawl.on) { const f = Brawl.F.find(x => x.pid === m.from); if (f && f.human) this.toBot(f); } return; }
       if (this.state !== 'game' || !Brawl.on) return; const f = Brawl.F.find(x => x.pid === m.from); if (!f || !f.human) return;
       if (m.t === 'in') { f.mvx = Math.max(-1, Math.min(1, +m.mx || 0)); f.mvy = Math.max(-1, Math.min(1, +m.my || 0)); }
@@ -11652,8 +11718,10 @@ const BrawlNet = window.KioskBattler.BrawlNet = {
   snap() { if (this.state === 'game') this.send(Brawl.snapshot()); },
   backToRoom() { if (this.state === 'error' || this.state === 'idle') return; this.state = 'lobby'; if (this.role === 'host') { this.players = this.players.filter(p => p.pid === this.id || Date.now() - (this.seen[p.pid] || 0) < 15000); this.room(); } else this.hostSeen = Date.now(); },
   leave(silent) { if (this.ws && this.ws.readyState === 1 && !silent) this.send({ t: 'bye' }); this.timers.forEach(t => clearInterval(t)); this.timers = []; if (this.ws) { try { this.ws.close(); } catch (_) {} } this.ws = null; if (!silent) { this.state = 'idle'; this.players = []; this.err = ''; } },
-  fail(msg) { this.leave(true); this.state = 'error'; this.err = msg; if (Brawl.el && Brawl.el.classList.contains('lobby')) Brawl.render(); },
+  fail(msg) { this.leave(true); this.state = 'error'; this.err = msg; const inLobby = Brawl.el && Brawl.el.classList.contains('lobby');
+    if (this.pub && inLobby) { this.pub = false; this.state = 'idle'; this.err = ''; toast('Match kam nicht zustande – suche weiter …'); BrawlMM.start(Brawl.st().mode); return; } if (inLobby) Brawl.render(); },
   roomHtml() {
+    if (this.pub) return `<div class="bwroom bwsearch"><div class="bwrad"><i></i><i></i><i></i><b>⚡</b></div><b class="bwsh">Match wird vorbereitet …</b><small>${this.players.length || 1} Spieler verbunden</small><div class="bwpls">${this.players.map(p => `<div class="bwpl"><img src="${THUMB['h_' + p.hero] || ''}" alt=""><b>${esc(p.name)}</b></div>`).join('')}</div><div class="irow"><button class="btn alt sm" data-b="nLeave">Abbrechen</button></div></div>`;
     if (this.state === 'connecting') return `<div class="bwroom"><b>Verbinde …</b><small>Raum ${esc(this.code)}</small><button class="btn alt sm" data-b="nLeave">Abbrechen</button></div>`;
     const host = this.role === 'host', n = this.players.length, mode = Brawl.st().mode;
     const list = this.players.map((p, i) => `<div class="bwpl"><img src="${THUMB['h_' + p.hero] || ''}" alt=""><b>${esc(p.name)}${p.pid === this.id ? ' (du)' : ''}</b><small>${i === 0 ? '👑 Host' : HEROES[p.hero] ? esc(HEROES[p.hero].name) : ''}</small></div>`).join('');
