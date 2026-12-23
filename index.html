@@ -505,6 +505,12 @@ h4{margin:12px 0 6px;font-size:15px}
 #homeUI .htl button[data-act="moba"] small{background:#ff4a6a;border-radius:6px;padding:0 5px;font-weight:800;animation:pulse .8s infinite alternate}
 #homeUI .hsr button{background:linear-gradient(150deg,rgba(40,24,80,.9),rgba(16,8,36,.92));color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:0 0 0 2px #1a0a30,0 4px 10px rgba(0,0,0,.35)}
 #homeUI .hsr button .qb{background:rgba(255,255,255,.18)}
+
+#bar{background:linear-gradient(180deg,rgba(36,20,72,.96),rgba(14,6,32,.98));border-top:2px solid rgba(255,211,92,.55);box-shadow:0 -6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+#bar .bn button{color:rgba(255,255,255,.72);background:rgba(255,255,255,.05);border-radius:14px}
+#bar .bn button.on{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;box-shadow:0 0 0 2px #ffd35c,0 0 14px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+#bar .bn button .dot{box-shadow:0 0 0 2px #1a0a30}
+.dntag{position:absolute;right:max(12px,env(safe-area-inset-right));top:60px;z-index:4;pointer-events:none;font:800 11px Fredoka,system-ui;color:#fff;background:rgba(14,6,34,.6);padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
 #cine{position:absolute;inset:0;z-index:65;background:#000;overflow:hidden;animation:cineIn .45s ease-out;transition:opacity .4s}#cine.out{opacity:0}#cine canvas{position:absolute;inset:0;width:100%;height:100%}
 #cine .cbar{position:absolute;left:0;right:0;height:14%;background:#000;z-index:2}#cine .cbar.t{top:0}#cine .cbar.b{bottom:0}
 #cine .csub{position:absolute;left:6%;right:6%;bottom:1.5%;height:11%;display:flex;align-items:center;justify-content:center;z-index:3;text-align:center;color:#fff;font:700 clamp(13px,2.6vw,20px)/1.3 Fredoka,system-ui,sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000;opacity:0;transform:translateY(8px)}#cine .csub.on{animation:csub .5s ease-out forwards}
@@ -11621,7 +11627,15 @@ function bgSource(scene) {
   return BGSRC['loc:' + bgId] || (BGSRC['loc:' + bgId] = procBg(LOC_DRAW[bgId] || drawBattleBg));
 }
 const LOCS = Object.fromEntries(CFG.map.locations.map((l, i) => [l.id, Object.assign(l, { idx: i })]));
-function curLoc() { return (B && B.loc) || (S && S.lastLoc) || CFG.map.locations[0].id; }
+
+const DN = { stars: Array.from({ length: 70 }, (_, i) => [((i * 97.3) % 100) / 100, ((i * 37.1) % 55) / 100, 0.6 + (i % 3) * 0.5, i]) };
+function dnPhase() { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; if (h >= 21 || h < 5.5) return { k: 'night', a: 1 }; if (h < 7.5) return { k: 'dawn', a: 1 - (h - 5.5) / 2 }; if (h >= 18.5) return { k: 'dusk', a: (h - 18.5) / 2.5 }; return { k: 'day', a: 0 }; }
+function dayNight(g) { const P = dnPhase(); if (P.k === 'day') return; const t = performance.now() / 1000; g.save();
+  if (P.k === 'night' || (P.k === 'dusk' && P.a > 0.6)) { const a = P.k === 'night' ? 1 : (P.a - 0.6) / 0.4; g.globalAlpha = 0.5 * a; g.fillStyle = '#0a1240'; g.fillRect(0, 0, W, H); g.globalAlpha = a; DN.stars.forEach(([x, y, r, i]) => { g.globalAlpha = a * (0.35 + 0.65 * Math.abs(Math.sin(t * 1.3 + i))); g.fillStyle = '#fff'; g.beginPath(); g.arc(x * W, y * H * 0.55, r * 1.4, 0, 7); g.fill(); }); g.globalAlpha = a * 0.5; const gl = g.createRadialGradient(W * 0.5, H * 0.62, 10, W * 0.5, H * 0.62, W * 0.6); gl.addColorStop(0, 'rgba(255,200,120,.35)'); gl.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+  if (P.k === 'dawn' || P.k === 'dusk') { const a = P.k === 'dawn' ? P.a : Math.min(1, P.a * 1.4) * (P.a > 0.6 ? 1 - (P.a - 0.6) : 1), gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, P.k === 'dawn' ? 'rgba(255,150,190,.45)' : 'rgba(255,110,60,.45)'); gr.addColorStop(0.6, P.k === 'dawn' ? 'rgba(255,210,150,.25)' : 'rgba(180,70,140,.3)'); gr.addColorStop(1, 'rgba(40,20,60,.15)'); g.globalAlpha = Math.max(0, a); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  g.restore(); }
+function storyLoc() { try { const L = CFG.map.locations, st = id => (S.map[id] || {}).stars || 0, un = (l, i) => i === 0 || st(L[i - 1].id) >= 1; let k = L.findIndex((l, i) => un(l, i) && !st(l.id)); if (k < 0) k = L.length - 1; return L[k].id; } catch (e) { return null; } }
+function curLoc() { return (B && B.loc) || (typeof ui !== 'undefined' && !ui.sheet && S && storyLoc()) || (S && S.lastLoc) || CFG.map.locations[0].id; }
 function homeLoc(rid) { const l = CFG.map.locations.find(x => x.rival === rid); return l ? l.id : CFG.map.locations[0].id; }
 function drawStationBg(g) {
   prep(g); const r = skyGround(g, '#3a3f7a', '#8a8fc9', '#f7c59f', 'st');
@@ -13124,7 +13138,7 @@ function draw() {
   if (shake > 0) cx.translate(rand(-shake, shake), rand(-shake, shake) * 0.6);
   const sc = scene();
   if (CAM.z !== 1) { cx.translate(CAM.x, CAM.y); cx.scale(CAM.z, CAM.z); cx.translate(-CAM.x, -CAM.y); }
-  cx.drawImage(bgFor(sc), -10, -10, W + 20, H + 20);
+  cx.drawImage(bgFor(sc), -10, -10, W + 20, H + 20); if (!B) dayNight(cx);
   if (B) drawBattle();
   else {
     const s = spriteSize(), gy = groundY(sc);
@@ -13737,6 +13751,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 53, d: '23.12.2026', t: '🌗 Tag & Nacht + lebendige Startseite', i: ['Die Stadt folgt der echten Uhrzeit: Morgenrot, Tag, Abenddämmerung und Sternennacht', 'Die Startseite zeigt immer den Ort deines aktuellen Story-Kapitels', 'Neue Navigation in dunkler Glas-Optik'] },
   { v: 52, d: '23.12.2026', t: '✨ Neuer Look für die Startseite', i: ['Glänzendes Logo, Scheinwerfer und Lichtstrahlen für deinen Helden', 'Glas-Kacheln mit Glanz-Animationen', '🐜 Splitterschlacht: Ameisen-Soldaten mit Umhang'] },
   { v: 50, d: '23.12.2026', t: '⚔️ NEU: Splitterschlacht', i: ['Neuer Spielmodus neben Krawall – 3 gegen 3 auf einer Lane', 'Zerstört 2 Türme und den gegnerischen Splitter-Kristall', 'Minion-Wellen, Dschungel-Wächter mit Kraft- und Tempo-Buff', 'Im Match aufsteigen (bis Stufe 7) und Items im Splitter-Shop kaufen', '🛡️ Alle Helden haben jetzt eine Klasse: Tank, Heiler, Scharfschütze, Assassine, Magier, Nahkampf oder Schütze – mit eigenem Bonus'] },
   { v: 49, d: '23.12.2026', t: '🎮 Neue Krawall-Lobby', i: ['Alle Modi mit Vorschaubild untereinander'] },
