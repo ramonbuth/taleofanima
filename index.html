@@ -563,7 +563,7 @@ h4{margin:12px 0 6px;font-size:15px}
 #brawl .bwmore{flex:0 0 120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;opacity:.6;border:2px dashed rgba(255,255,255,.25);border-radius:12px;padding:4px}
 #brawl.lobby .bwstrip .bwlist button.on{transform:none;background:rgba(255,211,92,.28);box-shadow:inset 0 0 0 2px #ffd35c,0 0 12px rgba(255,211,92,.6)}
 #brawl .bwseg button[data-m=ball].on{background:linear-gradient(150deg,#3aa0ff,#1a5ab0)}#brawl .bwseg button:not(.on) span{display:none}#brawl .bwseg button:not(.on){padding:4px 8px}#brawl .bwseg button:not(.on) em{font-size:21px}#brawl .bwseg b,#brawl .bwseg small{white-space:nowrap}#brawl .bwseg button.on small{display:block}
-#brawl .bwseg button[data-m=bounty].on{background:linear-gradient(150deg,#b48cff,#4a1a8a)}#brawl .bwseg button[data-m=zone].on{background:linear-gradient(150deg,#ff8a3a,#a32c10)}
+#brawl .bwseg button[data-m=bounty].on{background:linear-gradient(150deg,#b48cff,#4a1a8a)}#brawl .bwseg button[data-m=tilt].on{background:linear-gradient(150deg,#5ad0ff,#2a6ad0)}#brawl .bwseg button[data-m=zone].on{background:linear-gradient(150deg,#ff8a3a,#a32c10)}
 @media (max-width:760px){#brawl .bwseg small{display:none}#brawl .bwseg button{padding:5px 7px}#brawl .bwseg b{font-size:12px}}
 #brawl .bwrank{position:relative;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:2px solid var(--rc);border-radius:12px;padding:3px 10px 3px 6px;color:#fff;font:inherit;min-width:0}
 #brawl .bwrank em{font-style:normal;font-size:22px}#brawl .bwrank span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;min-width:96px}#brawl .bwrank b{font-size:13.5px;color:var(--rc);white-space:nowrap}
@@ -13689,6 +13689,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 47, d: '23.12.2026', t: '🌀 Neuer Krawall-Modus: Kippfeld', i: ['Kämpfe auf schwebenden Inseln über den Wolken', 'Die Arena kippt alle paar Sekunden – alle rutschen!', 'Treffer schubsen: Je mehr Schaden-%, desto weiter fliegst du', 'Zuerst 7 Abstürze gewinnt · 2 Karten: Wolkeninsel und Brezelbrücke'] },
   { v: 44, d: '23.12.2026', t: '💥 Aus Brawl wird KRAWALL', i: ['Der Arena-Kampfmodus heißt jetzt Krawall', '🎰 Kugelautomat mit eigener Filmszene: Kurbeln, Kapsel-Flug, Upgrades und große Belohnungs-Enthüllung', '🌐 Online heißt jetzt Versus', '🏆 Krawall-Liga mit voller Rangliste', '📰 Neu: dieser Update-Feed'] },
   { v: 43, d: '23.12.2026', t: '🔧 Krawall-Reparatur', i: ['Schwarzer Bildschirm im Krawall behoben', 'Online-Suche: schneller ins Match'] },
   { v: 42, d: '23.12.2026', t: '⚡ Krawall läuft flüssiger', i: ['Automatische Grafikstufe passt sich deinem Handy an', 'Hintergrund pausiert während Krawall, Basis und Filmen', 'Effekte kosten weniger Leistung'] },
@@ -13851,6 +13852,7 @@ const BRAWL_KINDS = {
   neutral: { name: 'Wurfbrezel', sup: 'Riesenbrezel', range: 430, reload: 1.5, col: '#e8b632' }
 };
 const BRAWL_TH = {
+  tilt: { g1: '#bfe3a8', g2: '#b3d99b', wall: '#7a7a8a', top: '#b0b8c8', bush: '#3f9a4a', bush2: '#358a40', water: '#3f8fd0', bg: '#6ab0e8' },
   bounty: { g1: '#d8c8e8', g2: '#cfbfe0', wall: '#5a3a7a', top: '#9a6ac0', bush: '#3a8a6a', bush2: '#2f7a5c', water: '#6a5ad0', bg: '#2a1a3a' },
   zone: { g1: '#f0d8b0', g2: '#e8cfa6', wall: '#8a3a2a', top: '#d0603a', bush: '#4a9a3a', bush2: '#3a8a30', water: '#e0702a', bg: '#3a1a10', lava: 1 },
   gem: { g1: '#e9d7b8', g2: '#e2cfae', wall: '#8a5a35', top: '#c08850', bush: '#3f9a4a', bush2: '#358a40', water: '#3f8fd0', bg: '#4a3a2a' },
@@ -13984,8 +13986,8 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
   buySkin(id, s) { const k = BR_SKIN[s]; if (!k || k.machine || this.hasSkin(id, s)) return; if (S.coins < k.price) { toast(`Dir fehlen ${k.price - S.coins} Münzen`); return; } S.coins -= k.price; this.giveSkin(id, s); this.wear(id, s); Sfx.play('upgrade'); updateHud(); Analytics.track('brawl_skin_buy', { hero: id, skin: s }); },
   wear(id, s) { const b = Brawl.st(); b.skin = b.skin || {}; b.skin[id] = s; Save.queue(); Brawl.render(); },
   /* Tägliche Aufträge */
-  quests() { const b = Brawl.st(), day = dayKey(); if (b.q && b.q.day === day) return b.q.list; const rng = seeded('bq' + day), M = { gem: 'Kristall-Raub', ball: 'Bolzplatz-Ball', sd: 'Letzter steht', bounty: 'Kopfgeld', zone: 'Heiße Zone' };
-    const pool = [() => { const m = ['gem', 'ball', 'sd', 'bounty', 'zone'][Math.floor(rng() * 5)]; return m === 'sd' ? { k: 'top3', n: 2, txt: 'Lande 2× unter den Top 3 in Letzter steht' } : { k: 'win', mode: m, n: 2, txt: `Gewinne 2× ${M[m]}` }; },
+  quests() { const b = Brawl.st(), day = dayKey(); if (b.q && b.q.day === day) return b.q.list; const rng = seeded('bq' + day), M = { gem: 'Kristall-Raub', ball: 'Bolzplatz-Ball', sd: 'Letzter steht', bounty: 'Kopfgeld', zone: 'Heiße Zone', tilt: 'Kippfeld' };
+    const pool = [() => { const m = ['gem', 'ball', 'sd', 'bounty', 'zone', 'tilt'][Math.floor(rng() * 6)]; return m === 'sd' ? { k: 'top3', n: 2, txt: 'Lande 2× unter den Top 3 in Letzter steht' } : { k: 'win', mode: m, n: 2, txt: `Gewinne 2× ${M[m]}` }; },
       () => ({ k: 'play', n: 4, txt: 'Spiele 4 Krawall-Matches' }), () => ({ k: 'ko', n: 8, txt: 'Erziele 8 K.O.s' }), () => ({ k: 'dmg', n: 20000, txt: 'Verursache 20.000 Schaden' }),
       () => ({ k: 'rar', n: 2, txt: 'Spiele 2 Matches mit einem Helden ab Episch' }), () => ({ k: 'goal', n: 2, txt: 'Schieße 2 Tore im Bolzplatz-Ball' }), () => ({ k: 'gems', n: 10, txt: 'Sammle 10 Kristalle im Kristall-Raub' }), () => ({ k: 'online', n: 1, txt: 'Spiele 1 Online-Match' })];
     const idx = []; while (idx.length < 3) { const i = Math.floor(rng() * pool.length); if (!idx.includes(i)) idx.push(i); }
@@ -14162,6 +14164,14 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
     return '';
   }
 };
+BRAWL_MAPS.tilt = [{ id: 'wolkeninsel', name: 'Wolkeninsel', left: [
+  'vvvvvvvvvvvvvvvvvvvv', 'vvvvvvvvvvvvvvvvvvvv', 'vvvvvvvv............', 'vvvvvv..............', 'vvvvv......bb.......', 'vvvv.......bb....##.', 'vvv.................', 'vvv....##...........',
+  'vv.....##.....vv....', 'vv............vv....', 'vv..A.............b.', 'vv..A.............b.', 'vv..A...............', 'vv..................', 'vv............vv....', 'vv.....##.....vv....',
+  'vvv....##...........', 'vvv.................', 'vvvv.......bb....##.', 'vvvvv......bb.......', 'vvvvvv..............', 'vvvvvvvv............', 'vvvvvvvvvvvvvvvvvvvv', 'vvvvvvvvvvvvvvvvvvvv'] },
+  { id: 'brezelbruecke', name: 'Brezelbrücke', th: { g1: '#e8d0a0', g2: '#dfc592', wall: '#8a5a35', top: '#c08850', bg: '#7ab8f0' }, left: [
+  'vvvvvvvvvvvvvvvvvvvv', 'vvvvvvvvvvvvvvvvvvvv', 'vvv.......vvvvvvvvvv', 'vv.........vvvvvvvvv', 'vv....bb....vvvvvvvv', 'vv....bb.....vvv....', 'vv.............v....', 'vv..##..............',
+  'vv..##.......v......', 'vv...........v...#..', 'vv..A...............', 'vv..A.....bb........', 'vv..A.....bb........', 'vv..................', 'vv...........v...#..', 'vv..##.......v......',
+  'vv..##..............', 'vv.............v....', 'vv....bb.....vvv....', 'vv....bb....vvvvvvvv', 'vv.........vvvvvvvvv', 'vvv.......vvvvvvvvvv', 'vvvvvvvvvvvvvvvvvvvv', 'vvvvvvvvvvvvvvvvvvvv'] }];
 BRAWL_MAPS.bounty = BRAWL_MAPS.gem.slice(); BRAWL_MAPS.zone = BRAWL_MAPS.gem.slice().reverse();
 const Brawl = {
   T: 48, on: false, el: null,
@@ -14210,7 +14220,7 @@ const Brawl = {
       <div class="bwrow2"><button class="btn bwsec" data-b="go">⚔️ Gegen Bots</button><button class="btn bwsec" data-b="friends">👥 Mit Freunden</button></div>${BrawlNet.err ? `<small class="bwerr">${esc(BrawlNet.err)}</small>` : ''}`;
     return `<div class="bwbg"></div><div class="bwlay">
     <div class="bwhead"><button class="bwx" data-b="close">✕</button>${(() => { const rk = brRank(b.total), cl = this.claimable(); return `<button class="bwrank" data-b="liga" style="--rc:${rk.r.c}"><em>${rk.r.ic}</em><span><b>${rk.name}</b><i><u style="width:${Math.round(rk.prog * 100)}%"></u></i><small>🏆 ${b.total}${rk.next ? ' / ' + rk.next : ''}</small></span>${cl ? `<s>${cl}</s>` : ''}</button><button class="bwic" data-b="pan" data-p="machine">🎰<s class="y">${b.chips || 0}</s></button><button class="bwic" data-b="pan" data-p="quests">📋${BrawlMeta.qClaimable() ? `<s>${BrawlMeta.qClaimable()}</s>` : ''}</button><button class="bwic" data-b="pan" data-p="club">👥</button>`; })()}
-      <div class="bwseg">${[['gem', '💎', 'Kristall-Raub', '3 gegen 3'], ['ball', '⚽', 'Bolzplatz-Ball', '2 Tore gewinnen'], ['sd', '☠️', 'Letzter steht', 'Jeder gegen jeden'], ['bounty', '⭐', 'Kopfgeld', 'Sterne jagen'], ['zone', '🔥', 'Heiße Zone', 'Zone halten']].map(([m, e, n, sub]) => `<button data-b="mode" data-m="${m}" class="${b.mode === m ? 'on' : ''}" ${guestRoom || BrawlMM.state !== 'idle' ? 'disabled' : ''}><em>${e}</em><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div></div>
+      <div class="bwseg">${[['gem', '💎', 'Kristall-Raub', '3 gegen 3'], ['ball', '⚽', 'Bolzplatz-Ball', '2 Tore gewinnen'], ['sd', '☠️', 'Letzter steht', 'Jeder gegen jeden'], ['bounty', '⭐', 'Kopfgeld', 'Sterne jagen'], ['zone', '🔥', 'Heiße Zone', 'Zone halten'], ['tilt', '🌀', 'Kippfeld', 'Runterschubsen']].map(([m, e, n, sub]) => `<button data-b="mode" data-m="${m}" class="${b.mode === m ? 'on' : ''}" ${guestRoom || BrawlMM.state !== 'idle' ? 'disabled' : ''}><em>${e}</em><span><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div></div>
     <div class="bwmid"><div class="bwcard rar-${rr.id}" data-b="info" style="--rc:${rr.c}"><div class="bwcv"><canvas id="bwLobC"></canvas></div><div class="bwinfo"><div class="bwnm"><b>${esc(d.name)}</b><span class="rarp" style="--rc:${rr.c}">${rr.n}</span></div><small>🎯 ${k.name}</small><small>⭐ ${k.sup}</small>
       <div class="bwmini">${[['❤️', st.hp, '#43d17a'], ['⚔️', st.dmg, '#ff6a3d'], ['💨', st.spd, '#4bd8ff']].map(([ic, v, c]) => `<span>${ic}<i><u style="width:${Math.round(v * 100)}%;background:${c}"></u></i></span>`).join('')}</div>
       ${(() => { const H = BrawlMeta.hl(hid), mx = H.lv >= 10, need = BL_NEED[H.lv + 1] || 1; return `<div class="bwlvl"><b>Stufe ${H.lv}</b><i><u style="width:${mx ? 100 : Math.min(100, Math.round(H.pp / need * 100))}%"></u></i><small>${mx ? 'MAX' : `⚡ ${H.pp}/${need}`}</small></div>
@@ -14325,6 +14335,7 @@ const Brawl = {
     else if (mode === 'ball') { this.ball = { x: this.W / 2, y: this.H / 2, vx: 0, vy: 0, c: null, kb: null, kt: 0, rot: 0 }; this.score = [0, 0]; this.time = 150; this.goalT = 0; }
     else if (mode === 'bounty') { this.stars = [0, 0]; this.time = 150; this.F.forEach(f => f.bounty = 2); }
     else if (mode === 'zone') { this.zoneO = { x: this.W / 2, y: this.H / 2, R: 150, p: [0, 0], own: -1 }; this.time = 150; }
+    else if (mode === 'tilt') { this.kos = [0, 0]; this.time = 150; this.tilt = { ph: 'calm', t: 6, a: 0, k: 0 }; this.F.forEach(f => f.pct = 0); }
     else { this.cubes = []; this.cores = []; this.gas = { r: Math.hypot(this.W, this.H) / 2 + 40, t: 0 }; this.time = 0; this.dead = []; this.places = {}; }
     this.F.forEach(f => this.fin(f)); this.zones = []; this.turrets = []; this.mines = []; this.timed = []; this.corpses = []; this.zoom = 0; this.B = []; this.fx = []; this.parts = []; this.txt = []; this.t = 0; this.over = null; this.intro = 2.2; this.shake = 0; this.inp = { mx: 0, my: 0, aim: null, sAim: null };
     this.bid = 0; this.myGems = 0; this.myGoals = 0; this.brk = []; this.snapT = 0; this.sendT = 0; this.lastSnap = performance.now();
@@ -14537,6 +14548,7 @@ const Brawl = {
     if (G.hp[i] <= 0) { G.t[i] = '.'; this.dirty = true; (this.cores || (this.cores = [])).push({ x, y, t: 0, p: 0, who: null }); this.puff(x, y, '#7ad3ff', 18); this.ring(x, y, 70, '#7ad3ff', 0.5); this.fx.push({ kind: 'zap', x, y: y - 120, x2: x, y2: y, t: 0, T: 0.3 }); Sfx.play('storm'); } if (src && src.ai) src.ai.t = 0; },
   hurt(f, dmg, src) {
     if (!f.alive || f.jump) return; let d = dmg * elMult(src.el, f.el) * (0.9 + Math.random() * 0.2); if (f.cubes) d /= (1 + f.cubes * 0.06); if (f.shield > 0) d *= 0.2; if (f.whirl > 0) d *= 0.5; d = Math.round(d);
+    if (this.mode === 'tilt') { f.pct = Math.min(300, (f.pct || 0) + d / f.max * 60); f.hp = Math.max(1, f.max * (1 - Math.min(0.95, f.pct / 200))); if (src && src.x != null && src !== f) { f.lastBy = src; f.lastByT = this.t; const p = 520 + f.pct * 11; this.knock(f, src.x, src.y, p); } f.lastHurt = this.t; f.hitT = 0.14; if (src && src.me) src.dealt = (src.dealt || 0) + d; if (src && src.base) src.sup = Math.min(1, src.sup + d / (src.base * 3.3)); this.txt.push({ x: f.x + (Math.random() - 0.5) * 20, y: f.y - 60, s: Math.round(f.pct) + '%', c: f.pct > 120 ? '#ff5a5a' : f.pct > 60 ? '#ffb347' : '#ffffff', t: 0 }); if (f.me) { this.shake = Math.max(this.shake, 0.15); Haptics.buzz('hit'); } if (src && src.me) Sfx.play('hit'); return; }
     f.hp -= d; f.lastHurt = this.t; f.hitT = 0.14; if (src && src.me) src.dealt = (src.dealt || 0) + d; if (src) { src.sup = Math.min(1, src.sup + d / (src.base * 3.3)); }
     this.txt.push({ x: f.x + (Math.random() - 0.5) * 20, y: f.y - 60, s: '' + d, c: f.me ? '#ff5a5a' : src && src.me ? '#fff' : '#ffd35c', t: 0 });
     if (f.me) { this.shake = Math.max(this.shake, 0.15); Haptics.buzz('hit'); } if (src && src.me) Sfx.play('hit');
@@ -14547,6 +14559,7 @@ const Brawl = {
     if (src && src.me) this.txt.push({ x: f.x, y: f.y - 90, s: 'K.O.!', c: '#ffd35c', t: 0, big: 1 });
     if (src && src.ai && src.alive && Math.random() < 0.35) this.botEmote(src, ['😎', '😂', '🔥', 'GG'][Math.floor(Math.random() * 4)]); if (f.ai && Math.random() < 0.25) setTimeout(() => this.botEmote(f, '😭'), 300);
     if (this.mode === 'ball' || this.mode === 'zone') f.resp = 3;
+    if (this.mode === 'tilt') { f.resp = 3; const by = src && src.team != null && src.team !== f.team ? src.team : 1 - f.team; if (by === 0 || by === 1) this.kos[by]++; f.pct = 0; f.falling = 0; }
     if (this.mode === 'bounty') { f.resp = 3; if (src && src.team != null && src.team !== f.team && src.team >= 0 && src.team <= 1) { const n = f.bounty || 2; this.stars[src.team] += n; this.txt.push({ x: f.x, y: f.y - 120, s: '+' + n + ' ⭐', c: '#ffd35c', t: 0, big: 1 }); if (src.alive) src.bounty = Math.min(7, (src.bounty || 2) + 1); if (src.me) Sfx.play('coin'); } f.bounty = 2; }
     if (this.mode === 'gem') { for (let i = 0; i < f.gems; i++) { const a = Math.random() * 6.28; this.gems.push({ x: f.x, y: f.y, vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, t: 0, pick: 0.6 }); } f.gems = 0; f.resp = 3; }
     else if (this.mode === 'sd') { for (let i = 0; i < f.cubes + 1; i++) this.cubes.push({ x: f.x + (Math.random() - 0.5) * 40, y: f.y + (Math.random() - 0.5) * 40, t: 0 }); f.cubes = 0; this.dead.push(f);
@@ -14561,7 +14574,7 @@ const Brawl = {
   /* ---- KI ---- */
   flow(tx, ty) {
     const G = this.G, T = this.T, gx = Math.max(0, Math.min(G.w - 1, Math.floor(tx / T))), gy = Math.max(0, Math.min(G.h - 1, Math.floor(ty / T))), dist = new Int16Array(G.w * G.h).fill(-1), q = [gy * G.w + gx]; dist[q[0]] = 0;
-    for (let qi = 0; qi < q.length; qi++) { const i = q[qi], x = i % G.w, y = (i / G.w) | 0; for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + ax, ny = y + ay; if (nx < 0 || ny < 0 || nx >= G.w || ny >= G.h) continue; const j = ny * G.w + nx; if (dist[j] >= 0 || this.solidMove(G.t[j])) continue; dist[j] = dist[i] + 1; q.push(j); } }
+    for (let qi = 0; qi < q.length; qi++) { const i = q[qi], x = i % G.w, y = (i / G.w) | 0; for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + ax, ny = y + ay; if (nx < 0 || ny < 0 || nx >= G.w || ny >= G.h) continue; const j = ny * G.w + nx; if (dist[j] >= 0 || this.solidMove(G.t[j]) || G.t[j] === 'v') continue; dist[j] = dist[i] + 1; q.push(j); } }
     return dist;
   },
   dirTo(f, dist) {
@@ -14580,7 +14593,7 @@ const Brawl = {
     en.forEach(o => { const d = D(f, o); let sc = d + (o.hp / o.max) * 300;
       if (o === A.focus) sc -= 90; if (mates.some(m => m.ai && m.ai.focus === o)) sc -= 70;
       if (this.mode === 'gem') sc -= (o.gems || 0) * 45; if (this.mode === 'bounty') sc -= (o.bounty || 2) * 25; if (this.mode === 'ball' && this.ball && this.ball.c === o) sc -= 260;
-      if (this.mode === 'zone' && this.zoneO && D(o, this.zoneO) < this.zoneO.R + 40) sc -= 150;
+      if (this.mode === 'zone' && this.zoneO && D(o, this.zoneO) < this.zoneO.R + 40) sc -= 150; if (this.mode === 'tilt') sc -= (o.pct || 0) * 1.6;
       if (!lob && !this.los(f, o)) sc += 220; if (sc < best) { best = sc; tgt = o; td = d; } });
     A.focus = tgt;
     const near = (p, r, team) => this.F.filter(o => o.alive && (team === 'en' ? o.team !== f.team : o.team === f.team) && D(o, p) < r).length;
@@ -14605,6 +14618,7 @@ const Brawl = {
         else if (closest || D(b, f) < 240) { gx = b.x; gy = b.y; urgent = true; }
         else { gx = og[0] + (b.x - og[0]) * 0.45; gy = og[1] + (b.y - og[1]) * 0.45 + A.side * 80; } }
       else if (this.mode === 'zone') { const Z = this.zoneO, a = A.wob + f.x * 0.001; gx = Z.x + Math.cos(a) * Z.R * 0.45; gy = Z.y + Math.sin(a) * Z.R * 0.45; urgent = Z.own !== f.team && D(f, Z) > Z.R; }
+      else if (this.mode === 'tilt') { const K = this.tilt, cxm = this.W / 2, cym = this.H / 2; if (K.ph !== 'calm') { gx = cxm - Math.cos(K.a) * 220; gy = cym - Math.sin(K.a) * 160; urgent = true; } else if (tgt) { gx = tgt.x; gy = tgt.y; } else { gx = cxm; gy = cym; } if ((f.pct || 0) > 110 && tgt) { gx = (gx + cxm) / 2; gy = (gy + cym) / 2; } }
       else if (this.mode === 'bounty') { gx = this.W / 2 + (f.team === 0 ? -1 : 1) * (bountyRisk ? 320 : melee ? 60 : 200); gy = this.H / 2 + A.side * 170; }
       else { const cub = this.cubes.slice().sort((a, b) => D(a, f) - D(b, f))[0], core = (this.cores || []).slice().sort((a, b) => D(a, f) - D(b, f))[0], box = this.boxes().sort((a, b) => D(a, f) - D(b, f))[0];
         const out = Math.hypot(f.x - this.W / 2, f.y - this.H / 2) > this.gas.r - 140; A.box = null;
@@ -14630,6 +14644,7 @@ const Brawl = {
     // ausweichen: Geschosse lesen
     if (A.dodge <= 0) for (const b of this.B) { if (b.team === f.team || b.lob || !b.sp) continue; const rx = f.x - b.x, ry = f.y - b.y, along = rx * b.vx + ry * b.vy; if (along <= 0 || along > 300) continue; const perp = rx * b.vy - ry * b.vx; if (Math.abs(perp) < f.r + (b.r || 8) + 16) { if (Math.random() < skill * 0.85) { const s2 = perp >= 0 ? 1 : -1; A.dvx = b.vy * s2; A.dvy = -b.vx * s2; A.dodge = 0.28; } else A.dodge = 0.2; break; } }
     if (A.dodge > 0.05 && A.dvx != null) { mx = mx * 0.25 + A.dvx; my = my * 0.25 + A.dvy; }
+    if (this.mode === 'tilt') { const K = this.tilt; if (K.k > 0.05) { mx -= Math.cos(K.a) * 1.3 * K.k; my -= Math.sin(K.a) * 1.3 * K.k; } const ll = Math.hypot(mx, my) || 1; for (const dd of [40, 75]) { if (this.tile(f.x + mx / ll * dd, f.y) === 'v') mx = -Math.abs(mx) * Math.sign(mx) * 0.6; if (this.tile(f.x, f.y + my / ll * dd) === 'v') my = -Math.abs(my) * Math.sign(my) * 0.6; } }
     const l = Math.hypot(mx, my); if (l > 0.05) { mx /= l; my /= l; } f.mvx = mx; f.mvy = my;
     // ---- Schießen mit Köpfchen ----
     if (A.react <= 0) { A.react = 0.24 + Math.random() * 0.3 + (1 - skill) * 0.25;
@@ -14657,7 +14672,8 @@ const Brawl = {
     if (I.mv) { const dx = I.mv.x - I.mv.x0, dy = I.mv.y - I.mv.y0, l = Math.hypot(dx, dy); if (l > 8) { kx = dx / Math.max(l, 50); ky = dy / Math.max(l, 50); } }
     const kl = Math.hypot(kx, ky); me.mvx = kl > 1 ? kx / kl : kx; me.mvy = kl > 1 ? ky / kl : ky;
     this.F.forEach(f => {
-      if (!f.alive) { if (this.mode !== 'sd') { f.resp -= dt; if (f.resp <= 0) { f.alive = true; f.hp = f.max; f.x = f.sx; f.y = f.sy; f.ammo = 3; f.stun = 0; this.fx.push({ kind: 'beam', x: f.x, y: f.y, t: 0, T: 0.6, col: f.team === 0 ? '#7ab8ff' : '#ff8a8a' }); this.ring(f.x, f.y, 60, f.team === 0 ? '#3f8cff' : '#ff4a4a', 0.5); } } return; }
+      if (!f.alive) { if (this.mode !== 'sd') { f.resp -= dt; if (f.resp <= 0) { f.alive = true; f.hp = f.max; f.x = f.sx; f.y = f.sy; f.ammo = 3; f.stun = 0; f.pct = 0; f.falling = 0; f.kx = f.ky = 0; this.fx.push({ kind: 'beam', x: f.x, y: f.y, t: 0, T: 0.6, col: f.team === 0 ? '#7ab8ff' : '#ff8a8a' }); this.ring(f.x, f.y, 60, f.team === 0 ? '#3f8cff' : '#ff4a4a', 0.5); } } return; }
+      if (f.falling) return;
       if (f.ai) this.think(f, dt);
       f.stun = Math.max(0, f.stun - dt); f.slow = Math.max(0, f.slow - dt); f.atkT = Math.max(0, f.atkT - dt); f.hitT = Math.max(0, f.hitT - dt); f.trail = f.trail.filter(p => (p.t += dt) < 0.25);
       if (this.fighterExtras(f, dt)) return;
@@ -14702,6 +14718,15 @@ const Brawl = {
       if (this.time <= 0 && !this.over) this.endGem(a > b ? 0 : a < b ? 1 : null);
     } else if (this.mode === 'ball') { this.ballStep(dt);
     } else if (this.mode === 'bounty') { this.time -= dt; if (this.time <= 0 && !this.over) this.endGem(this.stars[0] > this.stars[1] ? 0 : this.stars[0] < this.stars[1] ? 1 : null);
+    } else if (this.mode === 'tilt') { const K = this.tilt; K.t -= dt;
+      if (K.ph === 'calm' && K.t <= 0) { K.ph = 'warn'; K.t = 1.6; K.a = Math.floor(Math.random() * 8) * Math.PI / 4; Sfx.play('bell'); this.txt.push({ x: this.me.x, y: this.me.y - 140, s: '🌀 KIPPT GLEICH!', c: '#5ad0ff', t: 0, big: 1 }); }
+      else if (K.ph === 'warn' && K.t <= 0) { K.ph = 'tilt'; K.t = 3.6; this.shake = Math.max(this.shake, 0.3); Sfx.play('storm'); }
+      else if (K.ph === 'tilt' && K.t <= 0) { K.ph = 'calm'; K.t = 5 + Math.random() * 3; }
+      K.k += ((K.ph === 'tilt' ? 1 : 0) - K.k) * Math.min(1, dt * 3);
+      this.F.forEach(f => { if (!f.alive) return; if (K.k > 0.05 && !f.jump) this.moveF(f, Math.cos(K.a), Math.sin(K.a), dt, 150 * K.k);
+        if (f.falling) { f.falling += dt; if (f.falling > 0.55) { const by = f.lastBy && this.t - f.lastByT < 5 ? f.lastBy : null; f.falling = 0; this.die(f, by); if (by && by.me) this.txt.push({ x: f.x, y: f.y - 90, s: 'ABGESTÜRZT!', c: '#5ad0ff', t: 0, big: 1 }); } return; }
+        if (!f.jump && !f.dash && this.tile(f.x, f.y) === 'v') { f.falling = 0.001; f.kx = f.ky = 0; Sfx.play('whoosh'); this.puff(f.x, f.y, '#ffffff', 14); } });
+      this.time -= dt; if (!this.over && (this.kos[0] >= 7 || this.kos[1] >= 7)) this.endGem(this.kos[0] >= 7 ? 0 : 1); else if (this.time <= 0 && !this.over) this.endGem(this.kos[0] > this.kos[1] ? 0 : this.kos[0] < this.kos[1] ? 1 : null);
     } else if (this.mode === 'zone') { const Z = this.zoneO, inZ = [0, 0]; this.F.forEach(f => { if (f.alive && Math.hypot(f.x - Z.x, f.y - Z.y) < Z.R) inZ[f.team]++; }); const ow = inZ[0] && !inZ[1] ? 0 : inZ[1] && !inZ[0] ? 1 : -1; Z.cont = inZ[0] && inZ[1];
       if (ow >= 0) { const was = Z.own; Z.p[ow] = Math.min(100, Z.p[ow] + dt * (1.4 + 0.25 * inZ[ow])); if (was !== ow) { Sfx.play('bell'); this.ring(Z.x, Z.y, Z.R, ow === this.me.team ? '#3f8cff' : '#ff4a4a', 0.5); } } Z.own = ow;
       this.time -= dt; if (!this.over && (Z.p[0] >= 100 || Z.p[1] >= 100)) this.endGem(Z.p[0] >= 100 ? 0 : 1); else if (this.time <= 0 && !this.over) this.endGem(Z.p[0] > Z.p[1] + 0.5 ? 0 : Z.p[1] > Z.p[0] + 0.5 ? 1 : null);
@@ -14726,6 +14751,7 @@ const Brawl = {
     const sc = this.el.querySelector('#bwScore'), tm = this.el.querySelector('#bwTime');
     if (sc && this.mode === 'ball') sc.innerHTML = `<span class="tb">⚽ ${this.score[me.team]}</span><span class="vs">:</span><span class="tr">${this.score[1 - me.team]} ⚽</span>`;
     else if (sc && this.mode === 'bounty') sc.innerHTML = `<span class="tb">⭐ ${this.stars[me.team]}</span><span class="vs">vs</span><span class="tr">${this.stars[1 - me.team]} ⭐</span>`;
+    else if (sc && this.mode === 'tilt') sc.innerHTML = `<span class="tb">🌀 ${this.kos[me.team]}</span><span class="vs">${this.tilt && this.tilt.ph !== 'calm' ? '⚠️' : 'vs'}</span><span class="tr">${this.kos[1 - me.team]} 🌀</span>`;
     else if (sc && this.mode === 'zone') { const Z = this.zoneO; sc.innerHTML = `<span class="tb">🔥 ${Math.floor(Z.p[me.team])}%</span><span class="vs">${Z.cont ? '⚔️' : 'vs'}</span><span class="tr">${Math.floor(Z.p[1 - me.team])}% 🔥</span>`; }
     else if (sc) sc.innerHTML = this.mode === 'gem' ? `<span class="tb">💎 ${this.teamGems(me.team)}</span>${this.count ? `<span class="cd ${this.count.team !== me.team ? 'r' : 'b'}">${Math.ceil(this.count.t)}</span>` : '<span class="vs">vs</span>'}<span class="tr">${this.teamGems(1 - me.team)} 💎</span>` : `<span class="tb">👤 ${this.F.filter(f => f.alive).length} übrig</span><span class="tr">⚡ ${me.cubes}</span>`;
     if (tm) { const s = this.mode !== 'sd' ? Math.max(0, Math.ceil(this.time)) : Math.floor(this.time); tm.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -14741,7 +14767,7 @@ const Brawl = {
   goal(team) { const kb = this.ball.kb; if (kb && kb.me && kb.team === team) this.myGoals = (this.myGoals || 0) + 1; if (kb && kb.ai && kb.team === team && Math.random() < 0.6) setTimeout(() => this.botEmote(kb, '🔥'), 400); this.score[team]++; this.goalT = 2.6; const b = this.ball; b.vx = b.vy = 0; b.c = null; this.celebrate(team); },
   kickoff() { const b = this.ball; if (this.score[0] >= 2 || this.score[1] >= 2) { this.endGem(this.score[0] >= 2 ? 0 : 1); return; }
     Object.assign(b, { x: this.W / 2, y: this.H / 2, vx: 0, vy: 0, c: null, kb: null, kt: 0 }); this.B = [];
-    this.F.forEach(f => { f.alive = true; f.hp = f.max; f.x = f.sx; f.y = f.sy; f.ammo = 3; f.stun = 0; f.slow = 0; f.dash = null; f.kx = f.ky = 0; this.fx.push({ kind: 'beam', x: f.x, y: f.y, t: 0, T: 0.6, col: f.team === 0 ? '#7ab8ff' : '#ff8a8a' }); }); Sfx.play('bell'); },
+    this.F.forEach(f => { f.alive = true; f.hp = f.max; f.x = f.sx; f.y = f.sy; f.ammo = 3; f.stun = 0; f.pct = 0; f.falling = 0; f.kx = f.ky = 0; f.slow = 0; f.dash = null; f.kx = f.ky = 0; this.fx.push({ kind: 'beam', x: f.x, y: f.y, t: 0, T: 0.6, col: f.team === 0 ? '#7ab8ff' : '#ff8a8a' }); }); Sfx.play('bell'); },
   ballStep(dt) {
     const b = this.ball, T = this.T, W = this.W, H = this.H, gy0 = 10 * T + 8, gy1 = 14 * T - 8, r = 16;
     this.time -= dt; if (this.goalFlash) this.goalFlash = Math.max(0, this.goalFlash - dt);
@@ -14799,6 +14825,7 @@ const Brawl = {
     this.fxStep(dt); this.hud();
   },
   applySnap(m) {
+    if (m.kos) this.kos = m.kos; if (m.tl && this.tilt) { this.tilt.ph = ['calm', 'warn', 'tilt'][m.tl[0]]; this.tilt.a = m.tl[1] / 100; this.tilt.k = m.tl[2] / 100; } if (m.pc) m.pc.forEach((v, i) => { const f = this.F[i]; if (!f) return; f.pct = v % 1000; f.falling = v >= 1000 ? (f.falling || 0.001) + 0.05 : 0; }); if (m.kos && m.tm != null) this.time = m.tm / 10;
     if (m.st) this.stars = m.st; if (m.bn) m.bn.forEach((v, i) => { if (this.F[i]) this.F[i].bounty = v; }); if (m.zn && this.zoneO) { this.zoneO.p = [m.zn[0] / 10, m.zn[1] / 10]; this.zoneO.own = m.zn[2]; this.zoneO.cont = !!m.zn[3]; } if ((m.st || m.zn) && m.tm != null) this.time = m.tm / 10;
     if (m.CO) this.cores = m.CO.map(r => ({ x: r[0], y: r[1], p: r[2] / 100, who: r[3] >= 0 ? this.F[r[3]] : null, cont: !!r[4], t: 0 })); if (m.OV) m.OV.forEach((v, i) => { if (this.F[i]) this.F[i].over = v ? 1 : 0; });
     this.lastSnap = performance.now(); const me = this.me, COL = { fire: '#ff7a2a', ice: '#8fdcff', wave: '#3fa8ff', flood: '#3fa8ff', wind: '#b6f0c8', pretzel: '#e8b632', frost: '#bff0ff' };
@@ -14830,6 +14857,7 @@ const Brawl = {
     const o = { t: 'sn', F, B, K, P, Z: this.zones.map(z => [z.k, Math.round(z.x), Math.round(z.y), Math.round(z.R), Math.round((z.T - z.t) * 10)]), TU: this.turrets.map(u => [Math.round(u.x), Math.round(u.y), u.team, Math.round(u.a * 100), Math.round(u.t * 10)]), MI: this.mines.map(q => [Math.round(q.x), Math.round(q.y), q.arm > 0 ? 1 : 0]) }; if (this.mode === 'gem') { o.G = this.gems.map(g => [Math.round(g.x), Math.round(g.y)]); o.cn = this.count ? [this.count.team, Math.round(this.count.t * 10)] : null; o.tm = Math.round(this.time * 10); }
     else if (this.mode === 'ball') { const b = this.ball; o.bl = [Math.round(b.x), Math.round(b.y), b.c ? this.F.indexOf(b.c) : -1, Math.round(b.rot * 10)]; o.sc = this.score; o.tm = Math.round(this.time * 10); o.gt = Math.round(this.goalT * 10); }
     else if (this.mode === 'bounty') { o.st = this.stars; o.bn = this.F.map(f => f.bounty || 2); o.tm = Math.round(this.time * 10); }
+    else if (this.mode === 'tilt') { const K = this.tilt; o.kos = this.kos; o.tl = [K.ph === 'calm' ? 0 : K.ph === 'warn' ? 1 : 2, Math.round(K.a * 100), Math.round(K.k * 100)]; o.pc = this.F.map(f => Math.round(f.pct || 0) + (f.falling ? 1000 : 0)); o.tm = Math.round(this.time * 10); }
     else if (this.mode === 'zone') { const Z = this.zoneO; o.zn = [Math.round(Z.p[0] * 10), Math.round(Z.p[1] * 10), Z.own, Z.cont ? 1 : 0]; o.tm = Math.round(this.time * 10); }
     else { o.C = this.cubes.map(c => [Math.round(c.x), Math.round(c.y)]); o.CO = (this.cores || []).map(c => [Math.round(c.x), Math.round(c.y), Math.round(c.p * 100), c.who ? this.F.indexOf(c.who) : -1, c.cont ? 1 : 0]); o.OV = this.F.map(f => f.over > 0 ? 1 : 0); o.gr = Math.round(this.gas.r); o.tm = Math.round(this.time * 10); } return o;
   },
@@ -14911,6 +14939,10 @@ const Brawl = {
     if (this.mode === 'ball') { g.strokeStyle = this.TH.lines || 'rgba(255,255,255,.75)'; g.lineWidth = 5; g.strokeRect(4, 4, this.W - 8, this.H - 8); g.beginPath(); g.moveTo(this.W / 2, 4); g.lineTo(this.W / 2, this.H - 4); g.stroke(); g.beginPath(); g.arc(this.W / 2, this.H / 2, 110, 0, 7); g.stroke();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(this.W / 2, this.H / 2, 7, 0, 7); g.fill(); [[4, 1], [this.W - 4, -1]].forEach(([x, s]) => { g.strokeRect(s > 0 ? x : x - 230, this.H / 2 - 260, 230, 520); g.strokeRect(s > 0 ? x : x - 90, this.H / 2 - 130, 90, 260); }); }
     if (gem) { g.fillStyle = '#5a2a8a'; g.beginPath(); g.arc(this.W / 2, this.H / 2, 34, 0, 7); g.fill(); g.strokeStyle = '#d88bff'; g.lineWidth = 5; g.stroke(); }
+    if (this.mode === 'tilt') { const V = (x, y) => x < 0 || y < 0 || x >= G.w || y >= G.h || G.t[y * G.w + x] === 'v';
+      for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) if (V(x, y)) g.clearRect(x * T, y * T, T, T);
+      for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) { if (!V(x, y) || V(x, y - 1)) continue; const px = x * T, py = y * T, gr = g.createLinearGradient(0, py, 0, py + T * 0.9); gr.addColorStop(0, '#8a5a35'); gr.addColorStop(1, 'rgba(90,58,30,0)'); g.fillStyle = gr; g.fillRect(px, py, T, T * 0.9); g.fillStyle = '#6a4224'; g.fillRect(px, py, T, 6); }
+      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) { if (V(x, y)) continue; const px = x * T, py = y * T; if (V(x - 1, y)) { g.beginPath(); g.moveTo(px + 1, py); g.lineTo(px + 1, py + T); g.stroke(); } if (V(x + 1, y)) { g.beginPath(); g.moveTo(px + T - 1, py); g.lineTo(px + T - 1, py + T); g.stroke(); } if (V(x, y - 1)) { g.beginPath(); g.moveTo(px, py + 1); g.lineTo(px + T, py + 1); g.stroke(); } } }
     this.dirty = false;
   },
   draw() {
@@ -14919,12 +14951,14 @@ const Brawl = {
     const sc = h / 530 * (1 + (this.zoom || 0)), vw = w / sc, vh = h / sc; let cx = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, me.x)), cy = Math.max(vh / 2 - 60, Math.min(this.H - vh / 2 + 60, me.y));
     if (this.W < vw) cx = this.W / 2; const shx = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0, shy = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = this.TH.bg; g.fillRect(0, 0, w, h);
-    g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (w / 2 - cx * sc + shx), dpr * (h / 2 - cy * sc + shy));
+    g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (w / 2 - cx * sc + shx), dpr * (h / 2 - cy * sc + shy)); if (this.mode === 'tilt' && this.tilt && this.tilt.k > 0.01) { const K = this.tilt, r = Math.sin(K.a) * 0.035 * K.k * -Math.sign(Math.cos(K.a) || 1); g.translate(cx, cy); g.rotate(r); g.transform(1, Math.sin(K.a) * 0.04 * K.k, Math.cos(K.a) * 0.04 * K.k, 1, 0, 0); g.translate(-cx, -cy); }
+    if (this.mode === 'tilt') { for (let i = 0; i < 14; i++) { const cx0 = ((i * 397 + this.t * (12 + i % 4 * 6)) % (this.W + 600)) - 300, cy0 = (i * 263) % this.H; g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(cx0, cy0, 120, 34, 0, 0, 7); g.ellipse(cx0 + 60, cy0 - 18, 70, 30, 0, 0, 7); g.ellipse(cx0 - 60, cy0 - 10, 60, 24, 0, 0, 7); g.fill(); } }
     g.drawImage(this.bk, 0, 0);
     if (this.mode === 'gem') this.gems.forEach(gm => { const bob = Math.sin(gm.t * 5) * 4; g.save(); g.translate(gm.x, gm.y - 10 + bob); g.fillStyle = '#c36bff'; g.strokeStyle = '#3a1060'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -14); g.lineTo(11, -3); g.lineTo(0, 14); g.lineTo(-11, -3); g.closePath(); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.moveTo(-4, -8); g.lineTo(0, -12); g.lineTo(2, -4); g.fill(); const tw = (gm.t * 1.3) % 1; if (tw < 0.25) { g.globalAlpha = Math.sin(tw / 0.25 * Math.PI); g.fillStyle = '#fff'; g.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.28, rr = k % 2 ? 2 : 11; g.lineTo(6 + Math.cos(a) * rr, -10 + Math.sin(a) * rr); } g.fill(); } g.restore(); });
     else if (this.mode === 'ball') this.drawBall(g);
     else if (this.mode === "sd" && this.cubes) this.cubes.forEach(cb => { const bob = Math.sin(cb.t * 5) * 4; g.save(); g.translate(cb.x, cb.y - 12 + bob); g.fillStyle = '#4bd8ff'; g.strokeStyle = '#0a3a5a'; g.lineWidth = 3; g.fillRect(-11, -11, 22, 22); g.strokeRect(-11, -11, 22, 22); g.fillStyle = '#fff'; g.font = '700 14px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('⚡', 0, 5); g.restore(); });
     this.drawZones(g);
+    if (this.mode === 'tilt' && this.tilt && this.tilt.ph !== 'calm') { const K = this.tilt, warn = K.ph === 'warn'; g.save(); g.globalAlpha = warn ? 0.35 + 0.3 * Math.sin(this.t * 14) : 0.35 + 0.25 * K.k; g.fillStyle = '#ffffff'; const sp = 220, off = warn ? 0 : (this.t * 260) % sp; for (let y = -sp; y < this.H + sp; y += sp) for (let x = -sp; x < this.W + sp; x += sp) { g.save(); g.translate(x + Math.cos(K.a) * off + (y / sp % 2) * 110, y + Math.sin(K.a) * off); g.rotate(K.a); g.beginPath(); g.moveTo(34, 0); g.lineTo(-6, -24); g.lineTo(-6, -10); g.lineTo(-34, -10); g.lineTo(-34, 10); g.lineTo(-6, 10); g.lineTo(-6, 24); g.closePath(); g.fill(); g.restore(); } g.restore(); }
     if (this.mode === 'zone' && this.zoneO) { const Z = this.zoneO, me = this.me, oc = Z.own < 0 ? (Z.cont ? '#ffd35c' : '#ffffff') : Z.own === me.team ? '#3f8cff' : '#ff4a4a'; g.save(); g.globalAlpha = 0.22 + 0.08 * Math.sin(this.t * 4); g.fillStyle = oc; g.beginPath(); g.arc(Z.x, Z.y, Z.R, 0, 7); g.fill(); g.globalAlpha = 1; g.lineWidth = 6; g.strokeStyle = oc; g.setLineDash([18, 12]); g.lineDashOffset = -this.t * 50; g.beginPath(); g.arc(Z.x, Z.y, Z.R, 0, 7); g.stroke(); g.setLineDash([]);
       [[me.team, '#3f8cff', -1], [1 - me.team, '#ff4a4a', 1]].forEach(([tm, c, d], k) => { g.lineWidth = 9; g.strokeStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(Z.x, Z.y, Z.R + 14 + k * 12, -Math.PI / 2, Math.PI * 1.5); g.stroke(); g.strokeStyle = c; g.beginPath(); g.arc(Z.x, Z.y, Z.R + 14 + k * 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Z.p[tm] / 100); g.stroke(); });
       g.font = '900 40px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = 0.85; g.fillStyle = '#fff'; g.fillText('🔥', Z.x, Z.y); g.restore(); }
@@ -14981,8 +15015,8 @@ const Brawl = {
     if (this.mode === 'ball' && this.goalFlash > 0) { const u = this.goalFlash / 1.6; g.globalAlpha = Math.min(1, u * 2); g.fillStyle = this.lastGoalMine ? 'rgba(67,209,122,.25)' : 'rgba(0,0,0,0)'; g.textAlign = 'center'; g.font = `700 ${Math.round(h * 0.2)}px Fredoka, sans-serif`; g.lineWidth = 10; g.strokeStyle = '#2a1408'; const st = '⚽ ' + this.score[me.team] + ' : ' + this.score[1 - me.team]; g.strokeText(st, w / 2, h * 0.55); g.fillStyle = '#fff'; g.fillText(st, w / 2, h * 0.55); g.globalAlpha = 1; }
     if (!me.alive && this.mode !== 'sd' && !this.over && !(this.mode === 'ball' && this.goalT > 0)) { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '700 30px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('Zurück in ' + Math.ceil(me.resp), w / 2, h / 2); }
     if (this.intro > 0) { const u = this.intro; g.fillStyle = 'rgba(10,10,30,.55)'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#ffd35c'; g.strokeStyle = '#2a1408'; g.lineWidth = 8; g.font = `700 ${Math.round(h * 0.11)}px Fredoka`;
-      const t1 = { gem: '💎 KRISTALL-RAUB', ball: '⚽ BOLZPLATZ-BALL', sd: '☠️ LETZTER STEHT', bounty: '⭐ KOPFGELD', zone: '🔥 HEISSE ZONE' }[this.mode] || ''; g.strokeText(t1, w / 2, h * 0.42); g.fillText(t1, w / 2, h * 0.42); g.font = `600 ${Math.round(h * 0.05)}px Fredoka`; g.fillStyle = '#fff';
-      g.fillText({ gem: 'Sammle 10 Kristalle und halte sie 15 Sekunden!', ball: 'Lauf über den Ball, tippe zum Schießen – 2 Tore gewinnen!', sd: 'Knacke Blitz-Kisten, erobere die Blitzkerne – überlebe als Letzter!', bounty: 'Besiege Gegner für ihre Sterne – je länger du überlebst, desto mehr bist du wert!', zone: 'Halte die Zone allein besetzt – wer zuerst 100 % hat, gewinnt!' }[this.mode] || '', w / 2, h * 0.55); g.fillText(this.mapName + ' · ' + Math.ceil(u), w / 2, h * 0.66); }
+      const t1 = { gem: '💎 KRISTALL-RAUB', ball: '⚽ BOLZPLATZ-BALL', sd: '☠️ LETZTER STEHT', bounty: '⭐ KOPFGELD', zone: '🔥 HEISSE ZONE', tilt: '🌀 KIPPFELD' }[this.mode] || ''; g.strokeText(t1, w / 2, h * 0.42); g.fillText(t1, w / 2, h * 0.42); g.font = `600 ${Math.round(h * 0.05)}px Fredoka`; g.fillStyle = '#fff';
+      g.fillText({ gem: 'Sammle 10 Kristalle und halte sie 15 Sekunden!', ball: 'Lauf über den Ball, tippe zum Schießen – 2 Tore gewinnen!', sd: 'Knacke Blitz-Kisten, erobere die Blitzkerne – überlebe als Letzter!', bounty: 'Besiege Gegner für ihre Sterne – je länger du überlebst, desto mehr bist du wert!', zone: 'Halte die Zone allein besetzt – wer zuerst 100 % hat, gewinnt!', tilt: 'Schubs Gegner von der Insel – die Arena kippt! Zuerst 7 Abstürze gewinnt.' }[this.mode] || '', w / 2, h * 0.55); g.fillText(this.mapName + ' · ' + Math.ceil(u), w / 2, h * 0.66); }
     if (this.supFl) { this.supFl.t += 1 / 60; const u = this.supFl.t / 0.35; if (u >= 1) this.supFl = null; else { g.globalAlpha = (1 - u) * 0.45; g.fillStyle = this.supFl.c; g.fillRect(0, 0, w, h); g.globalAlpha = 1; } }
     if (this.over) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, w, h); }
   },
@@ -14997,7 +15031,7 @@ const Brawl = {
     const shk = f.hitT > 0 ? (Math.random() - 0.5) * 7 : 0, fly = (HEROES[f.id] && HEROES[f.id].fly ? 26 + Math.sin(t * 3 + f.x) * 5 : 0) + (f.jz || 0);
     f.trail.forEach(p => { g.save(); g.globalAlpha = (1 - p.t / 0.25) * 0.45; g.translate(p.x, p.y); if (f.face !== f.nat) g.scale(-1, 1); g.drawImage(f.wimg, -s / 2, -s * 0.82, s, s); g.restore(); });
     const sk = f.skin && BR_SKIN[f.skin], skc = sk ? (sk.rainbow ? 'hsl(' + Math.round((t * 200) % 360) + ',90%,65%)' : sk.p) : null; if (sk && Math.random() < 0.3) this.parts.push({ x: f.x + (Math.random() - 0.5) * 50, y: f.y - Math.random() * 70, vx: 0, vy: -50, t: 0, T: 0.7, c: skc, r: 2.5 });
-    g.save(); g.translate(f.x, f.y); if (sk) { g.globalAlpha = 0.35; g.fillStyle = skc; g.beginPath(); g.ellipse(0, 6, 40, 16, 0, 0, 7); g.fill(); g.globalAlpha = 1; } g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 6, Math.max(8, 28 * (1 - hop / 30) - fly * 0.12), Math.max(4, 11 - fly * 0.03), 0, 0, 7); g.fill();
+    g.save(); g.translate(f.x, f.y); if (f.falling) { const u = Math.min(1, f.falling / 0.55); g.translate(0, u * 40); g.scale(1 - u * 0.85, 1 - u * 0.85); g.rotate(u * 4); g.globalAlpha = 1 - u * 0.6; } if (sk) { g.globalAlpha = 0.35; g.fillStyle = skc; g.beginPath(); g.ellipse(0, 6, 40, 16, 0, 0, 7); g.fill(); g.globalAlpha = 1; } g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 6, Math.max(8, 28 * (1 - hop / 30) - fly * 0.12), Math.max(4, 11 - fly * 0.03), 0, 0, 7); g.fill();
     g.globalAlpha = 0.3; g.fillStyle = col; g.beginPath(); g.ellipse(0, 6, 32, 13, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = '#1a1220'; g.lineWidth = 7; g.beginPath(); g.ellipse(0, 6, 32, 13, 0, 0, 7); g.stroke(); g.strokeStyle = col; g.lineWidth = 4; g.stroke();
     if (f.me) { g.fillStyle = col; g.beginPath(); g.moveTo(0, -s * 0.95 - 34 - Math.abs(Math.sin(t * 4)) * 5); g.lineTo(-7, -s * 0.95 - 44 - Math.abs(Math.sin(t * 4)) * 5); g.lineTo(7, -s * 0.95 - 44 - Math.abs(Math.sin(t * 4)) * 5); g.fill(); }
     if (this.mode === 'bounty' && f.bounty) { g.save(); g.font = '800 17px Fredoka, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#2a1408'; const ty = -s * 0.95 - (f.me ? 54 : 30); g.strokeText('⭐' + f.bounty, 0, ty); g.fillStyle = f.bounty >= 5 ? '#ff9a3a' : '#ffd35c'; g.fillText('⭐' + f.bounty, 0, ty); g.restore(); }
@@ -15116,7 +15150,7 @@ const BrawlMM = window.KioskBattler.BrawlMM = {
   html() {
     const real = this.others(), fl = real.length ? [] : ((this.fake && this.fake.list) || []), shown = real.concat(fl), n = shown.length, sec = Math.floor((Date.now() - this.t0) / 1000), long = sec >= 25 && !n;
     return `<div class="bwroom bwsearch"><div class="bwrad"><i></i><i></i><i></i><b>🔍</b></div><b class="bwsh">${this.state === 'connecting' ? 'Verbinde …' : n ? `${n} ${n === 1 ? 'Spieler' : 'Spieler'} gefunden – Match startet gleich …` : 'Suche Spieler …'}</b>
-      <small>${{ gem: '💎 Kristall-Raub', ball: '⚽ Bolzplatz-Ball', sd: '☠️ Letzter steht', bounty: '⭐ Kopfgeld', zone: '🔥 Heiße Zone' }[this.mode] || ''} · ${sec} s · 🟢 ${(this.pop || 1200).toLocaleString('de-DE')} online</small>
+      <small>${{ gem: '💎 Kristall-Raub', ball: '⚽ Bolzplatz-Ball', sd: '☠️ Letzter steht', bounty: '⭐ Kopfgeld', zone: '🔥 Heiße Zone', tilt: '🌀 Kippfeld' }[this.mode] || ''} · ${sec} s · 🟢 ${(this.pop || 1200).toLocaleString('de-DE')} online</small>
       <div class="bwpls">${shown.slice(0, 5).map(o => `<div class="bwpl"><img src="${THUMB['h_' + o.hero] || ''}" alt=""><b>${esc(o.name)}</b>${o.tro != null ? `<small>🏆 ${o.tro}</small>` : ''}</div>`).join('')}</div>
       <div class="irow">${long && !n ? '<button class="btn sm" data-b="mmBots">⚔️ Mit Bots spielen</button>' : ''}<button class="btn alt sm" data-b="mmStop">Abbrechen</button></div></div>`;
   }
