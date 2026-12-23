@@ -428,6 +428,7 @@ h4{margin:12px 0 6px;font-size:15px}
 #app{overflow:clip}
 #modal{position:absolute;inset:0;z-index:6;background:rgba(31,42,77,.55);display:none;place-items:center;padding:12px}
 #modal.on{display:grid}
+.feed{text-align:left;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 4px;padding-right:4px}.feed .fu{background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 10px}.feed .fu.new{border-color:var(--gold);background:#fff9e6}.feed .fh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.feed .fh small{color:var(--ink2);font-size:11px;white-space:nowrap}.feed ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.35}
 .mbox{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:14px 18px;max-width:580px;width:100%;max-height:100%;overflow:auto;text-align:center;animation:pop .25s ease}
 .mbox h3{margin:0 0 4px;font-size:30px;line-height:1.05}
 .mbox p{margin:4px 0}
@@ -455,6 +456,7 @@ h4{margin:12px 0 6px;font-size:15px}
 #base .bpan .btn{min-height:38px;font-size:13px}
 #base .bsw{display:flex;flex-wrap:wrap;gap:6px}#base .bsw button{width:28px;height:28px;border-radius:50%;border:3px solid #fff3}#base .bsw button.on{border-color:#ffd35c;transform:scale(1.12)}
 #base .bdl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#base .bdl button{background:rgba(255,255,255,.08);border:2px solid #fff2;border-radius:10px;color:#fff;padding:4px;display:flex;flex-direction:column;align-items:center;font:700 11px Fredoka,system-ui;line-height:1.1}#base .bdl button.on{border-color:#ffd35c}#base .bdl canvas{width:48px;height:48px}#base .bdl small{opacity:.8;font-size:10px;margin-top:2px}
+#capfilm{position:absolute;inset:0;z-index:50;background:#07030f;animation:cineIn .3s;transition:opacity .35s}#capfilm.out{opacity:0}#capfilm canvas{position:absolute;inset:0;width:100%;height:100%}#capfilm .cskip{position:absolute;top:calc(9% + 8px);right:12px;z-index:2;background:rgba(0,0,0,.5);color:#fff;border:1px solid #fff5;border-radius:999px;padding:6px 14px;font:700 13px Fredoka,system-ui}
 #cine{position:absolute;inset:0;z-index:65;background:#000;overflow:hidden;animation:cineIn .45s ease-out;transition:opacity .4s}#cine.out{opacity:0}#cine canvas{position:absolute;inset:0;width:100%;height:100%}
 #cine .cbar{position:absolute;left:0;right:0;height:14%;background:#000;z-index:2}#cine .cbar.t{top:0}#cine .cbar.b{bottom:0}
 #cine .csub{position:absolute;left:6%;right:6%;bottom:1.5%;height:11%;display:flex;align-items:center;justify-content:center;z-index:3;text-align:center;color:#fff;font:700 clamp(13px,2.6vw,20px)/1.3 Fredoka,system-ui,sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000;opacity:0;transform:translateY(8px)}#cine .csub.on{animation:csub .5s ease-out forwards}
@@ -12511,6 +12513,7 @@ const ACT = {
   mapSel: el => { ui.mapSel = el.dataset.loc; if (S.mapNew === ui.mapSel) S.mapNew = null; Sfx.play('ui'); Analytics.track('map_select', { loc: ui.mapSel }); renderMap(); },
   mapFight: el => { const l = LOCS[el.dataset.loc]; if (!l || !locUnlocked(l)) return; const go = () => startBattle(l.rival, { loc: l.id }); if (!Tut.active() && !locState(l.id).stars && Story.unseen('before:' + l.id)) Story.play('before:' + l.id, go); else go(); },
   mapCh: el => { const id = +el.dataset.ch; if (!chapOpen(id)) return; ui.mapCh = id; const L = chLocs(); ui.mapSel = (L.find(l => locUnlocked(l) && !locState(l.id).stars) || [...L].reverse().find(l => locUnlocked(l)) || L[0]).id; Sfx.play('ui'); renderMap(); },
+  feed: () => Feed.open(),
   storyAll: () => { closeSheet && closeSheet(); Story.fullReplay(); },
   storyReplay: el => { const id = el.dataset.loc; const keys = ['before:' + id, 'after:' + id].filter(k => Story.has(k) && S.story.seen[k]); const run = i => { if (i < keys.length) Story.play(keys[i], () => run(i + 1), true); }; run(0); },
   toHeroes: () => { ui.tab.inv = 'heroes'; openSheet('inv', true); },
@@ -12583,8 +12586,8 @@ function renderHome() {
   const qOpen = S.quests.list.filter(q => q.done && !q.claimed).length, qDone = S.quests.list.filter(q => q.claimed).length, sT = seasonTier(), sIn = sT >= SEA.tiers.length ? 1 : (S.season.xp % SEA.xpPerTier) / SEA.xpPerTier, sc = seasonClaimable();
   const pd = partnerId(S.activeHero), hd = heroDef(S.activeHero);
   $('#hMenu').innerHTML = `<button class="hst" data-act="homeStory" style="background:linear-gradient(110deg,${chCol})"><img src="${THUMB[next.rival]}" alt=""><div class="t"><span class="k">${esc(ch.name)} · ${esc(ch.title)}</span><b>${done ? 'Alle Sterne geholt!' : esc(next.name)}</b><small>${done ? 'Spiele Orte erneut oder ab in die Arena' : 'Gegner: ' + esc(RIVALS[next.rival].name) + ' ' + ELT[elOf(next.rival)].icon}</small><div class="pb"><i style="width:${got / all * 100}%"></i></div><small>${got}/${all} ★ Stadt befreit</small></div><span class="go">${locState(next.id).stars ? 'Spielen' : 'Weiter ▶'}</span></button>
-  <div class="htl four"><button data-act="brawl" style="background:linear-gradient(160deg,#b04bff,#3a1080)"><em>💥</em><b>Brawl</b><small>🏆 ${(S.brawl && S.brawl.total) || 0}</small></button><button data-act="homeGo" data-s="tour" data-t="arena" style="background:linear-gradient(160deg,#ff6a3d,#a32c2c)"><em>⚔️</em><b>Arena</b><small>Rekord ${S.arena.best || 0}</small></button><button data-act="homeGo" data-s="tour" data-t="online" style="background:linear-gradient(160deg,#4b8fd6,#1f2a4d)"><em>🌐</em><b>Online</b><small>Wertung ${S.online.rating}</small></button><button data-act="homeGo" data-s="tour" data-t="tour" style="background:linear-gradient(160deg,#e8b632,#c98b2c)"><em>🏆</em><b>Turnier</b><small>${Math.max(0, attemptsLeft())} ${attemptsLeft() === 1 ? 'Versuch' : 'Versuche'}</small></button></div>
-  <div class="hsr"><button data-act="homeGo" data-s="quest" data-t="season">❄️ Stufe ${sT}<span class="qb"><i style="width:${sIn * 100}%"></i></span>${sc ? `<span class="nb">${sc}</span>` : ''}</button><button data-act="homeGo" data-s="quest" data-t="quests">📋 Aufgaben ${qDone}/${S.quests.list.length}${qOpen ? `<span class="nb">${qOpen}</span>` : ''}</button></div>`;
+  <div class="htl four"><button data-act="brawl" style="background:linear-gradient(160deg,#b04bff,#3a1080)"><em>💥</em><b>Krawall</b><small>🏆 ${(S.brawl && S.brawl.total) || 0}</small></button><button data-act="homeGo" data-s="tour" data-t="arena" style="background:linear-gradient(160deg,#ff6a3d,#a32c2c)"><em>⚔️</em><b>Arena</b><small>Rekord ${S.arena.best || 0}</small></button><button data-act="homeGo" data-s="tour" data-t="online" style="background:linear-gradient(160deg,#4b8fd6,#1f2a4d)"><em>🌐</em><b>Versus</b><small>Wertung ${S.online.rating}</small></button><button data-act="homeGo" data-s="tour" data-t="tour" style="background:linear-gradient(160deg,#e8b632,#c98b2c)"><em>🏆</em><b>Turnier</b><small>${Math.max(0, attemptsLeft())} ${attemptsLeft() === 1 ? 'Versuch' : 'Versuche'}</small></button></div>
+  <div class="hsr"><button data-act="feed" class="hfeed">📰 Neu${Feed.unseen() ? '<span class="nb">!</span>' : ''}</button><button data-act="homeGo" data-s="quest" data-t="season">❄️ Stufe ${sT}<span class="qb"><i style="width:${sIn * 100}%"></i></span>${sc ? `<span class="nb">${sc}</span>` : ''}</button><button data-act="homeGo" data-s="quest" data-t="quests">📋 Aufgaben ${qDone}/${S.quests.list.length}${qOpen ? `<span class="nb">${qOpen}</span>` : ''}</button></div>`;
   const gl = S.goal && HEROES[S.goal] && !S.heroes[S.goal].unlocked ? HEROES[S.goal] : null; if (S.goal && !gl) S.goal = null;
   $('#hHero').innerHTML = `<div><b>${ELT[elOf(hd.id)].icon} ${esc(hd.name)} · Lv ${S.heroes[hd.id].level}</b>${gl ? `<small class="hgoal">🎯 ${esc(gl.name)}: ${Math.min(S.coins, gl.price).toLocaleString('de-DE')} / ${gl.price.toLocaleString('de-DE')}<i><u style="width:${Math.min(100, Math.round(S.coins / gl.price * 100))}%"></u></i></small>` : `<small>${pd ? 'Partner: ' + esc(HEROES[pd].name) : 'Noch kein Partner'}</small>`}</div><button class="btn alt sm" data-act="homeGo" data-s="inv" data-t="heroes">Wechseln</button>`;
 }
@@ -13459,7 +13462,7 @@ const BASE_ROOMS = [
   { id: 'lab', name: 'Heil-Labor', icon: '🧪', col: '#1e5a4a', bonus: l => `+${l * 4} % Leben`, desc: 'Heiße Schokolade nach geheimem Rezept. Und Kolben, die blubbern.' },
   { id: 'bake', name: 'Brezel-Backstube', icon: '🥨', col: '#7a4a1a', bonus: l => `${l * 15} Münzen pro Stunde (max. 8 Std.)`, desc: 'Der Ofen backt rund um die Uhr – und verdient Münzen.' },
   { id: 'vault', name: 'Splitter-Tresor', icon: '💎', col: '#4a1e5a', bonus: l => `+${l} % Krit-Chance`, desc: 'Hier liegen die Splitter des Anima-Herzens. Gut bewacht.' },
-  { id: 'lounge', name: 'Helden-Lounge', icon: '🛋️', col: '#2a5a7a', bonus: l => `+${l * 5} % Brawl-Münzen`, desc: 'Sofa, Snacks, Spielautomaten. Helden brauchen Pausen.' }
+  { id: 'lounge', name: 'Helden-Lounge', icon: '🛋️', col: '#2a5a7a', bonus: l => `+${l * 5} % Krawall-Münzen`, desc: 'Sofa, Snacks, Spielautomaten. Helden brauchen Pausen.' }
 ];
 const BASE_COST = [0, 300, 700, 1400, 2500, 4000];
 const BASE_WALLS = ['#2a3a6a', '#6a2a2a', '#1e5a4a', '#7a4a1a', '#4a1e5a', '#2a5a7a', '#3a3a44', '#8a5a9a', '#c86a3a', '#2a6a3a'];
@@ -13682,6 +13685,24 @@ const Base = window.KioskBattler.Base = {
   }
 };
 
+
+const UPDATES = [
+  { v: 44, d: '23.12.2026', t: '💥 Aus Brawl wird KRAWALL', i: ['Der Arena-Kampfmodus heißt jetzt Krawall', '🎰 Kugelautomat mit eigener Filmszene: Kurbeln, Kapsel-Flug, Upgrades und große Belohnungs-Enthüllung', '🌐 Online heißt jetzt Versus', '🏆 Krawall-Liga mit voller Rangliste', '📰 Neu: dieser Update-Feed'] },
+  { v: 43, d: '23.12.2026', t: '🔧 Krawall-Reparatur', i: ['Schwarzer Bildschirm im Krawall behoben', 'Online-Suche: schneller ins Match'] },
+  { v: 42, d: '23.12.2026', t: '⚡ Krawall läuft flüssiger', i: ['Automatische Grafikstufe passt sich deinem Handy an', 'Hintergrund pausiert während Krawall, Basis und Filmen', 'Effekte kosten weniger Leistung'] },
+  { v: 41, d: '23.12.2026', t: '🎮 Zwei neue Krawall-Modi', i: ['⭐ Kopfgeld: Sterne für besiegte Gegner jagen', '🔥 Heiße Zone: Zone allein halten bis 100 %', '⚡ Blitz-Kisten geben jetzt Blitzkerne – erobern für +1 Kraft und Überladung', '🧠 Bots spielen taktisch: Abstand, Rückzug, Ausweichen, Teamfokus'] },
+  { v: 40, d: '23.12.2026', t: '💥 Neue Krawall-Animationen', i: ['Nahkämpfer springen vor, Fernkämpfer haben Rückstoß', 'Leuchtende Geschoss-Schweife und größere Treffer', '⚽ SUPERSCHUSS mit Feuerball im Bolzplatz-Ball'] },
+  { v: 39, d: '22.12.2026', t: '🦸 Geheime Helden-Basis', i: ['Roter Knopf im Kiosk verwandelt ihn in die Basis', '6 Räume ausbauen mit echten Boni', '20 Deko-Gegenstände und Wandfarben', '49 animierte Filmszenen in der Story'] },
+  { v: 37, d: '22.12.2026', t: '📖 Die Story wurde neu erzählt', i: ['Das zerbrochene Anima-Herz und Graf Nocturn', 'Kapitel 8–10: Schattenstadt, Himmelsfestung, Anima-Herz', 'Alle Helden haben eigene Codenamen', '3 neue Helden: Luna, Aero und Nova'] },
+  { v: 36, d: '22.12.2026', t: '🪙 Neue Wirtschaft', i: ['Preise und Belohnungen neu ausbalanciert', 'Sparziel für deinen nächsten Helden'] }
+];
+const Feed = window.KioskBattler.Feed = {
+  latest() { return UPDATES[0].v; },
+  unseen() { return (S.feedSeen || 0) < this.latest(); },
+  open() { S.feedSeen = this.latest(); Save.queue();
+    showModal(`<h3>📰 Neuigkeiten</h3><div class="feed">${UPDATES.map((u, k) => `<div class="fu${k === 0 ? ' new' : ''}"><div class="fh"><b>${esc(u.t)}</b><small>${esc(u.d)}${k === 0 ? ' · NEU' : ''}</small></div><ul>${u.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`, [{ label: 'Los geht\u2019s!', cls: 'gold', fn: () => { closeModal(); if (typeof refresh === 'function') refresh(); } }]); Analytics.track('feed_open', { v: this.latest() }); },
+  auto() { if (typeof Tut !== 'undefined' && Tut.active()) { S.feedSeen = this.latest(); return; } if (!this.unseen() || document.querySelector('#modal.on, .modal.on') || (typeof modal !== 'undefined' && modal.classList.contains('on'))) return; this.open(); }
+};
 const Intro = window.KioskBattler.Intro = {
   t: 0, raf: 0, last: 0, el: null, cv: null, parts: [], stars: [], fired: {}, uiShown: false, LOGO: 7.2,
   show() {
@@ -13729,7 +13750,7 @@ const Intro = window.KioskBattler.Intro = {
     Sfx.unlock(); Sfx.play('upgrade'); Save.queue(); Analytics.track('intro_done', { t: +this.t.toFixed(1) });
     const el = this.el; el.classList.add('out'); setTimeout(() => { cancelAnimationFrame(this.raf); el.remove(); }, 650); this.el = null;
     if (typeof refresh === 'function') try { refresh(); } catch (_) {}
-    setTimeout(() => { try { Story.offerNew(); } catch (e) { console.warn(e); } }, 900);
+    setTimeout(() => { try { Story.offerNew(); } catch (e) { console.warn(e); } setTimeout(() => { try { Feed.auto(); } catch (e) { console.warn(e); } }, 300); }, 900);
   },
   hero(g, id, x, y, s, flip, bob) {
     const img = heroBake(id); g.save(); g.translate(x, y + (bob || 0)); if (flip) g.scale(-1, 1);
@@ -13962,7 +13983,7 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
   /* Tägliche Aufträge */
   quests() { const b = Brawl.st(), day = dayKey(); if (b.q && b.q.day === day) return b.q.list; const rng = seeded('bq' + day), M = { gem: 'Kristall-Raub', ball: 'Bolzplatz-Ball', sd: 'Letzter steht', bounty: 'Kopfgeld', zone: 'Heiße Zone' };
     const pool = [() => { const m = ['gem', 'ball', 'sd', 'bounty', 'zone'][Math.floor(rng() * 5)]; return m === 'sd' ? { k: 'top3', n: 2, txt: 'Lande 2× unter den Top 3 in Letzter steht' } : { k: 'win', mode: m, n: 2, txt: `Gewinne 2× ${M[m]}` }; },
-      () => ({ k: 'play', n: 4, txt: 'Spiele 4 Brawl-Matches' }), () => ({ k: 'ko', n: 8, txt: 'Erziele 8 K.O.s' }), () => ({ k: 'dmg', n: 20000, txt: 'Verursache 20.000 Schaden' }),
+      () => ({ k: 'play', n: 4, txt: 'Spiele 4 Krawall-Matches' }), () => ({ k: 'ko', n: 8, txt: 'Erziele 8 K.O.s' }), () => ({ k: 'dmg', n: 20000, txt: 'Verursache 20.000 Schaden' }),
       () => ({ k: 'rar', n: 2, txt: 'Spiele 2 Matches mit einem Helden ab Episch' }), () => ({ k: 'goal', n: 2, txt: 'Schieße 2 Tore im Bolzplatz-Ball' }), () => ({ k: 'gems', n: 10, txt: 'Sammle 10 Kristalle im Kristall-Raub' }), () => ({ k: 'online', n: 1, txt: 'Spiele 1 Online-Match' })];
     const idx = []; while (idx.length < 3) { const i = Math.floor(rng() * pool.length); if (!idx.includes(i)) idx.push(i); }
     b.q = { day, list: idx.map((i, j) => Object.assign(pool[i](), { prog: 0, done: false, claimed: false, chips: [10, 12, 15][j], coins: [30, 40, 60][j] })) }; return b.q.list; },
@@ -13970,14 +13991,14 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
   qProgress(st) { let any = false; this.quests().forEach(q => { if (q.done) return; let add = 0;
       if (q.k === 'win' && st.win && st.mode === q.mode) add = 1; if (q.k === 'top3' && st.mode === 'sd' && st.place && st.place <= 3) add = 1; if (q.k === 'play') add = 1; if (q.k === 'ko') add = st.kills; if (q.k === 'dmg') add = st.dealt;
       if (q.k === 'rar' && brRarIdx(st.hero) >= 2) add = 1; if (q.k === 'goal') add = st.goals; if (q.k === 'gems') add = st.gems; if (q.k === 'online' && st.online) add = 1;
-      if (add > 0) { q.prog = Math.min(q.n, q.prog + add); any = true; if (q.prog >= q.n) { q.done = true; toast('📋 Brawl-Auftrag erfüllt: ' + q.txt); } } }); if (any) Save.queue(); },
+      if (add > 0) { q.prog = Math.min(q.n, q.prog + add); any = true; if (q.prog >= q.n) { q.done = true; toast('📋 Krawall-Auftrag erfüllt: ' + q.txt); } } }); if (any) Save.queue(); },
   qClaim(i) { const q = this.quests()[i]; if (!q || !q.done || q.claimed) return; q.claimed = true; const b = Brawl.st(); b.chips = (b.chips || 0) + q.chips; earn(q.coins, 'brawl_quest'); Sfx.play('upgrade'); toast(`+${q.chips} 🎟️ Chips · +${q.coins} Münzen`); Save.queue(); updateHud(); Brawl.render(); },
   /* Kugelautomat */
   M: null, COST: 10,
-  pull() { const b = Brawl.st(); if (this.M && this.M.phase !== 'done') return; if ((b.chips || 0) < this.COST) { toast(`Du brauchst ${this.COST} 🎟️ Chips – die gibt es für Brawl-Matches und Aufträge`); return; }
+  pull() { const b = Brawl.st(); if (this.M && this.M.phase !== 'done') return; if ((b.chips || 0) < this.COST) { toast(`Du brauchst ${this.COST} 🎟️ Chips – die gibt es für Krawall-Matches und Aufträge`); return; }
     b.chips -= this.COST; let r = 0, x = Math.random() * 100; for (let i = 0, acc = 0; i < BR_CAPS.length; i++) { acc += BR_CAPS[i].w; if (x < acc) { r = i; break; } }
     this.M = { phase: 'crank', t: 0, shown: 0, final: r, rew: this.rewards(r), parts: [], upT: 0 }; Save.queue(); Sfx.play('ui'); Analytics.track('brawl_capsule', { rar: r });
-    const btn = Brawl.el.querySelector('#bmPull'); if (btn) btn.disabled = true; const rw = Brawl.el.querySelector('#bmRew'); if (rw) rw.innerHTML = '';
+    const btn = Brawl.el.querySelector('#bmPull'); if (btn) btn.disabled = true; const rw = Brawl.el.querySelector('#bmRew'); if (rw) rw.innerHTML = ''; this.doneAt = 0; this.lastShown = 0; this.filmOpen();
   },
   rewards(r) { const own = Brawl.owned().map(h => h.id), pick = () => Math.random() < 0.5 && own.includes(Brawl.hid()) ? Brawl.hid() : own[Math.floor(Math.random() * own.length)], out = [];
     out.push({ k: 'coins', v: [15, 30, 60, 120, 260][r] }); out.push({ k: 'pp', hero: pick(), v: [10, 20, 40, 80, 150][r] });
@@ -13994,14 +14015,92 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
       return `<div class="bmr big" ${d}><img src="${THUMB['h_' + x.hero] || ''}" alt=""><b>🎁 NEUER HELD!</b><small>${esc(HEROES[x.hero].name)}</small></div>`; }).join(''); },
   TH: {}, skinThumb(id, s) { const k = id + ':' + s; return this.TH[k] || (this.TH[k] = Brawl.frames(id, 96, s)[0].toDataURL()); },
   step(dt) { const M = this.M; if (!M) return; M.t += dt; const T = M.t;
-    if (M.phase === 'crank' && T > 0.9) { M.phase = 'drop'; Sfx.play('whoosh'); }
-    if (M.phase === 'drop' && T > 1.5) { M.phase = 'roll'; Sfx.play('block'); }
-    if (M.phase === 'roll' && T > 2.2) { M.phase = 'charge'; M.upT = T; }
-    if (M.phase === 'charge') { if (T - M.upT > 0.6) { M.upT = T; if (M.shown < M.final) { M.shown++; Sfx.play('perfect'); Haptics.buzz('ulti'); this.burst(BR_CAPS[M.shown].c, 26); M.flash = 1; } else { M.phase = 'ready'; M.readyT = T; } } }
-    if (M.phase === 'ready' && T - M.readyT > 2.5) this.open();
-    if (M.phase === 'open' && T - M.openT > 0.7) { M.phase = 'done'; this.apply(M); const rw = Brawl.el && Brawl.el.querySelector('#bmRew'); if (rw) rw.innerHTML = this.rewHtml(M); const btn = Brawl.el && Brawl.el.querySelector('#bmPull'); if (btn) btn.disabled = false; const ch = Brawl.el && Brawl.el.querySelector('#bmChips'); if (ch) ch.textContent = Brawl.st().chips || 0; Sfx.play(M.final >= 3 ? 'win' : 'coin'); }
+    if (M.phase === 'crank' && T > 1.3) { M.phase = 'drop'; Sfx.play('whoosh'); }
+    if (M.phase === 'drop' && T > 2.1) { M.phase = 'roll'; Sfx.play('block'); }
+    if (M.phase === 'roll' && T > 3.0) { M.phase = 'charge'; M.upT = T; }
+    if (M.phase === 'charge') { if (T - M.upT > 0.85) { M.upT = T; if (M.shown < M.final) { M.shown++; Sfx.play('perfect'); Haptics.buzz('ulti'); this.burst(BR_CAPS[M.shown].c, 26); M.flash = 1; } else { M.phase = 'ready'; M.readyT = T; } } }
+    if (M.phase === 'ready' && T - M.readyT > 4) this.open();
+    if (M.phase === 'open' && T - M.openT > 1.0) { M.phase = 'done'; this.apply(M); const rw = Brawl.el && Brawl.el.querySelector('#bmRew'); if (rw) rw.innerHTML = this.rewHtml(M); const btn = Brawl.el && Brawl.el.querySelector('#bmPull'); if (btn) btn.disabled = false; const ch = Brawl.el && Brawl.el.querySelector('#bmChips'); if (ch) ch.textContent = Brawl.st().chips || 0; Sfx.play(M.final >= 3 ? 'win' : 'coin'); }
     if (M.flash) M.flash = Math.max(0, M.flash - dt * 3);
     M.parts = M.parts.filter(p => { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; return p.t < p.T; }); },
+  filmOpen() {
+    this.filmClose(true); if (!Brawl.el) return; const el = document.createElement('div'); el.id = 'capfilm'; el.innerHTML = '<canvas></canvas><button class="cskip" type="button">Überspringen ⏭</button>'; Brawl.el.appendChild(el);
+    this.fel = el; this.fcv = el.querySelector('canvas'); this.imgC = this.imgC || {}; this.fpt = []; this.lastShown = 0; this.punch = 0; this.doneAt = 0;
+    el.querySelector('.cskip').onclick = e => { e.stopPropagation(); const M = this.M; if (!M) return this.filmClose(); if (M.phase === 'done') return this.filmClose(); if (['crank', 'drop', 'roll'].includes(M.phase)) M.t = Math.max(M.t, 3.05); else if (M.phase === 'charge') { M.shown = M.final; M.phase = 'ready'; M.readyT = M.t; } else if (M.phase === 'ready') this.open(); };
+    el.addEventListener('click', () => { const M = this.M; if (!M) return this.filmClose(); if (M.phase === 'ready') this.open(); else if (M.phase === 'done' && this.doneAt && performance.now() - this.doneAt > 900) this.filmClose(); else if (['crank', 'drop', 'roll'].includes(M.phase)) M.t = Math.max(M.t, 3.05); });
+    let last = performance.now(); const loop = ts => { if (!this.fel) return; const dt = Math.min(0.05, (ts - last) / 1000); last = ts; try { this.filmDraw(dt); } catch (e) { console.warn('capfilm', e); } this.fraf = requestAnimationFrame(loop); }; this.fraf = requestAnimationFrame(loop);
+  },
+  filmClose(silent) { cancelAnimationFrame(this.fraf); if (this.fel) { const e = this.fel; e.classList.add('out'); setTimeout(() => e.remove(), 350); } this.fel = null; if (!silent && Brawl.el && Brawl.el.classList.contains('lobby')) { const rw = Brawl.el.querySelector('#bmRew'); if (rw && this.M && this.M.phase === 'done') rw.innerHTML = this.rewHtml(this.M); } },
+  img(src) { if (!src) return null; let im = this.imgC[src]; if (!im) { im = new Image(); im.src = src; this.imgC[src] = im; } return im.complete && im.naturalWidth ? im : null; },
+  machineAt(g, x, y, s, ph, T) { g.save(); g.translate(x, y); g.scale(s, s); const shake = ph === 'crank' ? Math.sin(T * 50) * 3 : 0;
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(0, 130, 95, 15, 0, 0, 7); g.fill();
+    g.fillStyle = '#c0283a'; g.strokeStyle = '#3a0a10'; g.lineWidth = 5; g.beginPath(); g.moveTo(-70, 10); g.lineTo(70, 10); g.lineTo(80, 125); g.lineTo(-80, 125); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#e8b632'; g.fillRect(-60, 18, 120, 10); g.fillStyle = '#2a0a10'; g.beginPath(); g.rect(-30, 70, 60, 40); g.fill();
+    g.save(); g.translate(shake, 0); g.fillStyle = 'rgba(200,240,255,.22)'; g.strokeStyle = '#3a0a10'; g.beginPath(); g.arc(0, -55, 72, 0, 7); g.fill(); g.stroke();
+    const rng = seeded('balls'); for (let i = 0; i < 26; i++) { const a = rng() * 6.28, rr = Math.sqrt(rng()) * 58, j = ph === 'crank' ? 7 : 0, bx = Math.cos(a) * rr + Math.sin(T * 30 + i) * j, by = -45 + Math.abs(Math.sin(a)) * rr * 0.6 - rng() * 30 + Math.cos(T * 26 + i) * j;
+      g.fillStyle = ['#ff5a7a', '#ffd35c', '#5ad0ff', '#7ae87a', '#c87aff', '#ff9a3a'][i % 6]; g.beginPath(); g.arc(bx, by, 11, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(bx - 3, by - 4, 3.5, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(-30, -90, 14, 26, -0.5, 0, 7); g.fill(); g.restore();
+    g.fillStyle = '#e8b632'; g.strokeStyle = '#3a0a10'; g.lineWidth = 4; g.beginPath(); g.arc(0, -130, 14, Math.PI, 0); g.fill(); g.stroke();
+    const ca = ph === 'crank' ? (T / 1.3) * Math.PI * 4 : 0; g.save(); g.translate(0, 45); g.fillStyle = '#d8d8e0'; g.strokeStyle = '#3a3a48'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fill(); g.stroke(); g.rotate(ca); g.fillStyle = '#8a8a98'; g.fillRect(-4, -26, 8, 26); g.fillStyle = '#ffd35c'; g.beginPath(); g.arc(0, -28, 8, 0, 7); g.fill(); g.stroke(); g.restore();
+    g.fillStyle = '#fff'; g.font = '700 13px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('KIOSK-KUGELN', 0, 117); g.restore(); },
+  capsuleAt(g, x, y, r, col, rainbow, t) { g.save(); g.translate(x, y);
+    const gl = g.createRadialGradient(0, 0, r * 0.5, 0, 0, r * 2.2); gl.addColorStop(0, col + 'aa'); gl.addColorStop(1, col + '00'); g.fillStyle = gl; g.beginPath(); g.arc(0, 0, r * 2.2, 0, 7); g.fill();
+    if (rainbow) { const gr = g.createLinearGradient(-r, 0, r, 0); ['#ff3a8a', '#ffb020', '#3fe0a0', '#3f9cff', '#b04bff'].forEach((c2, i) => gr.addColorStop((i / 4 + t * 0.3) % 1, c2)); g.fillStyle = gr; } else g.fillStyle = col;
+    g.beginPath(); g.arc(0, 0, r, Math.PI, 0); g.fill(); g.fillStyle = '#f4f4f8'; g.beginPath(); g.arc(0, 0, r, 0, Math.PI); g.fill();
+    g.strokeStyle = '#2a2a38'; g.lineWidth = Math.max(3, r * 0.06); g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.5, r * 0.18, r * 0.28, -0.6, 0, 7); g.fill(); g.restore(); },
+  bigTxt(g, s, x, y, size, col, a, sc) { if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(sc || 1, sc || 1); g.font = `900 ${Math.round(size)}px Fredoka, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * 0.2; g.strokeStyle = '#120826'; g.strokeText(s, 0, 0); g.fillStyle = col; g.fillText(s, 0, 0); g.restore(); },
+  filmDraw(dt) {
+    const cv = this.fcv, M = this.M, el = this.fel; if (!M || !el) return; const dpr = Math.min(1.5, devicePixelRatio || 1), w = el.clientWidth || 1, h = el.clientHeight || 1;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); const T = M.t, ph = M.phase, now = performance.now() / 1000, cap = BR_CAPS[M.shown], fin = BR_CAPS[M.final], rb = M.final === 4 && M.shown === 4;
+    if (M.shown !== this.lastShown) { this.lastShown = M.shown; this.punch = 1; for (let i = 0; i < 40; i++) { const a = Math.random() * 6.28, v = 200 + Math.random() * 500; this.fpt.push({ x: w / 2, y: h * 0.5, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, T: 1 + Math.random() * 0.6, c: cap.c, r: 3 + Math.random() * 5 }); } }
+    this.punch = Math.max(0, this.punch - dt * 2.5);
+    // Hintergrund
+    const late = ['charge', 'ready', 'open', 'done'].includes(ph), tint = late ? (ph === 'open' || ph === 'done' ? fin.c : cap.c) : '#3a1a6a';
+    const bg = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.75); bg.addColorStop(0, late ? tint : '#3a1a6a'); bg.addColorStop(0.55, '#1a0a30'); bg.addColorStop(1, '#07030f'); g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    if (late) { g.save(); g.translate(w / 2, h * 0.5); g.rotate(now * 0.5); for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.fillStyle = rb ? `hsla(${(i * 40 + now * 120) % 360},90%,65%,.18)` : tint + '2e'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-30, -Math.max(w, h)); g.lineTo(30, -Math.max(w, h)); g.closePath(); g.fill(); } g.restore(); }
+    let shx = 0, shy = 0; const sh = (ph === 'crank' ? 4 : ph === 'charge' ? 3 + M.shown * 3 : ph === 'ready' ? 4 : 0) + this.punch * 14; shx = (Math.random() - 0.5) * sh; shy = (Math.random() - 0.5) * sh;
+    g.save(); g.translate(shx, shy);
+    const ms = Math.min(h / 330, w / 420);
+    if (ph === 'crank' || ph === 'drop') { const z = ph === 'crank' ? 1 + T * 0.12 : 1.16 + (T - 1.3) * 0.25, cy = ph === 'drop' ? h * 0.5 - (T - 1.3) * h * 0.25 : h * 0.5; this.machineAt(g, w / 2, cy, ms * z, ph, T);
+      if (ph === 'crank') { this.bigTxt(g, 'KURBELN!', w / 2, h * 0.16, h * 0.1, '#ffd35c', Math.min(1, T * 3), 1 + Math.sin(T * 12) * 0.05); for (let i = 0; i < 6; i++) { const a = T * 9 + i; g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 3; g.beginPath(); g.arc(w / 2, cy + 45 * ms * z, 46 * ms * z, a, a + 0.5); g.stroke(); } }
+      if (ph === 'drop') { const u = Math.min(1, (T - 1.3) / 0.8), cyc = cy + (90 + u * 120) * ms * z; this.capsuleAt(g, w / 2, cyc, 16 * ms * z, cap.c, false, now); } }
+    else if (ph === 'roll') { const u = Math.min(1, (T - 2.1) / 0.9), e = u * u * (3 - 2 * u), r = h * (0.04 + 0.16 * e); g.globalAlpha = 1 - e; this.machineAt(g, w / 2, h * 0.5 - e * h * 0.6, ms * (1.36 + e), 'idle', T); g.globalAlpha = 1;
+      for (let i = 0; i < 30; i++) { const a = i * 2.4, r0 = h * 0.2 + ((now * 900 + i * 61) % (w * 0.7)); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2 + Math.cos(a) * r0, h / 2 + Math.sin(a) * r0); g.lineTo(w / 2 + Math.cos(a) * (r0 + 50), h / 2 + Math.sin(a) * (r0 + 50)); g.stroke(); }
+      g.save(); g.translate(w / 2, h * 0.52 - Math.abs(Math.sin(u * Math.PI * 3)) * h * 0.08 * (1 - u)); g.rotate(u * 9); this.capsuleAt(g, 0, 0, r, cap.c, false, now); g.restore(); }
+    else if (ph === 'charge' || ph === 'ready') { const r = h * 0.2 * (1 + this.punch * 0.25 + (ph === 'ready' ? Math.sin(now * 8) * 0.04 : 0)), cx = w / 2, cy = h * 0.5;
+      if (ph === 'charge' && Math.random() < 0.5) { g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); let x = cx + (Math.random() - 0.5) * r, y = cy - r * 1.4; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (Math.random() - 0.5) * 40; y += r * 0.5; g.lineTo(x, y); } g.stroke(); }
+      this.capsuleAt(g, cx, cy, r, cap.c, rb, now);
+      if (M.shown >= 1) { g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3; for (let k = 0; k < M.shown + 1; k++) { const a = k * 1.7 + 0.4; g.beginPath(); g.moveTo(cx + Math.cos(a) * r * 0.2, cy + Math.sin(a) * r * 0.2); g.lineTo(cx + Math.cos(a + 0.3) * r * 0.6, cy + Math.sin(a + 0.3) * r * 0.6); g.lineTo(cx + Math.cos(a - 0.1) * r * 0.95, cy + Math.sin(a - 0.1) * r * 0.95); g.stroke(); } }
+      if (this.punch > 0) { g.strokeStyle = cap.c; g.lineWidth = 8 * this.punch; g.beginPath(); g.arc(cx, cy, r * (1.2 + (1 - this.punch) * 2.5), 0, 7); g.stroke(); }
+      this.bigTxt(g, cap.n.toUpperCase() + (M.shown ? '!' : ''), cx, h * 0.15, h * 0.11, rb ? `hsl(${(now * 200) % 360},90%,65%)` : cap.c, 1, 1 + this.punch * 0.6);
+      if (ph === 'ready') this.bigTxt(g, 'TIPPEN ZUM ÖFFNEN!', cx, h * 0.86, h * 0.06, '#ffffff', 0.6 + 0.4 * Math.sin(now * 6), 1);
+      if (M.final >= 3 && M.shown >= 3 && Math.random() < 0.5) this.fpt.push({ x: Math.random() * w, y: -10, vx: (Math.random() - 0.5) * 40, vy: 200 + Math.random() * 200, t: 0, T: 2.5, c: rb ? `hsl(${Math.random() * 360},90%,65%)` : '#ffd35c', r: 4 + Math.random() * 3, coin: !rb }); }
+    else if (ph === 'open' || ph === 'done') { const u = Math.min(1, (T - M.openT) / 1.0), cx = w / 2, cy = h * 0.5, r = h * 0.2;
+      if (u < 1) { g.save(); g.globalAlpha = 1 - u; g.translate(cx, cy); g.fillStyle = fin.c; g.beginPath(); g.arc(-u * w * 0.3, -u * h * 0.4, r, Math.PI, 0); g.fill(); g.fillStyle = '#f4f4f8'; g.beginPath(); g.arc(u * w * 0.3, u * h * 0.3, r, 0, Math.PI); g.fill(); g.restore(); }
+      if (ph === 'open') { if (!this._opn) { this._opn = 1; for (let i = 0; i < 90; i++) { const a = Math.random() * 6.28, v = 250 + Math.random() * 700; this.fpt.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, T: 1.2 + Math.random() * 0.8, c: Math.random() < 0.3 ? '#fff' : fin.c, r: 3 + Math.random() * 6 }); } } this.bigTxt(g, fin.n.toUpperCase() + '!', cx, cy, h * 0.15, rb ? `hsl(${(now * 200) % 360},90%,65%)` : fin.c, 1, 1 + (1 - u) * 0.8); }
+      if (ph === 'done') { if (!this.doneAt) this.doneAt = performance.now(); const dtn = (performance.now() - this.doneAt) / 1000, n = M.rew.length, cw = Math.min(h * 0.42, w * 0.92 / (n + (n - 1) * 0.15)), ch = cw * 1.3, gap = cw * 0.15, x0 = cx - (n * cw + (n - 1) * gap) / 2;
+        this.bigTxt(g, fin.n.toUpperCase(), cx, h * 0.14, h * 0.08, rb ? `hsl(${(now * 200) % 360},90%,65%)` : fin.c, 1, 1);
+        M.rew.forEach((x, i) => { const k = Math.max(0, Math.min(1, (dtn - i * 0.35) / 0.45)); if (k <= 0) return; const e = 1 - Math.pow(1 - k, 3), px = x0 + i * (cw + gap), py = h * 0.5 - ch / 2 + (1 - e) * h * 0.6; g.save(); g.translate(px + cw / 2, py + ch / 2); g.rotate((1 - e) * 0.6); g.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e);
+          const big = x.k === 'skin' || x.k === 'hero'; g.fillStyle = big ? '#2a1450' : '#1a0f30'; g.strokeStyle = big ? '#ffd35c' : fin.c; g.lineWidth = 4; g.beginPath(); g.roundRect ? g.roundRect(-cw / 2, -ch / 2, cw, ch, 14) : g.rect(-cw / 2, -ch / 2, cw, ch); g.fill(); g.stroke();
+          if (big) { g.save(); g.rotate(now); for (let j = 0; j < 8; j++) { g.rotate(Math.PI / 4); g.fillStyle = 'rgba(255,211,92,.15)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-10, -cw * 0.6); g.lineTo(10, -cw * 0.6); g.fill(); } g.restore(); }
+          const isz = cw * 0.62; let im = null, label = '', sub = '';
+          if (x.k === 'coins') { g.fillStyle = '#e8b632'; g.strokeStyle = '#4a2e1f'; g.lineWidth = 4; g.beginPath(); g.arc(0, -ch * 0.12, isz * 0.38, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffe98a'; g.beginPath(); g.arc(0, -ch * 0.12, isz * 0.24, 0, 7); g.fill(); label = '+' + x.v; sub = 'Münzen'; }
+          else if (x.k === 'pp') { im = this.img(THUMB['h_' + x.hero]); label = '+' + x.v + ' ⚡'; sub = HEROES[x.hero].name; }
+          else if (x.k === 'skin') { im = this.img(this.skinThumb(x.hero, x.s)); label = '🎨 ' + BR_SKIN[x.s].n; sub = 'Skin'; }
+          else { im = this.img(THUMB['h_' + x.hero]); label = 'NEUER HELD!'; sub = HEROES[x.hero].name; }
+          if (im) g.drawImage(im, -isz / 2, -ch * 0.12 - isz / 2, isz, isz);
+          g.textAlign = 'center'; g.fillStyle = big ? '#ffd35c' : '#fff'; g.font = `800 ${Math.round(cw * 0.13)}px Fredoka, sans-serif`; g.fillText(label, 0, ch * 0.28, cw * 0.92); g.fillStyle = 'rgba(255,255,255,.8)'; g.font = `600 ${Math.round(cw * 0.1)}px Fredoka, sans-serif`; g.fillText(sub, 0, ch * 0.4); g.restore(); });
+        if (dtn > 0.9 + n * 0.35) this.bigTxt(g, 'Tippen zum Weitermachen', cx, h * 0.88, h * 0.05, '#ffffff', 0.55 + 0.35 * Math.sin(now * 5), 1); }
+      if (ph === 'open' && u < 0.35) { g.fillStyle = `rgba(255,255,255,${1 - u / 0.35})`; g.fillRect(-20, -20, w + 40, h + 40); } }
+    else this._opn = 0;
+    g.restore();
+    this.fpt = this.fpt.filter(p => (p.t += dt) < p.T); if (this.fpt.length > 260) this.fpt.splice(0, this.fpt.length - 260);
+    this.fpt.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; if (!p.coin) { p.vx *= 0.97; p.vy = p.vy * 0.97 + 220 * dt; } g.globalAlpha = Math.max(0, 1 - p.t / p.T); g.fillStyle = p.c; g.beginPath(); if (p.coin) g.ellipse(p.x, p.y, p.r * Math.abs(Math.sin(p.t * 8)) + 1, p.r, 0, 0, 7); else g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+    if (ph !== 'open' && ph !== 'done') this._opn = 0;
+    const bar = h * 0.09; g.fillStyle = '#000'; g.fillRect(0, 0, w, bar); g.fillRect(0, h - bar, w, bar);
+  },
   open() { const M = this.M; if (!M || M.phase !== 'ready') return; M.phase = 'open'; M.openT = M.t; Sfx.play('crit'); this.burst(BR_CAPS[M.final].c, 70); this.burst('#ffffff', 30); },
   burst(c, n) { const M = this.M; for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 380; M.parts.push({ x: 0, y: 0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 150, t: 0, T: 0.8 + Math.random() * 0.6, c, r: 3 + Math.random() * 4 }); } },
   draw(c, t) {
@@ -14019,14 +14118,14 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
     g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(-30, -90, 14, 26, -0.5, 0, 7); g.fill(); g.restore();
     g.fillStyle = '#e8b632'; g.strokeStyle = '#3a0a10'; g.lineWidth = 4; g.beginPath(); g.arc(0, -130, 14, Math.PI, 0); g.fill(); g.stroke();
     // Kurbel
-    const ca = ph === 'crank' ? (T / 0.9) * Math.PI * 2 : 0; g.save(); g.translate(0, 45); g.fillStyle = '#d8d8e0'; g.strokeStyle = '#3a3a48'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fill(); g.stroke(); g.rotate(ca); g.fillStyle = '#8a8a98'; g.fillRect(-4, -26, 8, 26); g.fillStyle = '#ffd35c'; g.beginPath(); g.arc(0, -28, 8, 0, 7); g.fill(); g.stroke(); g.restore();
+    const ca = ph === 'crank' ? (T / 1.3) * Math.PI * 2 : 0; g.save(); g.translate(0, 45); g.fillStyle = '#d8d8e0'; g.strokeStyle = '#3a3a48'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fill(); g.stroke(); g.rotate(ca); g.fillStyle = '#8a8a98'; g.fillRect(-4, -26, 8, 26); g.fillStyle = '#ffd35c'; g.beginPath(); g.arc(0, -28, 8, 0, 7); g.fill(); g.stroke(); g.restore();
     g.fillStyle = '#fff'; g.font = '700 13px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('KIOSK-KUGELN', 0, 125 - 8);
     g.restore();
     // Kapsel
     if (M && ph !== 'idle') { const cap = BR_CAPS[M.shown], fin = BR_CAPS[M.final]; let cx, cy, cs, rot = 0;
       if (ph === 'crank') { cx = mx; cy = my + 90 * S0; cs = 0; }
-      else if (ph === 'drop') { const u = (T - 0.9) / 0.6; cx = mx; cy = my + (40 + u * 50) * S0; cs = 14 * S0; }
-      else if (ph === 'roll') { const u = Math.min(1, (T - 1.5) / 0.7), e = 1 - Math.pow(1 - u, 3); cx = mx + (w * 0.72 - mx) * e; cy = my + 90 * S0 - Math.abs(Math.sin(u * Math.PI * 3)) * 40 * (1 - u) * S0 - (h * 0.05) * e; cs = (14 + 40 * e) * S0; rot = u * 12; }
+      else if (ph === 'drop') { const u = Math.min(1, (T - 1.3) / 0.8); cx = mx; cy = my + (40 + u * 50) * S0; cs = 14 * S0; }
+      else if (ph === 'roll') { const u = Math.min(1, (T - 2.1) / 0.9), e = 1 - Math.pow(1 - u, 3); cx = mx + (w * 0.72 - mx) * e; cy = my + 90 * S0 - Math.abs(Math.sin(u * Math.PI * 3)) * 40 * (1 - u) * S0 - (h * 0.05) * e; cs = (14 + 40 * e) * S0; rot = u * 12; }
       else { cx = w * 0.72; cy = my - h * 0.02; cs = 50 * S0; }
       const charging = ph === 'charge' || ph === 'ready', opened = ph === 'open' || ph === 'done';
       if (charging || opened) { g.save(); g.translate(cx, cy); g.rotate(t * 0.6); const col = opened ? fin.c : cap.c; for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.fillStyle = col; g.globalAlpha = 0.18 + (opened ? 0.15 : 0); g.beginPath(); g.moveTo(0, 0); g.lineTo(-18, -h); g.lineTo(18, -h); g.closePath(); g.fill(); } g.restore(); }
@@ -14048,7 +14147,7 @@ const BrawlMeta = window.KioskBattler.BrawlMeta = {
     if (pan === 'machine') return `<div class="bwlh"><b>🎰 KIOSK-KUGELAUTOMAT</b><span class="bmchips">🎟️ <b id="bmChips">${b.chips || 0}</b> Chips</span><button class="bwx" data-b="pclose">✕</button></div>
       <div class="bmwrap"><canvas id="bmC"></canvas><div class="bmside"><div class="bmodds">${BR_CAPS.map(c => `<span style="color:${c.c}">● ${c.n} ${c.w}%</span>`).join('')}</div><div id="bmRew" class="bmrew">${this.M && this.M.phase === 'done' ? this.rewHtml(this.M) : '<small>Kurbel für ' + this.COST + ' 🎟️ – jede Kapsel enthält Münzen und Kraftpunkte, seltene auch Skins oder neue Helden!</small>'}</div>
       <button class="btn bwgo bmpull" id="bmPull" data-b="mpull" ${this.M && this.M.phase !== 'done' ? 'disabled' : ''}>🎰 KURBELN <small>${this.COST} 🎟️</small></button></div></div>`;
-    if (pan === 'quests') { const qs = this.quests(); return `<div class="bwlh"><b>📋 BRAWL-AUFTRÄGE</b><small class="bwlsub">Neue Aufträge jeden Tag</small><button class="bwx" data-b="pclose">✕</button></div>
+    if (pan === 'quests') { const qs = this.quests(); return `<div class="bwlh"><b>📋 KRAWALL-AUFTRÄGE</b><small class="bwlsub">Neue Aufträge jeden Tag</small><button class="bwx" data-b="pclose">✕</button></div>
       <div class="bqlist">${qs.map((q, i) => `<div class="bq ${q.claimed ? 'ok' : q.done ? 'rdy' : ''}"><div><b>${esc(q.txt)}</b><i><u style="width:${Math.round(q.prog / q.n * 100)}%"></u></i><small>${q.k === 'dmg' ? Math.round(q.prog).toLocaleString('de-DE') + ' / ' + q.n.toLocaleString('de-DE') : q.prog + ' / ' + q.n}</small></div>
         <div class="bqr"><span>+${q.chips} 🎟️</span><span>+${q.coins} ${COIN}</span>${q.claimed ? '<small>✓ Abgeholt</small>' : q.done ? `<button class="btn sm" data-b="qclaim" data-i="${i}">Abholen</button>` : ''}</div></div>`).join('')}</div>
       <small class="bwlsub">🎟️ Chips gibt es auch für jedes Match: Sieg +6, Niederlage +3. Damit kurbelst du am Kugelautomaten.</small>`; }
@@ -14074,6 +14173,10 @@ const Brawl = {
   },
   hid() { const b = this.st(); return HEROES[b.hero] && S.heroes[b.hero] && S.heroes[b.hero].unlocked ? b.hero : S.activeHero; },
   claimable() { const b = this.st(), c = b.claimed || {}; return BR_RANKS.filter((r, i) => i > 0 && (b.best || 0) >= r.min && !c[i]).length; },
+  fakeBoard() { const b = this.st(), day = Math.floor(Date.now() / 86400000), myT = b.total || 0;
+    if (!b.fb || !Array.isArray(b.fb.rows) || b.fb.rows.length < 40) { const heroes = CFG.heroes.map(h => h.id).filter(i => SPR['h_' + i]); const usedN = new Set(), uniq = () => { let n = NICK(), k = 0; while (usedN.has(n.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5)) && k++ < 12) n = NICK(); usedN.add(n.toLowerCase().replace(/[^a-z]/g, '').slice(0, 5)); return n; }; b.fb = { day, rows: Array.from({ length: 48 }, (_, i) => ({ name: uniq(), hero: heroes[Math.floor(Math.random() * heroes.length)], t: Math.round(Math.max(20, 2600 * Math.pow(0.9, i) + Math.random() * 60 + Math.min(myT, 900) * 0.4)), g: 4 + Math.floor(Math.random() * 22) })) }; }
+    const F = b.fb; if (F.day < day) { const n = Math.min(30, day - F.day); F.rows.forEach(r => { for (let k = 0; k < n; k++) r.t += Math.max(-6, Math.round(r.g * (Math.random() * 1.6 - 0.3))); r.t = Math.max(0, r.t); }); F.day = day; Save.queue(); }
+    return F.rows.map(r => ({ name: r.name, hero: r.hero, fake: 1, ghost: { brawl: r.t, bhero: r.hero } })); },
   ligaHtml() {
     const b = this.st(), rk = brRank(b.total), c = b.claimed || {}, tab = this.liga;
     let body;
@@ -14081,10 +14184,10 @@ const Brawl = {
       <div class="bwtiers">${BR_RANKS.map((r, i) => { const got = (b.best || 0) >= r.min, cur = rk.i === i;
         return `<div class="bwtier ${got ? 'got' : ''} ${cur ? 'cur' : ''}" style="--rc:${r.c}"><em>${r.ic}</em><b>${r.n}</b><small>ab ${r.min} 🏆</small><div class="rw2">${r.coins ? `+${r.coins} ${COIN}` : 'Start'}${r.hero ? '<br>🎁 Neuer Held' : ''}</div>
           ${i === 0 ? '<small class="ok">✓</small>' : c[i] ? '<small class="ok">✓ Abgeholt</small>' : got ? `<button class="btn sm" data-b="claim" data-i="${i}">Abholen</button>` : `<small class="lk">🔒 noch ${r.min - (b.best || 0)}</small>`}</div>`; }).join('')}</div></div>`;
-    else { const B = BrawlBoard, me = onlineName();
-      body = B.loading ? '<div class="bwlemp">Lade Rangliste …</div>' : B.err ? `<div class="bwlemp">${esc(B.err)}</div>` : !B.rows || !B.rows.length ? '<div class="bwlemp">Noch niemand in der Rangliste – spiel ein Match und sei der Erste!</div>'
-        : `<div class="bwlb">${B.rows.map((x, i) => { const r2 = brRank(x.ghost.brawl), h = x.ghost.bhero || x.hero; return `<div class="bwlr ${x.name === me ? 'me' : ''}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><img src="${THUMB['h_' + h] || ''}" alt=""><b>${esc(x.name)}</b><span class="rk" style="color:${r2.r.c}">${r2.r.ic} ${r2.name}</span><span class="tr">🏆 ${x.ghost.brawl}</span></div>`; }).join('')}</div>`; }
-    return `<div class="bwliga"><div class="bwlh"><b>🏆 BRAWL-LIGA</b><div class="bwlt"><button data-b="ltab" data-t="path" class="${tab === 'path' ? 'on' : ''}">Rangpfad</button><button data-b="ltab" data-t="board" class="${tab === 'board' ? 'on' : ''}">Rangliste</button></div><button class="bwx" data-b="lclose">✕</button></div>${body}</div>`;
+    else { const B = BrawlBoard, me = onlineName(), mine = { name: me, hero: this.hid(), ghost: { brawl: this.st().total || 0, bhero: this.hid() } }, real = (B.rows || []).filter(x => x && x.ghost && x.ghost.brawl != null), all = real.concat(real.some(x => x.name === me) ? [] : [mine]).concat(this.fakeBoard()).sort((p, q) => q.ghost.brawl - p.ghost.brawl).slice(0, 60);
+      body = B.loading ? '<div class="bwlemp">Lade Rangliste …</div>'
+        : `<div class="bwlb">${all.map((x, i) => { const r2 = brRank(x.ghost.brawl), h = x.ghost.bhero || x.hero; return `<div class="bwlr ${x.name === me ? 'me' : ''}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><img src="${THUMB['h_' + h] || ''}" alt=""><b>${esc(x.name)}</b><span class="rk" style="color:${r2.r.c}">${r2.r.ic} ${r2.name}</span><span class="tr">🏆 ${x.ghost.brawl}</span></div>`; }).join('')}</div>`; }
+    return `<div class="bwliga"><div class="bwlh"><b>🏆 KRAWALL-LIGA</b><div class="bwlt"><button data-b="ltab" data-t="path" class="${tab === 'path' ? 'on' : ''}">Rangpfad</button><button data-b="ltab" data-t="board" class="${tab === 'board' ? 'on' : ''}">Rangliste</button></div><button class="bwx" data-b="lclose">✕</button></div>${body}</div>`;
   },
   claim(i) { const b = this.st(), r = BR_RANKS[i]; b.claimed = b.claimed || {}; if (!r || b.claimed[i] || (b.best || 0) < r.min) return; b.claimed[i] = true; earn(r.coins, 'brawl_rank'); let msg = `+${r.coins} Münzen`;
     if (r.hero) { const locked = CFG.heroes.filter(h => S.heroes[h.id] && !S.heroes[h.id].unlocked); if (locked.length) { const h = locked[Math.floor(Math.random() * locked.length)]; S.heroes[h.id].unlocked = true; S.heroes[h.id].hp = 1; S.heroes[h.id].at = Date.now(); msg += ` · Neuer Held: ${h.name}!`; } else { earn(300, 'brawl_rank'); msg += ' · +300 Bonus'; } }
@@ -14194,17 +14297,19 @@ const Brawl = {
   fin(f) { f.wimg = this.white(f.fr ? f.fr[0] : f.img); return f; },
   place(f, tx, ty) { f.x = tx * this.T + this.T / 2; f.y = ty * this.T + this.T / 2; f.sx = f.x; f.sy = f.y; },
   roster(mode, humans, coop) {
+    const FO = this.fakeOnline, onl = !!FO || humans.length > 1 || BrawlNet.pub; let fi = 0; const fk = () => { const x = FO && FO[fi++]; return x || { name: NICK(), hero: null }; };
     const myT = this.tro(this.hid()), diff = 0.82 + Math.min(0.4, myT / 500), botLv = 1 + Math.min(9, Math.floor(myT / 120)), used = new Set(humans.map(h => h.hero));
+    if (FO) FO.forEach(x => used.add(x.hero));
     const pool = CFG.heroes.map(h => h.id).filter(i => !used.has(i)).sort(() => Math.random() - 0.5), vill = CFG.rivals.map(r => r.id).filter(r => SPR[r]).sort(() => Math.random() - 0.5), R = [];
     if (mode !== 'sd') {
       const A = [], Bt = []; humans.forEach((h, i) => { (coop ? (A.length < 3 ? A : Bt) : (i % 2 ? Bt : A)).push(h); });
-      const mkH = (h, team) => ({ pid: h.pid, name: h.name, id: h.hero, hero: true, lv: h.lv, blv: h.blv, skin: h.skin, team }); A.forEach(h => R.push(mkH(h, 0))); while (R.length < 3) R.push({ pid: 'bot' + R.length, id: pool.pop(), hero: true, team: 0, bot: 1, acc: 0.14, blv: botLv });
-      Bt.forEach(h => R.push(mkH(h, 1))); let k = 0; while (R.length < 6) R.push(Bt.length ? { pid: 'bot' + R.length, id: pool.pop(), hero: true, team: 1, bot: 1, acc: 0.2, blv: botLv } : { pid: 'bot' + R.length, id: vill[k++], team: 1, bot: 1, diff, acc: 0.26 - Math.min(0.12, myT / 900) });
+      const mkH = (h, team) => ({ pid: h.pid, name: h.name, id: h.hero, hero: true, lv: h.lv, blv: h.blv, skin: h.skin, team }); A.forEach(h => R.push(mkH(h, 0))); while (R.length < 3) { const x = onl ? fk() : null; R.push({ pid: 'bot' + R.length, id: (x && x.hero) || pool.pop(), name: x ? x.name : undefined, hero: true, team: 0, bot: 1, acc: 0.14, blv: botLv }); }
+      Bt.forEach(h => R.push(mkH(h, 1))); let k = 0; while (R.length < 6) R.push(Bt.length || onl ? (x => ({ pid: 'bot' + R.length, id: (x && x.hero) || pool.pop(), name: x ? x.name : undefined, hero: true, team: 1, bot: 1, acc: 0.17 + Math.random() * 0.08, blv: botLv }))(onl ? fk() : null) : { pid: 'bot' + R.length, id: vill[k++], team: 1, bot: 1, diff, acc: 0.26 - Math.min(0.12, myT / 900) });
       R.forEach((r, i) => { r.sp = (r.team === 0 ? this.spawns.A : this.spawns.B)[i % 3]; });
     } else {
       const pts = [[3, 6], [36, 6], [3, 17], [36, 17], [20, 3], [19, 20]].sort(() => Math.random() - 0.5);
       humans.forEach(h => R.push({ pid: h.pid, name: h.name, id: h.hero, hero: true, lv: h.lv, blv: h.blv, skin: h.skin })); let k = 0;
-      while (R.length < 6) R.push({ pid: 'bot' + R.length, id: vill[k++], bot: 1, diff: diff * 0.9, acc: 0.24 - Math.min(0.1, myT / 900) });
+      while (R.length < 6) R.push(onl ? (x => ({ pid: 'bot' + R.length, id: x.hero || pool.pop(), name: x.name, hero: true, bot: 1, acc: 0.18 + Math.random() * 0.08, blv: botLv }))(fk()) : { pid: 'bot' + R.length, id: vill[k++], bot: 1, diff: diff * 0.9, acc: 0.24 - Math.min(0.1, myT / 900) });
       R.forEach((r, i) => { r.team = i + 1; r.sp = pts[i]; });
     }
     return R;
@@ -14213,7 +14318,7 @@ const Brawl = {
     this.mode = mode; this.buildMap(mode, net && net.map); const b = this.st(), myId = this.hid();
     this.net = net || null; const guest = net && net.role === 'guest', myPid = net ? BrawlNet.id : 'me';
     const R = net ? net.roster : this.roster(mode, [{ pid: 'me', name: onlineName(), hero: myId, lv: 1, blv: BrawlMeta.lv(myId), skin: BrawlMeta.skinOf(myId) }], true);
-    this.rosterList = R; this.F = R.map(r => { const f = this.mkFighter({ id: r.id, hero: r.hero, team: r.team, me: r.pid === myPid, name: r.name, ai: r.bot && !guest, diff: r.diff, acc: r.acc, lv: r.lv, blv: r.blv, skin: r.skin }); f.pid = r.pid; f.human = !r.bot; this.place(f, r.sp[0], r.sp[1]); return f; });
+    this.fakeOn = !!this.fakeOnline; this.fakeOnline = null; this.rosterList = R; this.F = R.map(r => { const f = this.mkFighter({ id: r.id, hero: r.hero, team: r.team, me: r.pid === myPid, name: r.name, ai: r.bot && !guest, diff: r.diff, acc: r.acc, lv: r.lv, blv: r.blv, skin: r.skin }); f.pid = r.pid; f.human = !r.bot; this.place(f, r.sp[0], r.sp[1]); return f; });
     this.me = this.F.find(f => f.me) || this.F[0];
     if (mode === 'gem') { this.gemT = 3; this.gems = []; this.count = null; this.time = 150; }
     else if (mode === 'ball') { this.ball = { x: this.W / 2, y: this.H / 2, vx: 0, vy: 0, c: null, kb: null, kt: 0, rot: 0 }; this.score = [0, 0]; this.time = 150; this.goalT = 0; }
@@ -14752,7 +14857,7 @@ const Brawl = {
     if (this.over) return; const b = this.st(), me = this.me, id = me.id; let dT, coins, title;
     if (this.mode !== 'sd') { dT = win === true ? 8 : win === null ? 0 : -5; coins = win === true ? 15 : win === null ? 8 : 5; title = win === true ? 'SIEG!' : win === null ? 'UNENTSCHIEDEN' : 'NIEDERLAGE'; }
     else { place = place || (this.F.filter(f => f.alive).length + (me.alive ? 0 : 1)); dT = [0, 10, 7, 4, 0, -2, -4][place] || -4; coins = [0, 18, 13, 9, 6, 4, 3][place] || 3; title = place === 1 ? 'PLATZ 1 – SIEG!' : 'PLATZ ' + place; }
-    if (quit) { dT = Math.min(dT, -5); coins = 0; title = 'AUFGEGEBEN'; } if (abort) { dT = 0; coins = 0; title = abort.toUpperCase(); win = null; } if (this.net && !quit && !abort) { coins += 5; }
+    if (quit) { dT = Math.min(dT, -5); coins = 0; title = 'AUFGEGEBEN'; } if (abort) { dT = 0; coins = 0; title = abort.toUpperCase(); win = null; } if ((this.net || this.fakeOn) && !quit && !abort) { coins += 5; }
     const before = this.tro(id), totBefore = b.total || 0; b.trophies[id] = Math.max(0, before + dT); b.total = Object.values(b.trophies).reduce((a, x) => a + x, 0); b.best = Math.max(b.best || 0, b.total);
     if (win === true || place === 1) b.wins++; if (coins) coins = earn(coins, 'brawl');
     const chips = quit || abort ? 0 : this.mode !== 'sd' ? (win === true ? 6 : win === null ? 4 : 3) : ([0, 8, 6, 5, 4, 3, 3][place] || 3); b.chips = (b.chips || 0) + chips;
@@ -14923,11 +15028,21 @@ const Brawl = {
 };
 window.KioskBattler.Brawl = Brawl;
 /* ---------- Anima-Brawl: öffentliche Spielersuche (ohne Code) ---------- */
+
+const NICK = (() => {
+  const F = ['Luca', 'Mia', 'Ben', 'Emma', 'Noah', 'Lena', 'Finn', 'Lea', 'Elias', 'Hanna', 'Jonas', 'Sophie', 'Paul', 'Lina', 'Leon', 'Marie', 'Niko', 'Ella', 'Tim', 'Zoe', 'Jan', 'Ali', 'Can', 'Deniz', 'Emir', 'Yusuf', 'Selin', 'Aylin', 'Mats', 'Tom', 'Kevin', 'Jana', 'Max', 'Nele', 'Erik', 'Ida', 'Milan', 'Lara', 'Kerem', 'Ronja', 'Jannik', 'Mo', 'Ayla', 'Dario', 'Malik'];
+  const A = ['Dark', 'Ice', 'Crazy', 'Lucky', 'Turbo', 'Mega', 'Silent', 'Wild', 'Golden', 'Shadow', 'Blitz', 'Rapid', 'Epic', 'Mighty', 'Frosty', 'Hyper', 'Sneaky', 'Royal'];
+  const N = ['Fox', 'Tiger', 'Panda', 'Dragon', 'Brezel', 'Knight', 'Rocket', 'Storm', 'Wolf', 'Ninja', 'Hawk', 'Shark', 'Pixel', 'Kiwi', 'Taco', 'Bandit', 'Viper', 'Comet', 'Lion', 'Gamer'];
+  const W = ['Pro', 'King', 'Queen', 'TTV', 'YT', 'HD', 'LP', 'Gaming', 'Plays', 'xD', 'Brawl', 'Main', 'GG'];
+  const r = a => a[Math.floor(Math.random() * a.length)], d = n => String(Math.floor(Math.random() * n)), yr = () => r(['07', '08', '09', '10', '11', '12', '2008', '2009', '2010', '2011', '2012']);
+  const P = [() => 'xX_' + r(F) + '_Xx', () => r(F) + yr(), () => r(A) + r(N), () => r(F) + '_' + r(W), () => r(N) + r(F) + d(100), () => 'TTV_' + r(F), () => r(F) + '.exe', () => 'Itz' + r(F), () => r(F) + r(['HD', 'LP', 'YT']), () => r(A) + r(F), () => r(F).toLowerCase() + '_' + d(1000), () => r(N) + 'Boy' + d(99), () => r(F) + 'Brawlt', () => 'Der' + r(N), () => r(F) + 'x' + r(F), () => r(A) + '_' + r(N) + d(10)];
+  return () => { let n; for (let i = 0; i < 6; i++) { n = r(P)(); if (n.length <= 16) break; } return n.slice(0, 16); };
+})();
 const BrawlMM = window.KioskBattler.BrawlMM = {
   ws: null, ref: 0, topic: '', state: 'idle', mode: 'gem', seen: {}, timers: [], t0: 0, firstOther: 0,
   start(mode) {
-    if (!BrawlNet.ok()) { BrawlNet.err = 'Online braucht die App oder die Website (nicht die Vorschau).'; BrawlNet.state = 'error'; Brawl.render(); return; }
-    this.stop(); BrawlNet.leave(true); BrawlNet.state = 'idle'; BrawlNet.err = ''; this.mode = mode; this.seen = {}; this.state = 'connecting'; this.t0 = Date.now(); this.firstOther = 0;
+    if (!BrawlNet.ok()) { this.stop(); this.mode = mode; this.seen = {}; this.t0 = Date.now(); this.firstOther = 0; this.fakeOnly(); return; }
+    this.stop(); BrawlNet.leave(true); BrawlNet.state = 'idle'; BrawlNet.err = ''; this.mode = mode; this.seen = {}; this.state = 'connecting'; this.t0 = Date.now(); this.firstOther = 0; this.fake = { list: [], next: Date.now() + 1800 + Math.random() * 2500 }; this.pop = 900 + Math.floor(Math.random() * 1600);
     this.topic = 'realtime:toa-brawl-mm-' + mode; Brawl.render();
     let ws; try { ws = new WebSocket(OC.supabaseUrl.replace(/^http/, 'ws').replace(/\/$/, '') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(OC.supabaseAnonKey) + '&vsn=1.0.0'); } catch (e) { this.fail(); return; }
     this.ws = ws;
@@ -14952,9 +15067,9 @@ const BrawlMM = window.KioskBattler.BrawlMM = {
     if (m.t === 'gone') { delete this.seen[m.from]; this.paint(); }
   },
   tick() {
-    if (this.state !== 'search') return; this.seek(); const now = Date.now(), oth = this.others();
+    if (this.state !== 'search') return; this.seek(); const now = Date.now(), oth = this.others(); this.pop = Math.max(300, (this.pop || 1200) + Math.round((Math.random() - 0.5) * 24));
     Object.keys(this.seen).forEach(id => { if (now - this.seen[id].at > 6000) delete this.seen[id]; });
-    if (!oth.length) { this.firstOther = 0; this.paint(); return; }
+    if (!oth.length) { this.firstOther = 0; if (this.fakeStep()) return; this.paint(); return; } else if (this.fake) this.fake.list = [];
     // Host ist, wer am längsten sucht (bei Gleichstand die kleinste Kennung) – alle Geräte entscheiden gleich
     const all = oth.map(o => ({ id: o.id, ts: o.ts })).concat([{ id: BrawlNet.id, ts: this.t0 }]).sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
     if (all[0].id !== BrawlNet.id) { this.paint(); return; }
@@ -14965,14 +15080,19 @@ const BrawlMM = window.KioskBattler.BrawlMM = {
     BrawlNet.pub = true; BrawlNet.coop = false; BrawlNet.auto = { expect: ids.length + 1, until: Date.now() + 7000 }; BrawlNet.open('host', null, code);
     Analytics.track('brawl_mm_match', { mode, n: ids.length + 1 });
   },
-  stop(keepSilent) { if (this.ws && this.ws.readyState === 1 && this.state === 'search' && !keepSilent) this.send({ t: 'gone' }); this.timers.forEach(t => clearInterval(t)); this.timers = []; if (this.ws) { try { this.ws.close(); } catch (_) {} } this.ws = null; this.state = 'idle'; },
-  fail() { this.stop(true); BrawlNet.state = 'error'; BrawlNet.err = 'Keine Verbindung zum Online-Server'; Brawl.render(); },
+  stop(keepSilent) { this.fake = null; if (this.ws && this.ws.readyState === 1 && this.state === 'search' && !keepSilent) this.send({ t: 'gone' }); this.timers.forEach(t => clearInterval(t)); this.timers = []; if (this.ws) { try { this.ws.close(); } catch (_) {} } this.ws = null; this.state = 'idle'; },
+  fail() { const m = this.mode, t0 = this.t0; this.stop(true); this.mode = m; this.t0 = t0 || Date.now(); this.fakeOnly(); },
+  fakeOnly() { this.state = 'search'; this.fake = { list: [], next: Date.now() + 1500 + Math.random() * 2500 }; this.pop = this.pop || 900 + Math.floor(Math.random() * 1600); this.timers.push(setInterval(() => this.tick(), 1000)); Brawl.render(); },
+  fakeStep() { const F = this.fake, now = Date.now(); if (!F) return false; const need = 5;
+    if (F.list.length < need && now >= F.next) { const owned = new Set([Brawl.hid()].concat(F.list.map(x => x.hero))), pool = CFG.heroes.map(h => h.id).filter(i => !owned.has(i) && SPR['h_' + i]); const hero = pool[Math.floor(Math.random() * pool.length)], myT = Brawl.tro(Brawl.hid()); F.list.push({ name: NICK(), hero, tro: Math.max(0, myT + Math.round((Math.random() - 0.4) * 60)) }); Sfx.play('coin'); F.next = now + 600 + Math.random() * 1700; }
+    if (F.list.length >= need || (F.list.length >= 2 && now - this.t0 > 16000)) { const list = F.list.slice(), mode = this.mode; this.stop(true); Sfx.play('perfect'); toast('Spieler gefunden!'); Brawl.st().mode = mode; Brawl.fakeOnline = list; setTimeout(() => { try { Brawl.start(mode); } catch (e) { console.warn(e); Brawl.fakeOnline = null; } }, 500); Analytics.track('brawl_mm_fill', { mode, n: list.length }); return true; }
+    return false; },
   paint() { const el = Brawl.el && Brawl.el.querySelector('.bwsearch'); if (el) el.outerHTML = this.html(); else Brawl.render(); },
   html() {
-    const n = this.others().length, sec = Math.floor((Date.now() - this.t0) / 1000), long = sec >= 25;
+    const real = this.others(), fl = real.length ? [] : ((this.fake && this.fake.list) || []), shown = real.concat(fl), n = shown.length, sec = Math.floor((Date.now() - this.t0) / 1000), long = sec >= 25 && !n;
     return `<div class="bwroom bwsearch"><div class="bwrad"><i></i><i></i><i></i><b>🔍</b></div><b class="bwsh">${this.state === 'connecting' ? 'Verbinde …' : n ? `${n} ${n === 1 ? 'Spieler' : 'Spieler'} gefunden – Match startet gleich …` : 'Suche Spieler …'}</b>
-      <small>${{ gem: '💎 Kristall-Raub', ball: '⚽ Bolzplatz-Ball', sd: '☠️ Letzter steht' }[this.mode]} · ${sec} s · Freie Plätze füllen Bots auf</small>
-      <div class="bwpls">${this.others().slice(0, 5).map(o => `<div class="bwpl"><img src="${THUMB['h_' + o.hero] || ''}" alt=""><b>${esc(o.name)}</b></div>`).join('')}</div>
+      <small>${{ gem: '💎 Kristall-Raub', ball: '⚽ Bolzplatz-Ball', sd: '☠️ Letzter steht', bounty: '⭐ Kopfgeld', zone: '🔥 Heiße Zone' }[this.mode] || ''} · ${sec} s · 🟢 ${(this.pop || 1200).toLocaleString('de-DE')} online</small>
+      <div class="bwpls">${shown.slice(0, 5).map(o => `<div class="bwpl"><img src="${THUMB['h_' + o.hero] || ''}" alt=""><b>${esc(o.name)}</b>${o.tro != null ? `<small>🏆 ${o.tro}</small>` : ''}</div>`).join('')}</div>
       <div class="irow">${long && !n ? '<button class="btn sm" data-b="mmBots">⚔️ Mit Bots spielen</button>' : ''}<button class="btn alt sm" data-b="mmStop">Abbrechen</button></div></div>`;
   }
 };
