@@ -511,6 +511,58 @@ h4{margin:12px 0 6px;font-size:15px}
 #bar .bn button.on{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;box-shadow:0 0 0 2px #ffd35c,0 0 14px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
 #bar .bn button .dot{box-shadow:0 0 0 2px #1a0a30}
 .dntag{position:absolute;right:max(12px,env(safe-area-inset-right));top:60px;z-index:4;pointer-events:none;font:800 11px Fredoka,system-ui;color:#fff;background:rgba(14,6,34,.6);padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+/* ===== Kiosk-Shop: Nacht-Markt-Look ===== */
+#sheet.kio{background:linear-gradient(165deg,#2a1d52 0%,#1a1236 55%,#120c26 100%);border-color:#120a24;box-shadow:0 0 0 2px #ffd35c55,0 8px 30px rgba(0,0,0,.55),0 5px 0 #120a24;color:#fff4e0}
+#sheet.kio::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;background:radial-gradient(120% 60% at 50% 115%,rgba(255,170,60,.16),transparent 60%),radial-gradient(60% 40% at 90% 0%,rgba(255,90,170,.14),transparent 70%)}
+#sheet.kio .shh{position:relative;background:repeating-linear-gradient(90deg,#e23b3b 0 26px,#fff1dc 26px 52px);border-radius:15px 15px 0 0;padding:5px 8px 10px 10px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+#sheet.kio .shh::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 13px 0,#e23b3b 10px,transparent 10.5px) 0 0/52px 10px repeat-x,radial-gradient(circle at 39px 0,#fff1dc 10px,transparent 10.5px) 0 0/52px 10px repeat-x;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));z-index:2}
+#sheet.kio .shh h2{background:#1a1030;border:3px solid #120a24;border-radius:14px;padding:3px 12px 3px 4px;flex:0 1 auto;margin-right:auto;box-shadow:0 3px 0 #120a24,inset 0 0 18px rgba(255,60,170,.25)}
+#sheet.kio .shh h2 i{background:linear-gradient(#ffe27a,#ffb347);border-color:#120a24}
+#sheet.kio .neon{font:900 19px/1 Fredoka,system-ui;letter-spacing:3px;color:#ffe9f6;text-shadow:0 0 4px #fff,0 0 10px #ff4fb0,0 0 20px #ff4fb0,0 0 34px #ff2a8a;animation:kneon 4.2s infinite}
+#sheet.kio .kopen{font:800 9px/1 Fredoka,system-ui;font-style:normal;letter-spacing:1.5px;color:#7dffb2;border:2px solid #7dffb2;border-radius:6px;padding:3px 5px;margin-left:8px;text-shadow:0 0 6px #33ff99;box-shadow:0 0 8px rgba(51,255,153,.45),inset 0 0 6px rgba(51,255,153,.3);animation:kopen 2.4s infinite}
+@keyframes kneon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35;text-shadow:none}}
+@keyframes kopen{50%{box-shadow:0 0 14px rgba(51,255,153,.8),inset 0 0 8px rgba(51,255,153,.5)}}
+#sheet.kio .x{background:#1a1030;color:#fff;border:3px solid #120a24;box-shadow:0 3px 0 #120a24}
+#sheet.kio .tabs{position:relative;padding-top:12px;padding-bottom:6px;gap:5px}#sheet.kio .tabs button{min-height:34px}
+#sheet.kio .tabs button{background:rgba(255,255,255,.07);color:#e9dcff;border:2px solid rgba(255,255,255,.12);border-radius:12px;font-weight:700;transition:transform .15s,background .2s}
+#sheet.kio .tabs button.on{background:linear-gradient(#ffe27a,#ffb347);color:#3a2200;border-color:#120a24;box-shadow:0 3px 0 #120a24,0 0 16px rgba(255,190,80,.55);transform:translateY(-1px)}
+#sheet.kio .kstat{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}#sheet.kio .kstat::-webkit-scrollbar{display:none}
+#sheet.kio .kstat span{flex:none;white-space:nowrap;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 9px;color:#fff3d6}
+#sheet.kio .kstat span.hot{background:linear-gradient(90deg,rgba(255,120,60,.35),rgba(255,60,140,.35));border-color:#ff9a6a;animation:khot 1.6s infinite}
+@keyframes khot{50%{box-shadow:0 0 10px rgba(255,120,80,.7)}}
+#sheet.kio .note,#sheet.kio .row small,#sheet.kio small.note{color:rgba(255,240,220,.72)}
+#sheet.kio h4{color:#ffd35c;text-transform:uppercase;letter-spacing:1.2px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+#sheet.kio h4::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#ffd35c88,transparent)}
+#sheet.kio .row{position:relative;background:linear-gradient(120deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.13);border-radius:14px;color:#fff;overflow:hidden;animation:krow .35s backwards}
+#sheet.kio .shb>.row:nth-child(2){animation-delay:.03s}#sheet.kio .shb>.row:nth-child(3){animation-delay:.06s}#sheet.kio .shb>.row:nth-child(4){animation-delay:.09s}#sheet.kio .shb>.row:nth-child(5){animation-delay:.12s}#sheet.kio .shb>.row:nth-child(6){animation-delay:.15s}#sheet.kio .shb>.row:nth-child(n+7){animation-delay:.18s}
+@keyframes krow{from{opacity:0;transform:translateX(18px)}}
+#sheet.kio .row .ic{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);border-radius:12px}
+#sheet.kio .row.rr-rare{border-color:#5aa8ff88;box-shadow:inset 4px 0 0 #5aa8ff,0 0 12px rgba(90,168,255,.18)}
+#sheet.kio .row.rr-epic{border-color:#c77dff;box-shadow:inset 4px 0 0 #c77dff,0 0 16px rgba(199,125,255,.35)}
+#sheet.kio .row.rr-epic::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:kshine 3.2s infinite;pointer-events:none}
+@keyframes kshine{60%,100%{left:130%}}
+#sheet.kio .r-common{color:#d7dce6!important}#sheet.kio .r-rare{color:#8cc4ff!important}#sheet.kio .r-epic{color:#dcaaff!important}
+#sheet.kio .row .pr b{display:inline-block;font-weight:800;color:#ffe08a;background:rgba(0,0,0,.25);border-radius:8px;padding:1px 6px}
+#sheet.kio .tu{color:#6dff9c}#sheet.kio .td{color:#ff7a8a}#sheet.kio .tf{color:#cbbbe6}
+#sheet.kio .row.empty{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,rgba(255,255,255,.07) 10px 20px);border:2px dashed rgba(255,211,92,.45);color:#ffd35c;font-weight:700}
+#sheet.kio .row.empty::before{content:"✨ "}
+#sheet.kio .btn{background:linear-gradient(#ff6a6a,#d9343f);border-color:#120a24;box-shadow:0 3px 0 #120a24,inset 0 2px 0 rgba(255,255,255,.35)}
+#sheet.kio .btn.alt{background:linear-gradient(#5a4a92,#3b2d6e);color:#fff}
+#sheet.kio .btn.gold{background:linear-gradient(#ffe27a,#ffb347);color:#3a2200}
+#sheet.kio .btn:disabled{filter:grayscale(.7) brightness(.75)}
+#sheet.kio .btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #120a24}
+#sheet.kio .cust{background:linear-gradient(120deg,rgba(255,200,90,.22),rgba(255,140,60,.1));border:2px solid #ffc35c;border-radius:16px;color:#fff;box-shadow:0 0 14px rgba(255,190,80,.2);position:relative}
+#sheet.kio .cust::before{content:"💬";position:absolute;right:8px;top:-9px;font-size:16px;animation:kbob 1.6s ease-in-out infinite}
+@keyframes kbob{50%{transform:translateY(-3px)}}
+#sheet.kio .cust.vip{background:linear-gradient(120deg,rgba(255,215,90,.35),rgba(200,100,255,.2));border-color:#ffe27a;box-shadow:0 0 18px rgba(255,215,90,.45)}
+#sheet.kio .cust .tb{background:rgba(0,0,0,.35)}#sheet.kio .cust .tb i{background:linear-gradient(90deg,#ff5f6d,#ffc371)}
+#sheet.kio .vipt{background:linear-gradient(#ffe27a,#ffb347);color:#3a2200}
+#sheet.kio .ahc,#sheet.kio .det{background:rgba(255,255,255,.08);border:2px solid rgba(255,211,92,.5);color:#fff}
+#sheet.kio .ahc img{background:rgba(255,255,255,.1)}
+#sheet.kio .lvl span{background:rgba(255,255,255,.12);height:10px}#sheet.kio .lvl span.on{background:linear-gradient(90deg,#ffe27a,#ff9a3c);box-shadow:0 0 8px rgba(255,190,80,.6)}
+#sheet.kio .slots2 button{background:rgba(255,255,255,.06);border-color:rgba(255,211,92,.6);color:#ffd35c}#sheet.kio .slots2 b{color:#ffd35c}
+#sheet.kio .chips button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+#sheet.kio .tx span{color:#fff}
 #cine{position:absolute;inset:0;z-index:65;background:#000;overflow:hidden;animation:cineIn .45s ease-out;transition:opacity .4s}#cine.out{opacity:0}#cine canvas{position:absolute;inset:0;width:100%;height:100%}
 #cine .cbar{position:absolute;left:0;right:0;height:14%;background:#000;z-index:2}#cine .cbar.t{top:0}#cine .cbar.b{bottom:0}
 #cine .csub{position:absolute;left:6%;right:6%;bottom:1.5%;height:11%;display:flex;align-items:center;justify-content:center;z-index:3;text-align:center;color:#fff;font:700 clamp(13px,2.6vw,20px)/1.3 Fredoka,system-ui,sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000;opacity:0;transform:translateY(8px)}#cine .csub.on{animation:csub .5s ease-out forwards}
@@ -9892,7 +9944,8 @@ const SYNTH = {
   lose: (c, o) => { [392, 330, 262].forEach((f, i) => tone(c, o, { type: 'triangle', f, dur: 0.4, vol: 0.16, at: i * 0.15 })); },
   ui: (c, o) => tone(c, o, { f: 660, dur: 0.05, vol: 0.06 }),
   upgrade: (c, o) => { [523, 784, 1046, 1568].forEach((f, i) => tone(c, o, { type: 'triangle', f, dur: 0.3, vol: 0.14, at: i * 0.06 })); },
-  storm: (c, o) => noise(c, o, { dur: 1.4, vol: 0.1, hp: 250 })
+  storm: (c, o) => noise(c, o, { dur: 1.4, vol: 0.1, hp: 250 }),
+  kaching: (c, o) => { noise(c, o, { dur: 0.05, vol: 0.25, hp: 3000 }); tone(c, o, { type: 'square', f: 1568, dur: 0.08, vol: 0.06, at: 0.04 }); [[2093, 0.3], [2637, 0.18], [3136, 0.12]].forEach(([f, v], i) => tone(c, o, { f, dur: 0.7, vol: v * 0.6, at: 0.1 + i * 0.03, attack: 0.002 })); }
 };
 const Sfx = {
   ctx: null, master: null, overrides: {},
@@ -11751,6 +11804,7 @@ function bgFor(sc) {
 }
 
 /* ---------- Schnee & Effekte ---------- */
+let kStamp = null, kSpk = [], kCust = 0;
 let flakes = [], snowBase = 0, FX = { floats: [], sparks: [], coins: [], parts: [], banner: null }, shake = 0, decoPop = null;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function bump(v) { if (!RM) shake = Math.max(shake, v); }
@@ -12637,7 +12691,7 @@ function openSheet(name, force) {
   renderSheet(true); sheet.classList.add('open'); navState();
   Analytics.track('screen_view', { screen: name });
 }
-function closeSheet(silent) { sheet.classList.remove('wide'); ui.sheet = null; ui.listItem = null; sheet.classList.remove('open'); $('#mapUI').classList.remove('on'); S && (S.mapNew = S.mapNew); navState(); }
+function closeSheet(silent) { sheet.classList.remove('wide'); sheet.classList.remove('kio'); ui.sheet = null; ui.listItem = null; sheet.classList.remove('open'); $('#mapUI').classList.remove('on'); S && (S.mapNew = S.mapNew); navState(); }
 function navState() { const sb = document.getElementById('secretBtn'); if (sb) sb.classList.toggle('on', ui.sheet === 'kiosk' && !B); bar.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === (ui.sheet || 'home'))); sheet.dataset.k = ui.sheet || ''; sheet.style.setProperty('--sc', SHEET_COL[ui.sheet] || '#e8b632'); renderHome(); }
 const SHEET_COL = { kiosk: '#3e9e7f', inv: '#7b3fb5', tour: '#4b8fd6', quest: '#ff7a3d', fight: '#d9443a' };
 function renderHome() {
@@ -12668,7 +12722,7 @@ function renderSheet(resetScroll) {
   if (!ui.sheet) return;
   if (ui.sheet === 'fight') { renderMap(); return; }
   const old = sheet.querySelector('.shb'), top = old && !resetScroll ? old.scrollTop : 0;
-  sheet.classList.toggle('wide', ui.sheet === 'inv' && ui.tab.inv === 'heroes');
+  sheet.classList.toggle('wide', ui.sheet === 'inv' && ui.tab.inv === 'heroes'); sheet.classList.toggle('kio', ui.sheet === 'kiosk');
   sheet.innerHTML = ({ fight: vFight, kiosk: vKiosk, inv: vInv, tour: vTour, quest: vQuest })[ui.sheet]();
   if (sheet.querySelector('#hstage')) HeroStage.start();
   const nb = sheet.querySelector('.shb'); if (nb) nb.scrollTop = top;
@@ -12694,14 +12748,14 @@ function vKiosk() {
       CFG.items.map(it => {
         const mk = S.market[it.id], d = mk.price - mk.prev, pct = mk.prev ? Math.round(d / mk.prev * 100) : 0, bp = buyPrice(it.id), evf = eventFactor(it.id);
         const wf = weatherFactor(it.id);
-        return `<div class="row">${ic(it.id)}<div class="t"><b>${esc(it.name)}</b><small class="r-${it.rarity}">${RAR[it.rarity]}</small><small> · Besitz ${S.inv[it.id] || 0}${evf > 1 ? ' · Event +' + Math.round((evf - 1) * 100) + ' %' : ''}${wf > 1 ? ' · <b class="tu">Sturm +' + Math.round((wf - 1) * 100) + ' %</b>' : ''}</small></div>
+        return `<div class="row rr-${it.rarity}">${ic(it.id)}<div class="t"><b>${esc(it.name)}</b><small class="r-${it.rarity}">${RAR[it.rarity]}</small><small> · Besitz ${S.inv[it.id] || 0}${evf > 1 ? ' · Event +' + Math.round((evf - 1) * 100) + ' %' : ''}${wf > 1 ? ' · <b class="tu">Sturm +' + Math.round((wf - 1) * 100) + ' %</b>' : ''}</small></div>
           <div class="pr"><b>${mk.price} ${COIN}</b><br><small class="${d > 0 ? 'tu' : d < 0 ? 'td' : 'tf'}">${d > 0 ? '▲' : d < 0 ? '▼' : '▶'} ${pct > 0 ? '+' : ''}${pct} %</small></div>
           <button class="btn alt sm" data-act="buy" data-id="${it.id}" ${S.coins < bp ? 'disabled' : ''}>Kaufen ${bp}</button></div>`;
       }).join('') + `<p class="note">Preis = Basis × Angebot × Nachfrage × Wochentag × Event. Eigene Ware im Regal erhöht das Angebot, Verkäufe sättigen die Nachfrage. Einkauf mit ${Math.round((ECO.buyMarkup - 1) * 100)} % Händleraufschlag.</p>`;
   } else if (t === 'stand') {
     const lvl = ECO.standLevels[S.stand.level], nx = ECO.standLevels[S.stand.level + 1], free = freeSlots();
     body = `<div class="lvl">${ECO.standLevels.map((x, i) => `<span class="${i <= S.stand.level ? 'on' : ''}"></span>`).join('')}</div><p class="note"><b>Stufe ${S.stand.level + 1}: ${esc(lvl.label)}</b> · ${lvl.slots} Plätze · Verkaufschance ×${String(lvl.saleBoost).replace('.', ',')} · Listing-Gebühr ${Math.round(ECO.listingFeePct * 100)} % vorab, Standgebühr ${Math.round(ECO.saleFeePct * 100)} % bei Verkauf</p>` +
-      S.stand.listings.map(l => { const mk = S.market[l.item]; return `<div class="row">${ic(l.item)}<div class="t"><b>${esc(ITEMS[l.item].name)} · ${l.price} ${COIN}</b><small>Markt ${mk.price} · Verkaufschance ${Math.round(saleChance(l) * 100)} % je Runde</small></div><button class="btn alt sm" data-act="unlist" data-uid="${l.uid}">Zurück</button></div>`; }).join('') +
+      S.stand.listings.map(l => { const mk = S.market[l.item]; return `<div class="row rr-${ITEMS[l.item].rarity}">${ic(l.item)}<div class="t"><b>${esc(ITEMS[l.item].name)} · ${l.price} ${COIN}</b><small>Markt ${mk.price} · Verkaufschance ${Math.round(saleChance(l) * 100)} % je Runde</small></div><button class="btn alt sm" data-act="unlist" data-uid="${l.uid}">Zurück</button></div>`; }).join('') +
       Array.from({ length: free }, () => '<div class="row empty">Freier Regalplatz</div>').join('');
     if (ui.listItem && S.inv[ui.listItem] > 0) {
       const id = ui.listItem, mk = S.market[id], price = Math.round(mk.price * ui.listPct / 100), fee = listFee(price), net = Math.round(price * (1 - ECO.saleFeePct)), ch = saleChance({ item: id, price });
@@ -12720,7 +12774,8 @@ function vKiosk() {
     body = vBundle() + `<h4>Rezepte</h4><p class="note">Zutaten + Gebühr ergeben wertvollere Ware. Die Gebühr ist ein Münz-Abfluss gegen Inflation.</p>` +
       CFG.recipes.map(rc => `<div class="row">${ic(rc.out)}<div class="t"><b>${esc(ITEMS[rc.out].name)}</b><small>${rc.in.map(x => `${Math.min(S.inv[x.item] || 0, x.n)}/${x.n} ${esc(ITEMS[x.item].name)}`).join(' · ')} · ${rc.fee} Münzen · Markt ${S.market[rc.out].price}</small></div><button class="btn sm" data-act="craft" data-id="${rc.id}" ${canCraft(rc) ? '' : 'disabled'}>Herstellen</button></div>`).join('');
   }
-  return head('Kiosk') + tabs([['market', 'Markt'], ['stand', 'Stand'], ['craft', 'Werkbank'], ['trade', 'Tausch']], t) + `<div class="shb">${t === 'market' || t === 'stand' ? vCust() : ''}${body}</div>`;
+  const nL = S.stand.listings.length, nS = ECO.standLevels[S.stand.level].slots, kst = `<div class="kstat"><span>🏷️ ${nL}/${nS} im Regal</span><span class="${S.cust.length ? 'hot' : ''}">🧍 ${S.cust.length} ${S.cust.length === 1 ? 'Kunde' : 'Kunden'}</span>${ev ? `<span class="hot">🔥 ${esc(ev.name)}</span>` : ''}<span>⭐ Stand Stufe ${S.stand.level + 1}</span></div>`;
+  return `<div class="shh"><h2><i>🏪</i><span class="neon">KIOSK</span><em class="kopen">GEÖFFNET</em></h2><button class="x" data-act="close" aria-label="Schließen">×</button></div>` + tabs([['market', '🛒 Markt'], ['stand', '🏷️ Stand'], ['craft', '🔨 Werkbank'], ['trade', '🔄 Tausch']], t) + `<div class="shb">${kst}${t === 'market' || t === 'stand' ? vCust() : ''}${body}</div>`;
 }
 function vTrade() {
   const offers = tradeOffers();
@@ -13132,6 +13187,36 @@ function drawKioskLayers() {
     cx.save(); cx.translate(a.x, a.y); cx.scale(sc, sc); cx.translate(-a.x, -a.y); cx.globalAlpha = Math.min(1, k * 2); drawKioskDeco(decoPop.lvl); cx.restore();
   }
 }
+
+function kioskVisW() { return ui.sheet ? W - Math.min(430, W * 0.56) - 8 : W; }
+function drawKioskShow(dt) {
+  const vw = kioskVisW(), cxk = vw * 0.6, cyk = H * 0.5;
+  cx.save(); cx.globalCompositeOperation = 'lighter';
+  const pul = 0.75 + 0.25 * Math.sin(clock * 1.7), gl = cx.createRadialGradient(cxk, cyk, 10, cxk, cyk, Math.max(vw, H) * 0.6);
+  gl.addColorStop(0, `rgba(255,190,90,${0.16 * pul})`); gl.addColorStop(0.6, 'rgba(255,120,60,0.04)'); gl.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = gl; cx.fillRect(0, 0, vw, H);
+  if (!RM) { if (kSpk.length < 22 && Math.random() < dt * 9) kSpk.push({ x: vw * (0.15 + Math.random() * 0.8), y: H * (0.55 + Math.random() * 0.35), v: 14 + Math.random() * 26, ph: Math.random() * 6, life: 0, max: 2.5 + Math.random() * 2, r: 1.2 + Math.random() * 2.2, c: Math.random() < 0.7 ? '255,214,120' : '255,140,200' });
+    kSpk = kSpk.filter(p => (p.life += dt) < p.max); kSpk.forEach(p => { p.y -= p.v * dt; const x = p.x + Math.sin(clock * 1.5 + p.ph) * 8, a = Math.sin(p.life / p.max * Math.PI); const g2 = cx.createRadialGradient(x, p.y, 0, x, p.y, p.r * 4); g2.addColorStop(0, `rgba(${p.c},${0.9 * a})`); g2.addColorStop(1, `rgba(${p.c},0)`); cx.fillStyle = g2; cx.fillRect(x - p.r * 4, p.y - p.r * 4, p.r * 8, p.r * 8); }); }
+  cx.restore();
+  if (S.cust.length > kCust && !RM) { Sfx.play('bell'); addFloat(vw * 0.55, H * 0.3, '🧍 Neuer Kunde!', '#ffe08a', 22); }
+  kCust = S.cust.length;
+}
+function drawKStamp() { const vw = kioskVisW();
+  if (kStamp) { const k = clock - kStamp.t0; if (k > 1.8) kStamp = null; else {
+    const sc = k < 0.22 ? 2.6 - 1.6 * (k / 0.22) : 1 + Math.max(0, 0.06 * Math.sin((k - 0.22) * 18) * Math.exp(-(k - 0.22) * 6)), a = k > 1.4 ? 1 - (k - 1.4) / 0.4 : Math.min(1, k * 8);
+    cx.save(); cx.globalAlpha = a; cx.translate(kStamp.x, kStamp.y); cx.rotate(-0.18); cx.scale(sc, sc);
+    const fs = Math.round(Math.min(34, vw * 0.085)); cx.font = `900 ${fs}px Fredoka, system-ui`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    const tw = cx.measureText('VERKAUFT!').width + fs * 0.7, th = fs * 1.35;
+    cx.fillStyle = 'rgba(255,240,220,.92)'; cx.strokeStyle = '#d9343f'; cx.lineWidth = fs * 0.12; cx.beginPath(); cx.roundRect ? cx.roundRect(-tw / 2, -th / 2, tw, th, fs * 0.22) : cx.rect(-tw / 2, -th / 2, tw, th); cx.fill(); cx.stroke();
+    cx.lineWidth = fs * 0.04; cx.beginPath(); cx.roundRect ? cx.roundRect(-tw / 2 + fs * 0.14, -th / 2 + fs * 0.14, tw - fs * 0.28, th - fs * 0.28, fs * 0.15) : 0; cx.stroke();
+    cx.fillStyle = '#d9343f'; cx.fillText('VERKAUFT!', 0, -fs * 0.02);
+    cx.font = `800 ${Math.round(fs * 0.5)}px Fredoka, system-ui`; cx.fillStyle = '#3a2200'; cx.lineWidth = 4; cx.strokeStyle = '#ffd35c'; cx.strokeText(kStamp.txt, 0, th * 0.78); cx.fillText(kStamp.txt, 0, th * 0.78);
+    cx.restore(); } }
+}
+function kioskSale(net, name) {
+  const vw = kioskVisW(); kStamp = { t0: clock, x: Math.max(vw * 0.55, Math.min(vw - 20, 150)), y: H * 0.4, txt: '+' + net + ' · ' + name };
+  Sfx.play('kaching'); Haptics.buzz('coin'); bump(5);
+  burst(vw * 0.55, H * 0.42, 'confetti', 40, { cols: ['#ffd35c', '#ff6a8a', '#7cf0c8', '#fff'] });
+}
 const idleAnim = mkAnim();
 function draw() {
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -13142,7 +13227,7 @@ function draw() {
   if (B) drawBattle();
   else {
     const s = spriteSize(), gy = groundY(sc);
-    if (sc === 'kiosk') { drawKioskLayers(); drawShelves(); drawFighter(viewFor('hero'), Math.max(s * 0.45, W * CFG.layout.kioskHeroX), gy, s, 1, idleAnim); }
+    if (sc === 'kiosk') { drawKioskLayers(); drawShelves(); drawKioskShow(1 / 60); drawFighter(viewFor('hero'), Math.max(s * 0.45, W * CFG.layout.kioskHeroX), gy, s, 1, idleAnim); drawKStamp(); }
     else if (sc === 'map') drawMapOverlay();
     else { const vis = ui.sheet ? W - Math.min(430, W * 0.56) - 8 : W; drawFighter(viewFor('hero'), vis * (ui.sheet ? 0.45 : CFG.layout.heroX), gy, s, 1, idleAnim); }
   }
@@ -13199,7 +13284,7 @@ function update(dt) {
     document.querySelectorAll('[data-until]').forEach(el => { el.style.width = clamp((+el.dataset.until - now) / (+el.dataset.until - +el.dataset.from) * 100, 0, 100) + '%'; });
     document.querySelectorAll('[data-left]').forEach(el => { el.textContent = 'noch ' + Math.max(0, Math.ceil((+el.dataset.left - now) / 1000)) + ' s'; });
     const r = runTicks(3);
-    if (r.n) { r.sold.forEach(l => { toast('Verkauft: ' + ITEMS[l.item].name + ' +' + l.net); if (scene() === 'kiosk') { const sl = CFG.layout.kioskSlots[0], m = mapN('kiosk', sl.x, sl.y); addFloat(m.x, m.y - 40, '+' + l.net, '#ffe08a', 24); flyCoins(m.x, m.y - 40, l.net); } else flyCoins(W * 0.3, H * 0.5, l.net); }); refresh(); }
+    if (r.n) { r.sold.forEach(l => { toast('Verkauft: ' + ITEMS[l.item].name + ' +' + l.net); if (scene() === 'kiosk') { const sl = CFG.layout.kioskSlots[0], m = mapN('kiosk', sl.x, sl.y); addFloat(m.x, m.y - 40, '+' + l.net, '#ffe08a', 24); flyCoins(m.x, m.y - 40, l.net); kioskSale(l.net, ITEMS[l.item].name); } else flyCoins(W * 0.3, H * 0.5, l.net); }); refresh(); }
     const cd = $('#tickcd'); if (cd) cd.textContent = Math.max(0, Math.ceil((S.lastTick + ECO.tickSeconds * 1000 - Date.now()) / 1000)) + ' s';
   }
 }
@@ -13751,6 +13836,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 55, d: '23.12.2026', t: '🏪 Kiosk im Nachtmarkt-Look', i: ['Neues Design: Markise mit Zackenkante, leuchtendes Neon-Schild und Glas-Karten', 'Seltene und epische Ware leuchtet, Kunden-Karten mit Sprechblase', 'Jeder Verkauf: VERKAUFT!-Stempel, Konfetti und Kassen-Klingeln', 'Warmes Licht und Funkeln am Stand, Glocke bei neuen Kunden'] },
   { v: 54, d: '23.12.2026', t: '🛡️ Splitterschlacht: Splitter-Schild', i: ['Türme und Kristall nehmen von außerhalb ihres Kreises nur noch 20 % Schaden – rein in die Reichweite!', 'Turm-Reichweite 400 (vorher 320), Kristall 360 (vorher 280)'] },
   { v: 53, d: '23.12.2026', t: '🌗 Tag & Nacht + lebendige Startseite', i: ['Die Stadt folgt der echten Uhrzeit: Morgenrot, Tag, Abenddämmerung und Sternennacht', 'Die Startseite zeigt immer den Ort deines aktuellen Story-Kapitels', 'Neue Navigation in dunkler Glas-Optik'] },
   { v: 52, d: '23.12.2026', t: '✨ Neuer Look für die Startseite', i: ['Glänzendes Logo, Scheinwerfer und Lichtstrahlen für deinen Helden', 'Glas-Kacheln mit Glanz-Animationen', '🐜 Splitterschlacht: Ameisen-Soldaten mit Umhang'] },
