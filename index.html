@@ -428,7 +428,8 @@ h4{margin:12px 0 6px;font-size:15px}
 #app{overflow:clip}
 #modal{position:absolute;inset:0;z-index:6;background:rgba(31,42,77,.55);display:none;place-items:center;padding:12px}
 #modal.on{display:grid}
-.feed{text-align:left;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 4px;padding-right:4px}.feed .fu{background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 10px}.feed .fu.new{border-color:var(--gold);background:#fff9e6}.feed .fh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.feed .fh small{color:var(--ink2);font-size:11px;white-space:nowrap}.feed ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.35}
+.fx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#ff5a6a;color:#fff;font:800 16px Fredoka,system-ui;z-index:2}.mbox.fbox{position:relative}
+.feed{text-align:left;display:flex;flex-direction:column;gap:8px;max-height:min(52vh,46vmin);overflow:auto;margin:6px 0 4px;padding-right:4px}.feed .fu{background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 10px}.feed .fu.new{border-color:var(--gold);background:#fff9e6}.feed .fh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.feed .fh small{color:var(--ink2);font-size:11px;white-space:nowrap}.feed ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.35}
 .mbox{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:14px 18px;max-width:580px;width:100%;max-height:100%;overflow:auto;text-align:center;animation:pop .25s ease}
 .mbox h3{margin:0 0 4px;font-size:30px;line-height:1.05}
 .mbox p{margin:4px 0}
@@ -13700,7 +13701,8 @@ const Feed = window.KioskBattler.Feed = {
   latest() { return UPDATES[0].v; },
   unseen() { return (S.feedSeen || 0) < this.latest(); },
   open() { S.feedSeen = this.latest(); Save.queue();
-    showModal(`<h3>📰 Neuigkeiten</h3><div class="feed">${UPDATES.map((u, k) => `<div class="fu${k === 0 ? ' new' : ''}"><div class="fh"><b>${esc(u.t)}</b><small>${esc(u.d)}${k === 0 ? ' · NEU' : ''}</small></div><ul>${u.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`, [{ label: 'Los geht\u2019s!', cls: 'gold', fn: () => { closeModal(); if (typeof refresh === 'function') refresh(); } }]); Analytics.track('feed_open', { v: this.latest() }); },
+    showModal(`<button class="fx" type="button" aria-label="Schließen" onclick="KioskBattler.Feed.close()">✕</button><h3>📰 Neuigkeiten</h3><div class="feed">${UPDATES.map((u, k) => `<div class="fu${k === 0 ? ' new' : ''}"><div class="fh"><b>${esc(u.t)}</b><small>${esc(u.d)}${k === 0 ? ' · NEU' : ''}</small></div><ul>${u.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`, [{ label: 'Los geht\u2019s!', cls: 'gold', fn: () => this.close() }]); const bx = modal.querySelector('.mbox'); if (bx) bx.classList.add('fbox'); this.isOpen = true; modal.addEventListener('click', this.bg = e => { if (e.target === modal) this.close(); }); Analytics.track('feed_open', { v: this.latest() }); },
+  close() { if (this.bg) modal.removeEventListener('click', this.bg); this.bg = null; this.isOpen = false; closeModal(); if (typeof refresh === 'function') refresh(); },
   auto() { if (typeof Tut !== 'undefined' && Tut.active()) { S.feedSeen = this.latest(); return; } if (!this.unseen() || document.querySelector('#modal.on, .modal.on') || (typeof modal !== 'undefined' && modal.classList.contains('on'))) return; this.open(); }
 };
 const Intro = window.KioskBattler.Intro = {
