@@ -13008,6 +13008,7 @@ function settingsModal() {
     [{ label: S.settings.snow ? 'Schnee aus' : 'Schnee an', cls: 'alt', fn: () => { toggleSnow(); settingsModal(); } },
      { label: S.settings.vibe ? 'Vibration aus' : 'Vibration an', cls: 'alt', fn: () => { S.settings.vibe = !S.settings.vibe; if (S.settings.vibe) Haptics.buzz('perfect'); refresh(); settingsModal(); } },
      { label: 'Tutorial wiederholen', cls: 'alt', fn: () => Tut.start(true) },
+     { label: '🎬 Prolog-Film ansehen', cls: 'alt', fn: () => { closeModal(); Prolog.play(); } },
      ...(App.canInstall() ? [{ label: 'Als App installieren', cls: 'gold', fn: () => App.install() }] : []),
      ...(stormOn() || B ? [] : [{ label: WX.name + ' auslösen (Demo)', cls: 'alt', fn: () => { closeModal(); startStorm(); } }]),
      { label: 'Spielstand zurücksetzen', cls: 'alt', fn: () => showModal('<h3 style="font-size:24px">Wirklich zurücksetzen?</h3><p>Münzen, Inventar und Fortschritt gehen verloren.</p>', [{ label: 'Abbrechen', cls: 'alt', fn: closeModal }, { label: 'Zurücksetzen', fn: () => { Promise.resolve(Save.adapter.clear && Save.adapter.clear()); S = newState(); buildHero(); bgCache = {}; closeModal(); closeSheet(); refresh(); toast('Neuer Spielstand'); Tut.start(); } }]) },
@@ -13892,6 +13893,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 57, d: '23.12.2026', t: '🎬 Prolog-Film für neue Spieler', i: ['Wer zum ersten Mal spielt, startet nach der Namenseingabe mit einem 10-Szenen-Film', 'Der Film zeigt die Story, Kämpfe, Stadtkarte, Kiosk, Helden, Krawall und Splitterschlacht – mit deinem Namen', 'Danach führt Bello wie gewohnt durchs Tutorial', 'Alle können den Film in den Einstellungen unter „🎬 Prolog-Film ansehen“ anschauen'] },
   { v: 56, d: '23.12.2026', t: '🏗️ Opa Kurts Kiosk neu gebaut', i: ['Der Stand wurde komplett neu gezeichnet: Holzpaneele mit Maserung, Steinsockel, Pfosten mit Glanzkanten, dicke Theke', 'Beleuchtetes Schaufenster mit LED-Regalen, Tapete und Deko-Gläsern', 'Eiszapfen an der Markise, Zeitungsständer, Kisten und warmer Lichtschein im Schnee', 'Der Kiosk ist jetzt immer ganz zu sehen, auch wenn das Menü offen ist'] },
   { v: 55, d: '23.12.2026', t: '🏪 Kiosk im Nachtmarkt-Look', i: ['Neues Design: Markise mit Zackenkante, leuchtendes Neon-Schild und Glas-Karten', 'Seltene und epische Ware leuchtet, Kunden-Karten mit Sprechblase', 'Jeder Verkauf: VERKAUFT!-Stempel, Konfetti und Kassen-Klingeln', 'Warmes Licht und Funkeln am Stand, Glocke bei neuen Kunden'] },
   { v: 54, d: '23.12.2026', t: '🛡️ Splitterschlacht: Splitter-Schild', i: ['Türme und Kristall nehmen von außerhalb ihres Kreises nur noch 20 % Schaden – rein in die Reichweite!', 'Turm-Reichweite 400 (vorher 320), Kristall 360 (vorher 280)'] },
@@ -13916,6 +13918,31 @@ const Feed = window.KioskBattler.Feed = {
     showModal(`<button class="fx" type="button" aria-label="Schließen" onclick="KioskBattler.Feed.close()">✕</button><h3>📰 Neuigkeiten</h3><div class="feed">${UPDATES.map((u, k) => `<div class="fu${k === 0 ? ' new' : ''}"><div class="fh"><b>${esc(u.t)}</b><small>${esc(u.d)}${k === 0 ? ' · NEU' : ''}</small></div><ul>${u.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`, [{ label: 'Los geht\u2019s!', cls: 'gold', fn: () => this.close() }]); const bx = modal.querySelector('.mbox'); if (bx) bx.classList.add('fbox'); this.isOpen = true; modal.addEventListener('click', this.bg = e => { if (e.target === modal) this.close(); }); Analytics.track('feed_open', { v: this.latest() }); },
   close() { if (this.bg) modal.removeEventListener('click', this.bg); this.bg = null; this.isOpen = false; closeModal(); if (typeof refresh === 'function') refresh(); },
   auto() { if (typeof Tut !== 'undefined' && Tut.active()) { S.feedSeen = this.latest(); return; } if (!this.unseen() || document.querySelector('#modal.on, .modal.on') || (typeof modal !== 'undefined' && modal.classList.contains('on'))) return; this.open(); }
+};
+
+/* ---------- Prolog-Film beim allerersten Start ---------- */
+const Prolog = window.KioskBattler.Prolog = {
+  want() { return S && !S.prologSeen && !(S.tutorial && S.tutorial.done) && !Object.keys(S.story.seen || {}).length; },
+  shots() {
+    const n = onlineName(), V = ['rat', 'bat', 'drache', 'fox', 'weasel'].filter(r => RIVALS[r] && SPR[r]), H2 = ['fuchsia', 'tigo', 'leo', 'zara', 'gigi', 'karla'].filter(id => HEROES[id] && SPR['h_' + id] && id !== S.activeHero);
+    const v = i => V[i % Math.max(1, V.length)] || 'nocturn';
+    return [
+      { d: 3.6, bg: 'space', z: [1.0, 1.2], fx: ['stars', 'heart', 'rays'], big: 'TALE OF ANIMA', sub: 'Eine Stadt. Ein Herz. Und ein neuer Held …' },
+      { d: 3.2, bg: 'space', z: [1.2, 1.0], fx: ['stars', 'shatter', 'flash', 'shake'], a: [{ k: 'nocturn', x: 0.5, y: 0.84, s: 0.6, in: 'drop', m: 'float' }], big: 'ZERSCHMETTERT!', sub: 'Graf Nocturn zerschlägt das Anima-Herz in zehn Splitter.' },
+      { d: 3.4, bg: 'kiosk', z: [1.25, 1.0], fx: ['fall', 'rays'], a: [{ k: 'kurt', x: 0.3, y: 0.9, s: 0.48, in: 'left' }, { k: 'hero', x: 0.66, y: 0.9, s: 0.56, f: 1, glow: '#ffd35c', in: 'rise', m: 'bob' }], big: n.toUpperCase(), sub: `${n}, ein Splitter hat dich gewählt. Die Stadt braucht dich!` },
+      { d: 3.4, bg: 'markt', z: [1.0, 1.2], fx: ['dark', 'impact', 'speed'], a: [{ k: 'hero', x: 0.28, y: 0.9, s: 0.5, in: 'left', m: 'bob' }, { k: v(0), x: 0.74, y: 0.88, s: 0.54, f: 1, in: 'right', m: 'shake' }], big: '⚔️ KÄMPFE', sub: 'Tippe Angriff, blocke im richtigen Moment, zünde deine Superkraft!' },
+      { d: 3.2, bg: 'sternwarte', z: [1.15, 1.0], fx: ['stars', 'map', 'orbit'], big: '🗺️ BEFREIE DIE STADT', sub: '10 Kapitel, 45 Orte – hol jeden Splitter zurück.' },
+      { d: 3.2, bg: 'kiosk', z: [1.0, 1.15], fx: ['fireworks'], a: [{ k: 'hero', x: 0.62, y: 0.9, s: 0.5, m: 'bob' }], big: '🏪 HANDLE', sub: 'Verkauf deine Beute in Opa Kurts Kiosk und werde steinreich.' },
+      { d: 3.6, bg: 'herzkammer', z: [1.2, 1.0], fx: ['rays', 'embers'], team: 1, big: '🦸 SAMMLE HELDEN', sub: '35 Helden mit Superkräften wollen in dein Team.' },
+      { d: 3.4, bg: 'markt', z: [1.0, 1.25], fx: ['split', 'speed', 'impact'], a: [{ k: 'hero', x: 0.2, y: 0.9, s: 0.44, in: 'left', m: 'bob' }, { k: H2[0] || 'bello', x: 0.34, y: 0.92, s: 0.4, in: 'left', m: 'bob', dl: 0.15 }, { k: v(1), x: 0.66, y: 0.9, s: 0.44, f: 1, in: 'right', m: 'bob' }, { k: v(2), x: 0.8, y: 0.92, s: 0.4, f: 1, in: 'right', m: 'bob', dl: 0.15 }], big: '💥 KRAWALL & SPLITTERSCHLACHT', sub: 'Tritt im Versus gegen Spieler aus der ganzen Liga an – 3 gegen 3!' },
+      { d: 3.2, bg: 'kiosk', z: [1.0, 1.3], fx: ['alarm', 'dark'], big: '🔴 NICHT DRÜCKEN!', sub: 'Und unter dem Kiosk wartet ein Geheimnis … aber das findest du selbst heraus.' },
+      { d: 3.8, bg: 'space', z: [1.0, 1.1], fx: ['stars', 'fireworks', 'rays'], team: 1, big: 'LOS GEHT’S!', sub: `Bello zeigt dir jetzt in zwei Minuten alles. Viel Glück, ${n}!` }
+    ];
+  },
+  play(done) {
+    S.prologSeen = Date.now(); Save.queue(); Analytics.track('prolog_start', {});
+    try { CINE.prolog = this.shots(); Cine.run('prolog', () => { Analytics.track('prolog_done', {}); done && done(); }); } catch (e) { console.warn('prolog', e); done && done(); }
+  }
 };
 const Intro = window.KioskBattler.Intro = {
   t: 0, raf: 0, last: 0, el: null, cv: null, parts: [], stars: [], fired: {}, uiShown: false, LOGO: 7.2,
@@ -13964,7 +13991,8 @@ const Intro = window.KioskBattler.Intro = {
     Sfx.unlock(); Sfx.play('upgrade'); Save.queue(); Analytics.track('intro_done', { t: +this.t.toFixed(1) });
     const el = this.el; el.classList.add('out'); setTimeout(() => { cancelAnimationFrame(this.raf); el.remove(); }, 650); this.el = null;
     if (typeof refresh === 'function') try { refresh(); } catch (_) {}
-    setTimeout(() => { try { Story.offerNew(); } catch (e) { console.warn(e); } setTimeout(() => { try { Feed.auto(); } catch (e) { console.warn(e); } }, 300); }, 900);
+    const after = () => { try { Story.offerNew(); } catch (e) { console.warn(e); } setTimeout(() => { try { Feed.auto(); } catch (e) { console.warn(e); } }, 300); };
+    if (Prolog.want()) setTimeout(() => Prolog.play(after), 650); else setTimeout(after, 900);
   },
   hero(g, id, x, y, s, flip, bob) {
     const img = heroBake(id); g.save(); g.translate(x, y + (bob || 0)); if (flip) g.scale(-1, 1);
