@@ -16937,6 +16937,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 72, d: '24.12.', t: 'Größere Helden in Krawall', i: ['Die Superhelden sind in allen Krawall-Modi und in der Splitterschlacht jetzt deutlich größer und besser zu erkennen'] },
   { v: 71, d: '24.12.', t: '🦸 Echte Superhelden!', i: ['Alle 35 Helden neu gezeichnet: aufrecht wie echte Superhelden, mit Heldenpose', 'Jeder hat einen eigenen Anzug mit Emblem, Gürtel, Schulterpolster, Handschuhe, Stiefel und zweifarbigen Umhang', 'Tierköpfe mit Fell, Glanz und entschlossenem Blick – plus Signature-Looks wie Kronen, Visiere und Flammen'] },
   { v: 70, d: '24.12.', t: '🔥 Helden mit eigener Identität', i: ['Alle 35 Helden haben jetzt einen eigenen Signature-Look: Flammen-Iro, Punk-Frisuren, Kronen, Champion-Gürtel, Visiere, Hüte, Goldketten und mehr', 'Jeder Held hat seinen eigenen Spruch – zu sehen in der Krawall-Lobby', 'Schurken tragen jetzt dunkle Umhänge und böse Blicke'] },
   { v: 69, d: '24.12.', t: '🍭 Neue Welten, klügere Gegner, Wochenliga', i: ['20 neue Themen-Karten in allen Modi: Candy Land, Spukschloss, Raumstation Nova, Dschungeltempel, Sonnenstrand, Spielzeugland', 'Gegner mit eigener Spielweise: Draufgänger, Vorsichtige, Teamplayer und Flankierer – sie helfen Teamkollegen, lauern in Büschen und ziehen sich zusammen zurück', 'Wuchtigere Treffer mit Funkenstreifen und Sternen, Fußspuren, Brandflecken bei Explosionen und Tempo-Linien', 'NEU: Wochenliga – 30 Spieler, die Top 5 steigen auf, mit Belohnungen bis zur Champions-Liga', 'Spielerprofile in der Rangliste antippen'] },
@@ -18652,7 +18653,7 @@ const Brawl = {
     if (this.over) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, w, h); }
   },
   drawF(g, f) {
-    const s = 110, me = this.me, t = this.t, moving = f.mv > 0;
+    const s = f.hero && SH_SPEC[f.id] ? 150 : 110, me = this.me, t = this.t, moving = f.mv > 0;
     const hid = this.tile(f.x, f.y) === 'b' && !this.visibleTo(f, me.team);
     if (hid && f.team !== me.team) return; const ghost = this.tile(f.x, f.y) === 'b';
     const col = f.me ? '#43d17a' : f.team === me.team ? '#3f8cff' : '#ff4a4a';
