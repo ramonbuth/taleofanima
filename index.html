@@ -14600,10 +14600,20 @@ function shHead(g, x, y, H) { const h = H.h, fur = H.fur, fur2 = H.fur2 || shMix
   if (h.goggles) [[x + 4, ey, 16], [x + 36, ey + 2, 14]].forEach(([a, b, r]) => { g.beginPath(); g.arc(a, b, r, 0, 7); g.strokeStyle = h.goggles; g.lineWidth = 6; g.stroke(); g.lineWidth = 2; g.strokeStyle = SH_OL; g.beginPath(); g.arc(a, b, r + 3, 0, 7); g.stroke(); });
   if (h.band) { g.beginPath(); g.moveTo(x - rx, y - ry * 0.55); g.quadraticCurveTo(x, y - ry - 4, x + rx - 2, y - ry * 0.6); g.lineTo(x + rx - 4, y - ry * 0.35); g.quadraticCurveTo(x, y - ry * 0.75, x - rx, y - ry * 0.28); g.closePath(); g.fillStyle = shGrad(g, x - rx, y - ry, x + rx, y, h.band); g.fill(); shSt(g, 4); g.beginPath(); g.moveTo(x - rx + 2, y - ry * 0.42); g.quadraticCurveTo(x - rx - 30, y - ry * 0.6, x - rx - 46, y - ry * 0.1); g.lineTo(x - rx - 34, y - ry * 0.02); g.quadraticCurveTo(x - rx - 22, y - ry * 0.36, x - rx + 2, y - ry * 0.28); g.fill(); shSt(g, 3); }
 }
+// ---- Kampf-Posen (Street-Fighter-Stil) ----
+const SH_POSES = {
+  guard: { ba: [[198, 190], [232, 236], [284, 172]], fa: [[318, 186], [362, 224], [376, 158]], bl: [[228, 300], [188, 380], [162, 450]], fl: [[282, 302], [330, 380], [352, 450]] },
+  punch: { rot: 0.08, ba: [[198, 190], [236, 232], [290, 174]], fa: [[318, 186], [384, 182], [452, 176]], bl: [[228, 300], [182, 376], [140, 446]], fl: [[282, 302], [338, 368], [352, 448]] },
+  kick: { rot: -0.1, ba: [[198, 190], [226, 236], [276, 176]], fa: [[318, 186], [352, 226], [366, 160]], bl: [[228, 300], [222, 384], [226, 450]], fl: [[282, 302], [352, 252], [436, 214]] },
+  block: { dy: 10, ba: [[198, 190], [272, 214], [334, 150]], fa: [[318, 186], [356, 206], [318, 136]], bl: [[228, 300], [190, 380], [168, 450]], fl: [[282, 302], [326, 380], [344, 450]] },
+  hurt: { rot: -0.22, ba: [[198, 190], [150, 168], [118, 120]], fa: [[318, 186], [352, 140], [334, 92]], bl: [[228, 300], [200, 384], [176, 450]], fl: [[282, 302], [306, 386], [318, 450]] },
+  special: { rot: 0.05, ba: [[198, 190], [292, 222], [404, 212]], fa: [[318, 186], [384, 206], [424, 198]], bl: [[228, 300], [180, 378], [140, 448]], fl: [[282, 302], [338, 370], [354, 448]] },
+  jump: { dy: -40, ba: [[198, 190], [232, 236], [284, 172]], fa: [[318, 186], [362, 224], [376, 158]], bl: [[228, 300], [262, 346], [226, 384]], fl: [[282, 302], [330, 334], [306, 382]] }
+};
 // ---- Ganzer Held ----
 function drawSuperHero(g, H) { const W = H.wp, walk = W != null, P = walk ? 'walk' : (H.pose || 'fist'), swing = walk ? Math.sin(W) : 0, bob = walk ? -Math.abs(Math.cos(W)) * 7 : 0;
   const legPts = (hx, hy, base, ph) => { const a = base + 0.5 * Math.sin(ph), fwd = Math.cos(ph), bend = walk ? Math.max(0, fwd) * 0.75 + 0.1 : 0.05, kx = hx + Math.sin(a) * 86, ky = hy + Math.cos(a) * 86, b2 = a - bend, ax = kx + Math.sin(b2) * 66, ay = Math.min(450, ky + Math.cos(b2) * 66) - (walk ? Math.max(0, fwd) * 14 : 0); return [[hx, hy], [kx, ky], [ax, ay]]; };
-  const P0 = H.pose || 'fist'; suit = H.suit, suit2 = H.suit2 || shMix(suit, '#000000', 0.32), trim = H.trim || '#ffd35c', glove = H.glove || suit2, boot = H.boot || suit2, cape = H.cape, lining = H.lining || shMix(cape, '#000000', 0.45), skin = H.arms || H.fur;
+  const P0 = H.pose || 'fist', PZ = H.fpose ? SH_POSES[H.fpose] : null; if (PZ) { g.save(); g.translate(256, 480); g.rotate(PZ.rot || 0); g.translate(-256, -480 + (PZ.dy || 0) + (H.fbob || 0)); } suit = H.suit, suit2 = H.suit2 || shMix(suit, '#000000', 0.32), trim = H.trim || '#ffd35c', glove = H.glove || suit2, boot = H.boot || suit2, cape = H.cape, lining = H.lining || shMix(cape, '#000000', 0.45), skin = H.arms || H.fur;
   // Bodenschatten
   g.fillStyle = 'rgba(0,0,0,.24)'; g.beginPath(); g.ellipse(258, 482, 122, 18, 0, 0, 7); g.fill(); g.save(); if (walk) { g.translate(256, 480); g.rotate(0.07); g.translate(-256, -480 + bob); }
   // Umhang (Innenfutter + Außen)
@@ -14616,9 +14626,10 @@ function drawSuperHero(g, H) { const W = H.wp, walk = W != null, P = walk ? 'wal
   if (H.tail) { const t = H.tail; shLimb(g, t.p, t.w0 || 30, t.w1 || 14, t.c || H.fur, 1); if (t.rings) t.p.slice(1, -1).forEach(pt => { g.beginPath(); g.arc(pt[0], pt[1], (t.w0 || 30) / 2 - 2, 0, 7); g.fillStyle = t.rings; g.fill(); }); if (t.tip) shEll(g, t.p[t.p.length - 1][0], t.p[t.p.length - 1][1], (t.w1 || 14) / 2 + 5, (t.w1 || 14) / 2 + 5, t.tip, 0, 4); if (t.fan) { const e = t.p[t.p.length - 1]; for (let i = 0; i < 7; i++) { const a = -2.4 + i * 0.3; g.save(); g.translate(e[0], e[1]); g.rotate(a); g.beginPath(); g.ellipse(0, -60, 15, 60, 0, 0, 7); g.fillStyle = shGrad(g, -15, -120, 15, 0, i % 2 ? t.fan : H.fur); g.fill(); shSt(g, 3.5); g.beginPath(); g.arc(0, -100, 9, 0, 7); g.fillStyle = '#e8b632'; g.fill(); shSt(g, 2.5); g.beginPath(); g.arc(0, -100, 4, 0, 7); g.fillStyle = '#2a4a9a'; g.fill(); g.restore(); } } }
   // hinteres Bein
   const boots = (pts, back) => { const [ax, ay] = pts[2]; g.beginPath(); g.moveTo(ax - 26, ay + 4); g.quadraticCurveTo(ax, ay - 10, ax + 18, ay + 2); g.quadraticCurveTo(ax + 44, ay + 6, ax + 42, ay + 26); g.lineTo(ax - 28, ay + 28); g.closePath(); g.fillStyle = shGrad(g, ax - 28, ay - 10, ax + 44, ay + 28, boot); g.fill(); shSt(g, 5); g.fillStyle = shMix(boot, '#ffffff', 0.25); g.fillRect(ax - 22, ay - 6, 42, 8); };
-  const BL = walk ? legPts(228, 300, 0.05, W + Math.PI) : [[228, 300], [204, 384], [196, 448]]; shLimb(g, BL, 54, 38, suit2, 1); boots(BL, 1);
+  const BL = PZ ? PZ.bl : walk ? legPts(228, 300, 0.05, W + Math.PI) : [[228, 300], [204, 384], [196, 448]]; shLimb(g, BL, 54, 38, suit2, 1); boots(BL, 1);
   // hinterer Arm (Faust in der Hüfte)
-  if (walk) { const a = 0.15 + 0.55 * swing, ex = 198 + Math.sin(a) * 66, ey = 190 + Math.cos(a) * 66, hx2 = ex + Math.sin(a - 0.6) * 56, hy2 = ey + Math.cos(a - 0.6) * 56; shLimb(g, [[198, 190], [ex, ey], [hx2, hy2]], 40, 30, H.sleeves ? suit2 : skin, 1); shEll(g, hx2, hy2, 18, 16, glove); }
+  if (PZ) { shLimb(g, PZ.ba, 40, 30, H.sleeves ? suit2 : skin, 1); const e = PZ.ba[2]; shEll(g, e[0], e[1], 18, 16, glove); }
+  else if (walk) { const a = 0.15 + 0.55 * swing, ex = 198 + Math.sin(a) * 66, ey = 190 + Math.cos(a) * 66, hx2 = ex + Math.sin(a - 0.6) * 56, hy2 = ey + Math.cos(a - 0.6) * 56; shLimb(g, [[198, 190], [ex, ey], [hx2, hy2]], 40, 30, H.sleeves ? suit2 : skin, 1); shEll(g, hx2, hy2, 18, 16, glove); }
   else { shLimb(g, [[198, 190], [158, 252], [204, 292]], 40, 30, H.sleeves ? suit2 : skin, 1); shEll(g, 206, 294, 18, 16, glove); g.fillStyle = shMix(glove, '#ffffff', 0.25); g.beginPath(); g.ellipse(194, 284, 10, 6, 0.8, 0, 7); g.fill(); }
   // Rumpf (V-Form)
   const body = () => { g.beginPath(); g.moveTo(188, 176); g.quadraticCurveTo(255, 158, 324, 178); g.quadraticCurveTo(320, 245, 292, 302); g.lineTo(218, 304); g.quadraticCurveTo(194, 245, 188, 176); g.closePath(); };
@@ -14635,17 +14646,19 @@ function drawSuperHero(g, H) { const W = H.wp, walk = W != null, P = walk ? 'wal
   // Gürtel
   g.beginPath(); g.moveTo(214, 290); g.lineTo(296, 288); g.lineTo(295, 310); g.lineTo(215, 312); g.closePath(); g.fillStyle = shGrad(g, 214, 288, 296, 312, H.belt || '#3a2a20'); g.fill(); shSt(g, 4); g.beginPath(); g.roundRect ? g.roundRect(240, 290, 32, 20, 5) : g.rect(240, 290, 32, 20); g.fillStyle = shGrad(g, 240, 290, 272, 310, '#ffd35c'); g.fill(); shSt(g, 3.5); [222, 284].forEach(px => { g.fillStyle = shGrad(g, px - 7, 292, px + 7, 310, shMix(H.belt || '#3a2a20', '#ffffff', 0.15)); g.fillRect(px - 7, 293, 14, 16); g.strokeStyle = SH_OL; g.lineWidth = 2.5; g.strokeRect(px - 7, 293, 14, 16); });
   // vorderes Bein
-  if (walk) { const FL = legPts(282, 302, 0.05, W); shLimb(g, FL, 58, 40, suit2, -1); boots(FL, 0); }
+  if (PZ) { shLimb(g, PZ.fl, 58, 40, suit2, -1); boots(PZ.fl, 0); }
+  else if (walk) { const FL = legPts(282, 302, 0.05, W); shLimb(g, FL, 58, 40, suit2, -1); boots(FL, 0); }
   else { shLimb(g, [[282, 302], [312, 386], [322, 448]], 58, 40, suit2, -1); g.beginPath(); g.moveTo(296, 450); g.quadraticCurveTo(326, 436, 340, 448); g.quadraticCurveTo(368, 452, 366, 474); g.lineTo(298, 476); g.closePath(); g.fillStyle = shGrad(g, 296, 436, 368, 476, boot); g.fill(); shSt(g, 5); g.fillStyle = shMix(boot, '#ffffff', 0.25); g.fillRect(302, 442, 40, 8); }
   // Hals + Kopf
   shLimb(g, [[252, 182], [262, 150]], 40, 36, H.neck || H.fur, -1); g.beginPath(); g.ellipse(256, 176, 30, 10, 0, 0, Math.PI); g.fillStyle = suit; g.fill(); shSt(g, 4);
   shHead(g, H.hx || 270, H.hy || 112, H);
   // vorderer Arm
   const fist = (x, y) => { shEll(g, x, y, 21, 19, glove); g.fillStyle = shMix(glove, '#ffffff', 0.3); g.beginPath(); g.ellipse(x - 6, y - 7, 8, 5, -0.4, 0, 7); g.fill(); g.strokeStyle = SH_OL; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 10, y - 4); g.lineTo(x + 10, y - 4); g.moveTo(x - 10, y + 4); g.lineTo(x + 10, y + 4); g.stroke(); };
-  if (P === 'walk') { const a = 0.15 - 0.55 * swing, ex = 318 + Math.sin(a) * 66, ey = 186 + Math.cos(a) * 66, hx2 = ex + Math.sin(a + 0.5) * 56, hy2 = ey + Math.cos(a + 0.5) * 56; shLimb(g, [[318, 186], [ex, ey], [hx2, hy2]], 42, 30, H.sleeves ? suit : skin, -1); fist(hx2, hy2); H.hand = [hx2, hy2]; }
+  if (PZ) { shLimb(g, PZ.fa, 42, 30, H.sleeves ? suit : skin, -1); const e = PZ.fa[2]; fist(e[0], e[1]); H.hand = [e[0], e[1]]; if (H.fpose === 'special') { g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(e[0] + 30, e[1], 2, e[0] + 30, e[1], 46); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.4, H.emCol || '#7af0ff'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(e[0] + 30, e[1], 46, 0, 7); g.fill(); g.restore(); } }
+  else if (P === 'walk') { const a = 0.15 - 0.55 * swing, ex = 318 + Math.sin(a) * 66, ey = 186 + Math.cos(a) * 66, hx2 = ex + Math.sin(a + 0.5) * 56, hy2 = ey + Math.cos(a + 0.5) * 56; shLimb(g, [[318, 186], [ex, ey], [hx2, hy2]], 42, 30, H.sleeves ? suit : skin, -1); fist(hx2, hy2); H.hand = [hx2, hy2]; }
   else if (P === 'point') { shLimb(g, [[318, 186], [372, 206], [418, 196]], 42, 30, H.sleeves ? suit : skin, -1); g.beginPath(); g.ellipse(396, 200, 14, 22, 1.4, 0, 7); g.fillStyle = shGrad(g, 380, 186, 412, 214, glove); g.fill(); shSt(g, 4); fist(430, 194); H.hand = [430, 194]; }
   else { shLimb(g, [[318, 186], [366, 162], [380, 108]], 42, 30, H.sleeves ? suit : skin, -1); g.beginPath(); g.ellipse(378, 124, 22, 13, 1.5, 0, 7); g.fillStyle = shGrad(g, 364, 110, 392, 138, glove); g.fill(); shSt(g, 4); fist(382, 96); H.hand = [382, 96]; }
-  g.restore();
+  g.restore(); if (PZ) g.restore();
 }
 const SH_TAILS = { up: [[214, 296], [168, 270], [150, 228]], side: [[214, 296], [160, 304], [124, 276]], long: [[214, 296], [150, 316], [100, 296], [80, 256]], low: [[214, 300], [170, 330], [130, 350]], short: [[210, 300], [190, 296]] };
 const SH_SPEC = {
@@ -14690,6 +14703,8 @@ Object.keys(SH_SPEC).forEach(id => { delete HERO_FX[id]; });
 function applyIdentSH(g, id) { try { const H = SH_SPEC[id], S = ID_SPEC[id]; if (!H || !S) return; const hx = H.hx || 270, hy = H.hy || 112, ry = (H.h && H.h.ry) || 48;
   const a = { top: hy - ry + 6, cx: hx, hw: 50, eyeY: hy - 8 - (H.h && H.h.bigEyes ? 22 : 0), neckY: 178, bcx: 256, hx: H.hand ? H.hand[0] : 382, hy: H.hand ? H.hand[1] : 96, bot: 476 };
   S.p.forEach(([k, c, sym]) => { if (k === 'chain' || k === 'studs' || k === 'bowtie') return; if (k === 'glove') return; if (ID_PARTS[k]) ID_PARTS[k](g, a, c, sym); }); } catch (e) {} }
+const SH_POSE_CACHE = {};
+function heroPoseImg(id, pose, bob) { const key = id + ':' + pose + ':' + (bob || 0); let c = SH_POSE_CACHE[key]; if (c) return c; c = mkCanvas(512, 512); const H = SH_SPEC[id]; H.fpose = pose; H.fbob = bob || 0; try { drawSuperHero(c.getContext('2d'), H); applyIdentSH(c.getContext('2d'), id); } finally { H.fpose = null; H.fbob = 0; } c.white = whiteOf(c); return (SH_POSE_CACHE[key] = c); }
 function drawHeroSH(g, id, wp) { const H = SH_SPEC[id]; H.wp = wp; try { drawSuperHero(g, H); applyIdentSH(g, id); } finally { H.wp = undefined; } }
 
 function proc(fn, opts, size, flip) { const c = mkCanvas(size, size), g = c.getContext('2d'); if (flip) { g.translate(size, 0); g.scale(-1, 1); } fn(g, opts || {}); return c; }
@@ -16061,7 +16076,7 @@ async function goFull() {
 function pose(a, dir, s) {
   const t = a.t, p = a.dur ? Math.min(1, t / a.dur) : 0; let dx = 0, dy = 0, rot = 0, sx = 1, sy = 1, alpha = 1;
   switch (a.mode) {
-    case 'idle': { const b = Math.sin(clock * 3.2 + (dir > 0 ? 0 : 1.3)); sy = 1 + b * 0.025; sx = 1 - b * 0.015; break; }
+    case 'idle': { const b = Math.sin(clock * 3.2 + (dir > 0 ? 0 : 1.3)); sy = 1 + b * 0.025; sx = 1 - b * 0.015; if (dir < 0) { const bb = Math.abs(Math.sin(clock * 6.5)); dy = -bb * s * 0.03; sy += (1 - bb) * 0.03; rot = Math.sin(clock * 3.25) * 0.04; } break; }
     case 'attack': {
       if (p < 0.35) { const k = Math.sin(p / 0.35 * Math.PI / 2); dx = -dir * k * s * 0.08; rot = -dir * k * 0.1; sy = 1 - k * 0.1; sx = 1 + k * 0.08; }
       else if (p < 0.6) { const k = Math.sin((p - 0.35) / 0.25 * Math.PI / 2); dx = dir * (-0.08 + k * 0.63) * s; rot = dir * k * 0.12; sx = 1 + k * 0.12; sy = 1 - k * 0.08; }
@@ -16069,9 +16084,9 @@ function pose(a, dir, s) {
       break; }
     case 'strike': { const k = Math.sin(p * Math.PI); dx = dir * k * s * 0.55; rot = dir * k * 0.12; sx = 1 + k * 0.1; sy = 1 - k * 0.06; break; }
     case 'land': { const d = Math.exp(-6 * p) * Math.cos(p * 14); sy = 1 - 0.14 * d; sx = 1 + 0.1 * d; break; }
-    case 'special': { const k = Math.sin(p * Math.PI); dx = dir * k * s * 0.7; dy = -k * s * 0.3; rot = dir * p * Math.PI * 2; break; }
+    case 'special': { const k = Math.sin(p * Math.PI), sf = dir > 0 && B && SH_SPEC[B.hid]; dx = dir * k * s * (sf ? 0.35 : 0.7); dy = -k * s * (sf ? 0.05 : 0.3); rot = sf ? dir * k * 0.06 : dir * p * Math.PI * 2; break; }
     case 'windup': { const k = Math.min(1, t / Math.max(0.01, a.dur)); dx = -dir * k * s * 0.08 + Math.sin(clock * 60) * k * 2; rot = -dir * k * 0.14; sy = 1 - k * 0.06; sx = 1 + k * 0.04; break; }
-    case 'hit': { const k = Math.sin(p * Math.PI); dx = -dir * k * s * 0.15; rot = -dir * k * 0.12; break; }
+    case 'hit': { const k = Math.sin(p * Math.PI), sh = Math.sin(p * 40) * (1 - p) * s * 0.015; dx = -dir * k * s * 0.22 + sh; rot = -dir * k * 0.16; sx = 1 + k * 0.05; sy = 1 - k * 0.05; break; }
     case 'block': { const k = Math.sin(Math.min(1, p * 1.6) * Math.PI / 2); dx = -dir * k * s * 0.05; sx = 1 - k * 0.06; sy = 1 + k * 0.02; break; }
     case 'dodge': { const k = Math.sin(p * Math.PI); dx = -dir * k * s * 0.35; dy = -k * s * 0.22; alpha = 1 - k * 0.45; break; }
     case 'cast': { const k = Math.sin(p * Math.PI); dy = -k * s * 0.08; sy = 1 + k * 0.06; sx = 1 - k * 0.04; break; }
@@ -16107,6 +16122,11 @@ class HeroView {
   constructor() { this.ownsAnimation = false; }
   draw(ctx, o) {
     const d = heroDef(), sp = SPR['h_' + d.id], fst = { ult: o.anim.mode === 'special' };
+    if (B && SH_SPEC[d.id] && sp && !sp.png) { const a = o.anim, m = a.mode, p = a.dur ? Math.min(1, a.t / a.dur) : 0; if (a._m !== m || a.t < (a._t || 0)) a.kick = Math.random() < 0.45; a._m = m; a._t = a.t;
+      let pz = null, bob = 0; if (m === 'idle' || m === 'land') { pz = 'guard'; bob = Math.round(Math.sin(o.clock * 7) * 3) * 2; } else if (m === 'attack') pz = p < 0.33 ? 'guard' : (a.kick ? 'kick' : 'punch'); else if (m === 'strike') pz = a.kick ? 'kick' : 'punch'; else if (m === 'windup') { pz = 'guard'; bob = 6; } else if (m === 'hit' || m === 'lose') pz = 'hurt'; else if (m === 'block') pz = 'block'; else if (m === 'dodge') pz = 'jump'; else if (m === 'special' || m === 'cast') pz = 'special';
+      const img = pz ? heroPoseImg(d.id, pz, bob) : sp.img, S2 = o.size * 1.18, X = -S2 / 2, Y = -S2 * 0.55 + o.foot - o.size * 0.08;
+      if ((pz === 'punch' || pz === 'kick' || pz === 'special') && p > 0.33) { ctx.save(); ctx.globalAlpha = 0.25; ctx.drawImage(img, X - o.size * 0.1, Y, S2, S2); ctx.globalAlpha = 0.12; ctx.drawImage(img, X - o.size * 0.2, Y, S2, S2); ctx.restore(); }
+      ctx.drawImage(img, X, Y, S2, S2); if (o.flash) { ctx.globalAlpha = 0.9; ctx.drawImage(pz ? img.white : sp.white, X, Y, S2, S2); } return; }
     if (d.fly) ctx.translate(0, -o.size * 0.14 - Math.sin(o.clock * 2.6) * o.size * 0.035);
     fxLayer(ctx, d.id, 'back', o.size, o.foot, o.clock, fst);
     if (liveCape(d)) { const m = o.anim.mode, k = m === 'attack' || m === 'special' || m === 'dodge' || m === 'strike' ? 2.4 : m === 'win' ? 1.8 : 1; drawCape(ctx, d, o.size, o.foot, o.clock, k); }
@@ -16944,6 +16964,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 74, d: '24.12.', t: '🥊 Abenteuer im Street-Fighter-Stil', i: ['Helden stehen in Kampfhaltung und wippen wie Profi-Kämpfer', 'Echte Schläge und Tritte mit Nachzieh-Effekt, Abwehr mit gekreuzten Armen, Ausweich-Sprung', 'Superkraft als Energie-Stoß aus den Händen, Treffer werfen den Helden sichtbar zurück', 'Schurken wippen kampfbereit und zucken bei Treffern stärker zurück'] },
   { v: 73, d: '24.12.', t: '🔥💧❄️ Echte Elemente & Laufanimation', i: ['Helden laufen jetzt richtig: Beine, Arme und Umhang bewegen sich beim Laufen', 'Feuer brennt mit Glut und Rauch, Wasser spritzt in Tropfen, Eis glitzert und zersplittert, Wind wirbelt', 'Jeder Treffer zeigt das passende Element: Feuer-Explosion, Wasserspritzer, Eissplitter, Windstoß'] },
   { v: 72, d: '24.12.', t: 'Größere Helden in Krawall', i: ['Die Superhelden sind in allen Krawall-Modi und in der Splitterschlacht jetzt deutlich größer und besser zu erkennen'] },
   { v: 71, d: '24.12.', t: '🦸 Echte Superhelden!', i: ['Alle 35 Helden neu gezeichnet: aufrecht wie echte Superhelden, mit Heldenpose', 'Jeder hat einen eigenen Anzug mit Emblem, Gürtel, Schulterpolster, Handschuhe, Stiefel und zweifarbigen Umhang', 'Tierköpfe mit Fell, Glanz und entschlossenem Blick – plus Signature-Looks wie Kronen, Visiere und Flammen'] },
