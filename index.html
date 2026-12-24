@@ -11683,6 +11683,427 @@ async function loadAssets() {
   CFG.items.forEach(it => { const c = PNG[it.icon] ? keyed(it.icon) : proc(ICON_DRAW[it.id] || ICON_DRAW.biscuit, {}, 256); ICON[it.id] = { img: c, url: thumb(c, 96) }; });
   buildHero();
 }
+/* ===== Realistische Tier-Helden (v62) ===== */
+// Realistischere Tier-Helden (512x512, Blick nach rechts, Füße bei y≈480)
+const RA = {
+  OUT: '#3a2418',
+  p(g, d, fill, lw = 7, stroke) { const P = new Path2D(d); if (fill) { g.fillStyle = fill; g.fill(P); } if (lw) { g.lineWidth = lw; g.strokeStyle = stroke || RA.OUT; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(P); } return P; },
+  lg(g, x0, y0, x1, y1, ...cs) { const r = g.createLinearGradient(x0, y0, x1, y1); cs.forEach((c, i) => r.addColorStop(i / (cs.length - 1), c)); return r; },
+  rg(g, x, y, r0, r1, ...cs) { const r = g.createRadialGradient(x, y, r0, x, y, r1); cs.forEach((c, i) => r.addColorStop(i / (cs.length - 1), c)); return r; },
+  clip(g, d, fn) { g.save(); g.clip(new Path2D(d)); fn(); g.restore(); },
+  fur(g, d, col, n, seed, len = 10, ang = 0.4) { // feine Fellstriche innerhalb einer Form
+    let s = seed; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647); RA.clip(g, d, () => { g.strokeStyle = col; g.lineWidth = 2; g.lineCap = 'round'; for (let i = 0; i < n; i++) { const x = rnd() * 512, y = rnd() * 512, a = ang + (rnd() - 0.5) * 0.6, l = len * (0.6 + rnd() * 0.8); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }); },
+  shade(g, d, x0, y0, x1, y1, a = 0.35) { RA.clip(g, d, () => { g.fillStyle = RA.lg(g, x0, y0, x1, y1, 'rgba(255,255,255,' + a * 0.6 + ')', 'rgba(0,0,0,0)', 'rgba(20,8,0,' + a + ')'); g.fillRect(0, 0, 512, 512); }); },
+  eye(g, x, y, r, iris, look = 1) { RA.p(g, `M${x - r * 1.25},${y} Q${x},${y - r * 1.15} ${x + r * 1.25},${y - r * 0.15} Q${x},${y + r * 0.9} ${x - r * 1.25},${y}Z`, '#fffaf0', 3); g.fillStyle = RA.rg(g, x + r * 0.2 * look, y - r * 0.05, 0, r * 0.85, iris, RA.mix(iris, '#000', 0.5)); g.beginPath(); g.arc(x + r * 0.2 * look, y - r * 0.05, r * 0.78, 0, 7); g.fill(); g.fillStyle = '#120804'; g.beginPath(); g.arc(x + r * 0.28 * look, y - r * 0.05, r * 0.38, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + r * 0.05, y - r * 0.38, r * 0.22, 0, 7); g.fill(); },
+  mix(a, b, t) { const h = c => (c.length === 4 ? '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c, [1, 3, 5]).map ? null : null; const hx = c => { if (c.length === 4) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); }; const A0 = hx(a), B0 = hx(b); return '#' + A0.map((v, i) => Math.round(v + (B0[i] - v) * t).toString(16).padStart(2, '0')).join(''); },
+  mixOld(a, b, t) { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); },
+  shadow(g, x, w) { g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(x, 482, w, 14, 0, 0, 7); g.fill(); },
+};
+
+function drawTigerR(g) {
+  const O = '#e8862a', O2 = '#c9661a', W = '#fbf4e6', K = '#1e120c';
+  RA.shadow(g, 270, 200);
+  // Schwanz
+  const tail = 'M118,268 C70,262 46,300 52,350 C56,380 44,404 30,410 C46,420 70,398 72,360 C70,318 92,296 126,296 Z';
+  RA.p(g, tail, RA.lg(g, 30, 260, 120, 420, O, O2));
+  RA.clip(g, tail, () => { g.fillStyle = K; [[52, 300], [50, 330], [56, 360], [48, 388]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x + 8, y, 22, 6, -0.3, 0, 7); g.fill(); }); g.beginPath(); g.ellipse(36, 406, 14, 12, 0, 0, 7); g.fill(); });
+  RA.p(g, tail, null, 7);
+  // hintere Beine (fern)
+  const hl2 = 'M176,330 C168,380 176,430 170,468 L200,470 C204,436 206,392 214,350 Z';
+  RA.p(g, hl2, RA.mix(O2, '#000', 0.15));
+  const fl2 = 'M336,320 C334,380 340,430 342,468 L372,470 C372,430 368,380 372,330 Z';
+  RA.p(g, fl2, RA.mix(O2, '#000', 0.15));
+  // Körper
+  const body = 'M120,276 C110,236 150,206 210,204 C260,202 300,196 340,200 C372,204 392,232 390,268 C388,304 372,336 344,350 C300,366 240,368 190,360 C150,354 126,320 120,276 Z';
+  RA.p(g, body, RA.lg(g, 0, 200, 0, 370, O, O, O2));
+  RA.clip(g, body, () => { g.fillStyle = W; g.beginPath(); g.ellipse(270, 372, 120, 34, 0, 0, 7); g.fill(); });
+  // Streifen auf dem Körper
+  RA.clip(g, body, () => { g.fillStyle = K; for (let i = 0; i < 9; i++) { const x = 150 + i * 26, w = 9 - (i % 3) * 2; g.beginPath(); g.moveTo(x - 4, 198); g.quadraticCurveTo(x + 14, 250, x - 2, 300 - (i % 2) * 20); g.quadraticCurveTo(x + w, 250, x + w, 198); g.fill(); } });
+  RA.shade(g, body, 0, 200, 0, 370, 0.3);
+  RA.fur(g, body, 'rgba(120,50,0,.25)', 140, 7, 9, 1.4);
+  RA.p(g, body, null, 7);
+  // Vorderes Hinterbein (Oberschenkel)
+  const hl = 'M140,290 C120,330 136,372 168,388 C172,420 168,448 160,470 L196,472 C204,440 206,404 208,372 C222,340 206,298 176,284 Z';
+  RA.p(g, hl, RA.lg(g, 0, 280, 0, 470, O, O2));
+  RA.clip(g, hl, () => { g.fillStyle = K; [[150, 318, 0.9], [164, 344, 0.7], [178, 300, 0.8]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, 20, 5, r, 0, 7); g.fill(); }); });
+  RA.p(g, hl, null, 7);
+  // Vorderbein
+  const fl = 'M296,300 C282,340 292,380 296,410 C296,440 292,456 290,468 L328,470 C332,446 334,420 334,396 C342,360 352,330 346,300 Z';
+  RA.p(g, fl, RA.lg(g, 0, 320, 0, 470, O, W));
+  RA.clip(g, fl, () => { g.fillStyle = K; [[312, 360], [314, 388]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 16, 4, -0.2, 0, 7); g.fill(); }); });
+  RA.p(g, fl, null, 7);
+  // Pfoten
+  [[178, 472, 24], [308, 472, 24]].forEach(([x, y, w]) => { RA.p(g, `M${x - w},${y} C${x - w},${y - 18} ${x + w},${y - 18} ${x + w + 4},${y} Z`, W, 6); line2(g, x - 4, y - 8, x - 4, y); line2(g, x + 8, y - 8, x + 8, y); });
+  // Hals
+  RA.p(g, 'M318,214 C326,180 360,160 392,176 C404,210 404,240 392,262 C364,276 334,262 318,240 Z', RA.lg(g, 0, 170, 0, 270, O, O2), 0);
+  RA.clip(g, 'M318,214 C326,180 360,160 392,176 C404,210 404,240 392,262 C364,276 334,262 318,240 Z', () => { g.fillStyle = K; [[340, 190, 0.6], [334, 222, 0.4]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, 4, 18, r, 0, 7); g.fill(); }); });
+  // Kopf (3/4-Profil, Schnauze nach rechts)
+  const H0 = 'M352,176 C350,140 372,116 404,112 C432,108 456,120 468,140 C476,150 486,160 490,174 C494,190 488,206 474,214 C462,232 440,246 412,248 C384,250 360,234 354,210 Z';
+  RA.p(g, 'M362,128 C352,100 368,84 388,94 C392,108 382,122 362,128Z', O2); RA.p(g, 'M368,120 C364,104 372,98 380,102 C380,112 374,118 368,120Z', '#f2ddd0', 0);
+  RA.p(g, 'M428,108 C434,84 456,82 462,102 C456,114 440,116 428,108Z', O2); RA.p(g, 'M436,104 C440,92 450,92 452,100 C448,106 440,106 436,104Z', '#f2ddd0', 0);
+  // Backenkrause
+  RA.p(g, 'M356,190 L336,198 L350,206 L334,218 L352,222 L340,236 L360,236 L356,250 L376,244 L382,258 L396,248 L400,236 Z', W, 5);
+  RA.p(g, H0, RA.lg(g, 0, 110, 0, 250, O, O, O2));
+  RA.clip(g, H0, () => {
+    g.fillStyle = W; g.beginPath(); g.ellipse(452, 214, 44, 28, -0.1, 0, 7); g.fill(); g.beginPath(); g.ellipse(398, 214, 34, 30, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(404, 156, 13, 7, -0.2, 0, 7); g.ellipse(446, 150, 11, 6, -0.2, 0, 7); g.fill();
+    g.fillStyle = K; [[392, 122, 0.25, 15], [410, 116, 0.05, 17], [428, 118, -0.2, 14]].forEach(([x, y, r, h]) => { g.beginPath(); g.ellipse(x, y + 8, 3.5, h, r, 0, 7); g.fill(); });
+    [[362, 176, 0.25], [362, 196, 0.1], [368, 214, -0.1]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, 18, 4, r, 0, 7); g.fill(); });
+    [[470, 170, 1.1], [478, 178, 1.2]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, 8, 2.5, r, 0, 7); g.fill(); });
+  });
+  RA.shade(g, H0, 380, 110, 430, 250, 0.2);
+  RA.p(g, H0, null, 7);
+  // Nasenrücken + Nase
+  RA.p(g, 'M444,160 C462,170 476,180 484,192', null, 3, 'rgba(90,40,10,.5)');
+  RA.p(g, 'M474,190 C482,186 494,188 496,196 C494,204 484,208 476,206 C470,200 470,194 474,190Z', '#c4706a', 4);
+  RA.p(g, 'M484,206 C484,216 478,222 468,224 M484,206 C486,214 492,218 498,216', null, 3.5);
+  RA.p(g, 'M444,232 C456,238 468,236 474,230', null, 3.5);
+  RA.eye(g, 410, 168, 10, '#e2a62a'); RA.eye(g, 452, 162, 8.5, '#e2a62a');
+  g.fillStyle = K; [[458, 216], [466, 222], [450, 222], [460, 228]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); });
+  g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 1.8; [[452, 218, 506, 204], [452, 222, 510, 222], [452, 226, 504, 240], [450, 224, 380, 236]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2, (b + d) / 2 - 4, c, d); g.stroke(); });
+}
+function line2(g, x0, y0, x1, y1) { g.strokeStyle = RA.OUT; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+function drawWolfR(g) {
+  const C = '#9aa8bc', C2 = '#6a788e', Wh = '#eef2f8', K = '#1e1a20';
+  RA.shadow(g, 270, 190);
+  const tail = 'M132,262 C96,266 70,300 66,344 C64,374 72,400 90,414 C96,392 102,370 112,350 C124,322 140,304 150,296 Z';
+  RA.p(g, tail, RA.lg(g, 60, 260, 150, 420, C, C2)); RA.fur(g, tail, 'rgba(40,50,70,.35)', 50, 3, 12, 1.9);
+  RA.clip(g, tail, () => { g.fillStyle = K; g.beginPath(); g.ellipse(86, 410, 20, 18, 0, 0, 7); g.fill(); }); RA.p(g, tail, null, 7);
+  RA.p(g, 'M188,330 C182,380 186,430 184,468 L210,470 C214,430 216,390 222,346 Z', C2);
+  RA.p(g, 'M334,320 C334,380 338,430 340,468 L366,470 C366,430 362,380 366,326 Z', C2);
+  const body = 'M128,270 C124,236 156,212 206,210 C256,208 300,198 336,198 C368,200 384,226 382,260 C380,296 362,326 336,338 C296,352 238,352 196,346 C156,340 132,308 128,270 Z';
+  RA.p(g, body, RA.lg(g, 0, 196, 0, 352, C2, C, Wh));
+  RA.clip(g, body, () => { g.fillStyle = 'rgba(40,45,60,.35)'; g.beginPath(); g.ellipse(250, 206, 120, 20, 0, 0, 7); g.fill(); });
+  RA.fur(g, body, 'rgba(40,50,70,.3)', 180, 11, 12, 2.3); RA.shade(g, body, 0, 196, 0, 352, 0.25); RA.p(g, body, null, 7);
+  const hl = 'M146,282 C124,322 140,364 168,378 C170,410 166,446 160,470 L194,472 C202,440 204,404 206,370 C220,336 204,296 176,282 Z';
+  RA.p(g, hl, RA.lg(g, 0, 280, 0, 470, C, C2)); RA.fur(g, hl, 'rgba(40,50,70,.3)', 50, 5, 10, 1.6); RA.p(g, hl, null, 7);
+  const fl = 'M296,300 C286,340 296,380 300,410 C300,440 296,456 294,468 L328,470 C332,446 334,420 334,396 C340,360 348,330 342,300 Z';
+  RA.p(g, fl, RA.lg(g, 0, 300, 0, 470, C, Wh)); RA.p(g, fl, null, 7);
+  [[176, 472, 22], [310, 472, 22]].forEach(([x, y, w]) => { RA.p(g, `M${x - w},${y} C${x - w},${y - 16} ${x + w},${y - 16} ${x + w + 4},${y} Z`, '#d8dee8', 6); });
+  // Halskrause
+  RA.p(g, 'M316,206 C322,172 352,152 384,160 L400,230 C396,256 380,276 350,280 L360,266 L338,270 L346,254 L324,256 L334,240 L316,236 Z', RA.lg(g, 0, 150, 0, 280, C, Wh), 6);
+  // Kopf
+  const H0 = 'M356,170 C356,138 380,118 408,118 C432,118 448,130 458,146 L498,170 C506,176 506,188 498,192 L464,204 C452,222 430,232 406,230 C378,228 358,204 356,170 Z';
+  RA.p(g, 'M368,140 C356,110 362,82 378,72 C392,90 396,116 392,136 Z', C2); RA.p(g, 'M374,132 C368,112 372,94 378,88 C386,102 386,120 384,132Z', '#e8c8c0', 0);
+  RA.p(g, 'M410,124 C410,92 424,70 442,66 C450,88 444,114 430,132 Z', C2); RA.p(g, 'M418,120 C418,98 428,82 438,78 C440,96 434,112 426,124Z', '#e8c8c0', 0);
+  RA.p(g, H0, RA.lg(g, 0, 118, 0, 232, C, C, C2));
+  RA.clip(g, H0, () => { g.fillStyle = Wh; g.beginPath(); g.moveTo(400, 190); g.quadraticCurveTo(450, 172, 504, 186); g.lineTo(500, 200); g.quadraticCurveTo(440, 240, 380, 226); g.closePath(); g.fill(); g.beginPath(); g.ellipse(416, 150, 10, 6, -0.3, 0, 7); g.fill(); g.fillStyle = 'rgba(40,45,60,.45)'; g.beginPath(); g.ellipse(398, 132, 28, 12, -0.2, 0, 7); g.fill(); });
+  RA.fur(g, H0, 'rgba(40,50,70,.25)', 60, 9, 8, 0.2); RA.p(g, H0, null, 7);
+  RA.p(g, 'M492,170 C500,166 510,170 510,178 C508,186 500,188 494,186 C490,180 490,174 492,170Z', K, 3);
+  RA.p(g, 'M470,202 C478,206 490,204 498,196', null, 3.5);
+  RA.eye(g, 424, 160, 8.5, '#f0c040');
+  RA.p(g, 'M412,152 L438,146', null, 4);
+}
+function drawPenguinR(g) {
+  const K = '#1c2230', K2 = '#3a4458', Wh = '#fbfcfe', Y = '#f4b23a';
+  RA.shadow(g, 256, 110);
+  // Füße
+  [[226, 470], [282, 474]].forEach(([x, y]) => RA.p(g, `M${x - 26},${y} C${x - 20},${y - 16} ${x + 20},${y - 16} ${x + 30},${y} C${x + 10},${y + 6} ${x - 10},${y + 6} ${x - 26},${y}Z`, '#f08a30', 5));
+  const body = 'M256,96 C312,96 346,150 352,220 C360,300 352,380 330,430 C312,466 282,474 256,474 C224,474 196,466 180,430 C160,380 152,300 162,220 C170,150 204,96 256,96 Z';
+  RA.p(g, body, RA.lg(g, 160, 0, 352, 0, K2, K, K));
+  const belly = 'M262,190 C306,196 330,250 332,320 C334,390 312,446 268,456 C232,460 204,440 196,390 C188,330 200,250 222,214 C232,198 246,190 262,190 Z';
+  RA.p(g, belly, RA.lg(g, 0, 190, 0, 460, '#ffffff', Wh, '#dfe6f0'), 0);
+  RA.clip(g, belly, () => { g.fillStyle = RA.rg(g, 260, 205, 0, 60, 'rgba(255,190,70,.75)', 'rgba(255,190,70,0)'); g.fillRect(180, 170, 160, 100); });
+  RA.shade(g, body, 160, 0, 352, 0, 0.25); RA.p(g, body, null, 7);
+  // Flügel
+  const wing = 'M326,210 C356,240 372,300 368,350 C366,376 356,390 346,384 C340,340 330,290 314,250 Z';
+  RA.p(g, wing, RA.lg(g, 320, 210, 370, 390, K2, K)); RA.p(g, 'M182,220 C160,260 150,310 156,350 C160,370 170,374 176,364 C180,320 188,280 200,250 Z', K, 7);
+  // Kopf
+  RA.p(g, 'M222,150 C230,126 254,118 274,124', null, 3, 'rgba(255,255,255,.25)');
+  RA.p(g, 'M286,140 C302,128 322,134 326,152 C330,166 316,174 302,170 C290,166 282,152 286,140Z', Wh, 0);
+  RA.eye(g, 300, 150, 9, '#3a2a20');
+  // Schnabel
+  RA.p(g, 'M318,166 C340,160 368,164 386,174 C368,180 344,184 320,182 Z', RA.lg(g, 318, 160, 386, 184, '#3a3030', '#5a4a40'), 4);
+  RA.p(g, 'M320,178 C340,184 356,186 370,180', '#f08a30', 0);
+}
+
+// ===== Generischer Vierbeiner (Profil nach rechts) =====
+function quad(g, S) {
+  const c = S.c, c2 = S.c2 || RA.mix(c, '#000000', 0.28), bl = S.belly || RA.mix(c, '#ffffff', 0.6), dk = S.dark || '#2a1a12', x0 = S.x0 || 140, x1 = S.x1 || 360, top = S.top || 220, bot = S.bot || 340, foot = 472, lw = S.legW || 34;
+  const hr = (S.hr || 52) * (S.headK || 1.22), hx = S.hx || x1 + 30 + hr * 0.2, hy = S.hy || top - hr * 0.55, sn = S.sn == null ? 0.9 : S.sn, mid = (x0 + x1) / 2, H = bot - top;
+  RA.shadow(g, mid + 20, (x1 - x0) * 0.75 + 30);
+  if (S.back) S.back(g, S);
+  // Schwanz hinter dem Körper
+  tailQ(g, S, x0, top + H * 0.25, c, c2, dk);
+  // ferne Beine
+  const legP = (x, y0, w, kneeOff, slim) => { const h = foot - y0; return `M${x - w * 0.7},${y0} C${x - w * 0.85},${y0 + h * 0.3} ${x - w * 0.45 - kneeOff},${y0 + h * 0.5} ${x - w * 0.32},${y0 + h * 0.62} C${x - w * 0.3},${y0 + h * 0.8} ${x - w * 0.34},${foot - 12} ${x - w * 0.38},${foot} L${x + w * 0.4},${foot} C${x + w * 0.3},${foot - 14} ${x + w * 0.24},${y0 + h * 0.8} ${x + w * 0.28},${y0 + h * 0.62} C${x + w * 0.4},${y0 + h * 0.45} ${x + w * 0.8},${y0 + h * 0.25} ${x + w * 0.7},${y0} Z`; };
+  const far = RA.mix(c2, '#000000', 0.18);
+  if (!S.noLegs) { RA.p(g, legP(x0 + 52, bot - 30, lw * 0.85, 4), far); RA.p(g, legP(x1 - 18, bot - 30, lw * 0.85, -2), far); }
+  // Körper
+  const body = `M${x0},${top + H * 0.42} C${x0 - 12},${top + H * 0.02} ${x0 + 40},${top - 8} ${mid - 20},${top + 4} C${mid + 40},${top + 10} ${x1 - 40},${top - 16} ${x1},${top} C${x1 + 40},${top + 18} ${x1 + 40},${top + H * 0.75} ${x1 - 6},${bot + 6} C${mid + 50},${bot + 18} ${mid},${bot - 6} ${x0 + 40},${bot - 18} C${x0 + 6},${bot - 26} ${x0 - 4},${top + H * 0.7} ${x0},${top + H * 0.42} Z`;
+  RA.p(g, body, RA.lg(g, 0, top - 10, 0, bot + 10, c, c, c2));
+  RA.clip(g, body, () => { g.fillStyle = bl; g.beginPath(); g.ellipse(mid + 30, bot + 6, (x1 - x0) * 0.42, H * 0.28, 0, 0, 7); g.fill(); if (S.pattern) S.pattern(g, S, 'body'); });
+  if (S.furLen !== 0) RA.fur(g, body, 'rgba(30,15,5,.22)', S.furN || 150, 11, S.furLen || 10, 2.6);
+  RA.shade(g, body, 0, top - 10, 0, bot + 10, 0.28); RA.p(g, body, null, 7);
+  // nahe Beine (Oberschenkel hinten, Schulter vorn)
+  if (!S.noLegs) {
+    const hk = bot + (foot - bot) * 0.45; const thigh = `M${x0 + 4},${top + H * 0.3} C${x0 - 26},${top + H * 0.8} ${x0 - 8},${bot + 10} ${x0 + 22},${hk} C${x0 + 30},${hk + 30} ${x0 + 34},${foot - 16} ${x0 + 36},${foot} L${x0 + 36 + lw * 0.8},${foot} C${x0 + 36 + lw * 0.7},${foot - 20} ${x0 + 34 + lw * 0.7},${hk + 10} ${x0 + 40 + lw * 0.9},${hk - 14} C${x0 + 70 + lw},${top + H * 0.75} ${x0 + 60},${top + H * 0.2} ${x0 + 4},${top + H * 0.3} Z`;
+    RA.p(g, thigh, RA.lg(g, 0, top, 0, foot, c, c2)); RA.clip(g, thigh, () => { if (S.pattern) S.pattern(g, S, 'thigh'); if (S.sock) { g.fillStyle = S.sock; g.fillRect(0, foot - 50, 512, 60); } }); RA.p(g, thigh, null, 7);
+    const fl = legP(x1 - 46, top + H * 0.45, lw, -3);
+    RA.p(g, fl, RA.lg(g, 0, top, 0, foot, c, S.legCol || c2)); RA.clip(g, fl, () => { if (S.pattern) S.pattern(g, S, 'leg'); if (S.sock) { g.fillStyle = S.sock; g.fillRect(0, foot - 50, 512, 60); } }); RA.p(g, fl, null, 7);
+    // Hufe / Pfoten
+    [[x0 + 36 + lw * 0.4, lw * 0.85], [x1 - 46, lw * 0.85]].forEach(([x, w]) => { if (S.hoof) RA.p(g, `M${x - w * 0.5},${foot - 16} L${x + w * 0.55},${foot - 16} L${x + w * 0.6},${foot + 2} L${x - w * 0.55},${foot + 2} Z`, S.hoof, 5); else { RA.p(g, `M${x - w * 0.62},${foot + 1} C${x - w * 0.6},${foot - 16} ${x + w * 0.6},${foot - 18} ${x + w * 0.78},${foot + 1} Z`, S.paw || RA.mix(c2, '#000000', 0.1), 5); line2(g, x - 2, foot - 8, x - 2, foot); line2(g, x + w * 0.3, foot - 8, x + w * 0.3, foot); } });
+    // Helden-Armbänder
+    if (S.cuff) [[x0 + 36 + lw * 0.4], [x1 - 46]].forEach(([x]) => RA.p(g, `M${x - lw * 0.42},${foot - 48} L${x + lw * 0.44},${foot - 50} L${x + lw * 0.46},${foot - 34} L${x - lw * 0.44},${foot - 32} Z`, S.cuff, 4));
+  }
+  if (S.mid) S.mid(g, S);
+  // Hals
+  const nk = `M${x1 - 44},${top + 10} C${x1 - 20},${hy + 10} ${hx - 30},${hy - hr * 0.2} ${hx - 6},${hy + hr * 0.1} L${hx},${hy + hr * 0.9} C${hx - 30},${hy + hr * 1.3} ${x1 - 10},${top + H * 0.75} ${x1 - 30},${top + H * 0.7} Z`;
+  if (!S.noNeck) { RA.p(g, nk, RA.lg(g, 0, hy, 0, top + H, c, c2), 0); RA.clip(g, nk, () => { if (S.pattern) S.pattern(g, S, 'neck'); }); }
+  if (S.preHead) S.preHead(g, S);
+  headQ(g, S, hx, hy, hr, sn, c, c2, bl, dk);
+  if (S.post) S.post(g, S);
+}
+function tailQ(g, S, x, y, c, c2, dk) { const T = S.tail || 'long', s = S.tailS || 1;
+  if (T === 'none') return;
+  if (T === 'bushy') { const d = `M${x + 10},${y} C${x - 70 * s},${y - 20 * s} ${x - 110 * s},${y + 60 * s} ${x - 90 * s},${y + 140 * s} C${x - 60 * s},${y + 170 * s} ${x - 30 * s},${y + 120 * s} ${x - 30 * s},${y + 80 * s} C${x - 24 * s},${y + 40 * s} ${x},${y + 30} ${x + 14},${y + 26} Z`; RA.p(g, d, RA.lg(g, x - 100, y, x, y + 160, c, c2)); if (S.tailTip) RA.clip(g, d, () => { g.fillStyle = S.tailTip; g.beginPath(); g.ellipse(x - 88 * s, y + 140 * s, 34 * s, 30 * s, 0, 0, 7); g.fill(); }); RA.fur(g, d, 'rgba(30,15,5,.3)', 60, 4, 14, 1.9); RA.p(g, d, null, 7); return; }
+  if (T === 'up') { const d = `M${x + 8},${y + 4} C${x - 40 * s},${y - 10} ${x - 70 * s},${y - 60 * s} ${x - 60 * s},${y - 130 * s} C${x - 30 * s},${y - 180 * s} ${x + 20 * s},${y - 150 * s} ${x - 4 * s},${y - 110 * s} C${x - 26 * s},${y - 70 * s} ${x - 10},${y - 20} ${x + 16},${y - 14} Z`; RA.p(g, d, RA.lg(g, x - 60, y - 170, x, y, c, c2)); RA.fur(g, d, 'rgba(30,15,5,.3)', 60, 6, 14, 1.1); RA.p(g, d, null, 7); return; }
+  const a0 = S.tailA == null ? 0.85 : S.tailA, L = (S.tailL || 150) * s, wv = S.tailWave || 1, hz = S.tailH || 0.5;
+  const P = t => [x - Math.sin(t * 1.3) * L * hz - t * 14, y + Math.sin(t * 1.6) * L * a0 + Math.sin(t * 4) * 10 * wv - (T === 'ringed' ? t * t * L * 0.5 : 0) - (T === 'curl' ? Math.sin(t * 3.2) * L * 0.5 : 0)];
+  const w0 = (S.tailW || 14) * s, w1 = T === 'tuft' ? w0 * 0.55 : T === 'ringed' ? w0 * 0.8 : w0 * 0.35, N = 24;
+  const seg = (col, extra) => { for (let i = 0; i < N; i++) { const t0 = i / N, t1 = (i + 1) / N, [ax, ay] = P(t0), [bx, by] = P(t1), w = w0 + (w1 - w0) * t0; g.strokeStyle = typeof col === 'function' ? col(i) : col; g.lineWidth = w * 2 + extra; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); } };
+  seg(RA.OUT, 12); seg(i => T === 'ringed' && i % 4 >= 2 ? (S.ring || dk) : RA.mix(c, c2.length === 7 ? c2 : c, i / N * 0.7), 0);
+  if (S.tailTip && T !== 'tuft') { const [px, py] = P(1); g.fillStyle = S.tailTip; g.strokeStyle = RA.OUT; g.lineWidth = 5; g.beginPath(); g.arc(px, py, w1 + 3, 0, 7); g.fill(); g.stroke(); }
+  if (T === 'tuft') { const [px, py] = P(1); RA.p(g, `M${px + 6},${py - 8} C${px - 22},${py - 12} ${px - 28},${py + 22} ${px - 10},${py + 36} C${px},${py + 26} ${px + 12},${py + 14} ${px + 8},${py - 4} Z`, S.tailTip || dk, 5); }
+}
+function headQ(g, S, x, y, r, sn, c, c2, bl, dk) {
+  const ht = S.head || 'cat', E = S.ears || 'pointy', es = S.earS || 1;
+  // Ohren (hinten)
+  const ear = (ex, ey, back) => { const col = back ? c2 : c, inner = S.earIn || '#e8c4b8';
+    if (E === 'pointy') { const d = `M${ex - 16 * es},${ey + 10} C${ex - 20 * es},${ey - 30 * es} ${ex - 4 * es},${ey - 56 * es} ${ex + 6 * es},${ey - 62 * es} C${ex + 18 * es},${ey - 40 * es} ${ex + 22 * es},${ey - 14 * es} ${ex + 18 * es},${ey + 8} Z`; RA.p(g, d, col); RA.p(g, `M${ex - 8 * es},${ey} C${ex - 10 * es},${ey - 26 * es} ${ex},${ey - 42 * es} ${ex + 5 * es},${ey - 46 * es} C${ex + 12 * es},${ey - 30 * es} ${ex + 12 * es},${ey - 12 * es} ${ex + 10 * es},${ey} Z`, inner, 0); if (S.earTip) RA.clip(g, d, () => { g.fillStyle = S.earTip; g.fillRect(ex - 30, ey - 80 * es, 60, 34 * es); }); RA.p(g, d, null, 6); }
+    else if (E === 'round' || E === 'small') { const rr = (E === 'small' ? 13 : 20) * es; RA.p(g, `M${ex - rr},${ey} A${rr},${rr} 0 1 1 ${ex + rr},${ey} Z`, S.earCol || col, 6); RA.p(g, `M${ex - rr * 0.55},${ey - 2} A${rr * 0.55},${rr * 0.55} 0 1 1 ${ex + rr * 0.55},${ey - 2} Z`, S.earCol ? RA.mix(S.earCol, '#ffffff', 0.15) : inner, 0); }
+    else if (E === 'long') { RA.p(g, `M${ex - 12},${ey + 6} C${ex - 26},${ey - 40 * es} ${ex - 8},${ey - 90 * es} ${ex + 6},${ey - 96 * es} C${ex + 20},${ey - 70 * es} ${ex + 16},${ey - 20} ${ex + 12},${ey + 6} Z`, col, 6); }
+    else if (E === 'floppy') { RA.p(g, `M${ex - 14},${ey - 6} C${ex - 40 * es},${ey} ${ex - 46 * es},${ey + 40 * es} ${ex - 30 * es},${ey + 56 * es} C${ex - 14},${ey + 50 * es} ${ex},${ey + 20} ${ex + 10},${ey} Z`, S.earCol || c2, 6); }
+    else if (E === 'big') { RA.p(g, `M${ex + 10},${ey - 50} C${ex - 60},${ey - 70} ${ex - 90},${ey + 10} ${ex - 70},${ey + 80} C${ex - 40},${ey + 110} ${ex},${ey + 80} ${ex + 14},${ey + 50} Z`, col, 7); RA.p(g, `M${ex},${ey - 34} C${ex - 46},${ey - 46} ${ex - 66},${ey + 10} ${ex - 52},${ey + 60} C${ex - 32},${ey + 82} ${ex - 6},${ey + 60} ${ex + 2},${ey + 40} Z`, S.earIn || '#d8a0a0', 0); } };
+  if (E !== 'none' && E !== 'big') ear(x + r * 0.35, y - r * 0.72, true);
+  if (S.mane) S.mane(g, S, x, y, r);
+  if (E === 'floppy' || E === 'big') ear(x - r * 0.25, y - r * 0.3, false); else if (E !== 'none') ear(x - r * 0.25, y - r * 0.82, false);
+  // Schädel + Schnauze
+  const L = r * sn, mH = S.muzH || 0.55;
+  const head = ht === 'horse' ? `M${x - r * 0.8},${y - r * 0.1} C${x - r * 0.8},${y - r * 0.9} ${x + r * 0.2},${y - r * 1.05} ${x + r * 0.6},${y - r * 0.6} C${x + r * 0.6 + L * 0.6},${y - r * 0.2} ${x + r * 0.5 + L},${y + r * 0.2} ${x + r * 0.45 + L},${y + r * 0.6} C${x + r * 0.4 + L},${y + r * 0.95} ${x + r * 0.2 + L * 0.7},${y + r * 1.05} ${x + r * 0.1 + L * 0.4},${y + r * 0.95} C${x - r * 0.2},${y + r * 0.9} ${x - r * 0.8},${y + r * 0.6} ${x - r * 0.8},${y - r * 0.1} Z`
+    : `M${x - r * 0.95},${y} C${x - r},${y - r * 0.85} ${x - r * 0.1},${y - r * 1.05} ${x + r * 0.4},${y - r * 0.8} C${x + r * 0.7},${y - r * 0.6} ${x + r * 0.55 + L * 0.5},${y - r * 0.3} ${x + r * 0.6 + L},${y - r * 0.05} C${x + r * 0.72 + L},${y + r * 0.1} ${x + r * 0.7 + L},${y + r * mH} ${x + r * 0.5 + L},${y + r * (mH + 0.05)} C${x + r * 0.3 + L * 0.6},${y + r * (mH + 0.35)} ${x},${y + r * 0.95} ${x - r * 0.45},${y + r * 0.85} C${x - r * 0.9},${y + r * 0.7} ${x - r * 0.95},${y + r * 0.35} ${x - r * 0.95},${y} Z`;
+  RA.p(g, head, RA.lg(g, 0, y - r, 0, y + r, c, c, c2));
+  RA.clip(g, head, () => { if (S.muzCol !== false) { g.fillStyle = S.muzCol || bl; g.beginPath(); g.ellipse(x + r * 0.45 + L * 0.65, y + r * 0.35, r * 0.4 + L * 0.5, r * 0.42, -0.05, 0, 7); g.fill(); g.beginPath(); g.ellipse(x - r * 0.1, y + r * 0.8, r * 0.7, r * 0.35, 0, 0, 7); g.fill(); } if (S.pattern) S.pattern(g, S, 'head', x, y, r); });
+  RA.fur(g, head, 'rgba(30,15,5,.18)', 50, 13, 7, 0.1); RA.shade(g, head, x - r, y - r, x + r * 0.3, y + r, 0.2); RA.p(g, head, null, 7);
+  // Nase
+  const nx = x + r * 0.62 + L, ny = y - r * 0.02;
+  if (ht === 'pig') RA.p(g, `M${nx - 6},${ny - 16} C${nx + 10},${ny - 18} ${nx + 14},${ny + 16} ${nx},${ny + 18} C${nx - 10},${ny + 14} ${nx - 12},${ny - 10} ${nx - 6},${ny - 16} Z`, S.nose || '#e89a9a', 5);
+  else if (ht === 'horse') { g.fillStyle = dk; g.beginPath(); g.ellipse(x + r * 0.35 + L, y + r * 0.5, 5, 8, 0.3, 0, 7); g.fill(); }
+  else if (S.nose !== false) RA.p(g, `M${nx - 14},${ny - 6} C${nx - 10},${ny - 14} ${nx + 6},${ny - 12} ${nx + 6},${ny - 2} C${nx + 6},${ny + 8} ${nx - 6},${ny + 10} ${nx - 12},${ny + 4} Z`, S.nose || '#2a1a14', 4);
+  // Maul
+  if (ht !== 'horse') RA.p(g, `M${nx - 4},${ny + 10} C${nx - 6},${ny + 22} ${nx - 18},${ny + 28} ${nx - 30 - L * 0.2},${ny + 26}`, null, 3.5);
+  if (S.whisk) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6; [[-4], [4], [12]].forEach(([d]) => { g.beginPath(); g.moveTo(nx - 18, ny + 14 + d * 0.5); g.quadraticCurveTo(nx + 10, ny + 8 + d, nx + 34, ny + 4 + d * 1.6); g.stroke(); }); }
+  // Auge + Helden-Maske
+  const ex = x + r * 0.25, ey = y - r * 0.2;
+  if (S.mask) { RA.p(g, `M${ex - r * 0.55},${ey - r * 0.05} C${ex - r * 0.3},${ey - r * 0.42} ${ex + r * 0.35},${ey - r * 0.4} ${ex + r * 0.55},${ey - r * 0.12} C${ex + r * 0.4},${ey + r * 0.28} ${ex - r * 0.3},${ey + r * 0.26} ${ex - r * 0.55},${ey - r * 0.05} Z`, S.mask, 4); RA.p(g, `M${ex - r * 0.55},${ey - r * 0.05} L${ex - r * 0.85},${ey - r * 0.25} L${ex - r * 0.8},${ey + r * 0.05} Z`, S.mask, 4); }
+  RA.eye(g, ex, ey, r * 0.17 * (S.eyeS || 1), S.eyeCol || '#6a3a14');
+  if (S.brow !== false) RA.p(g, `M${ex - r * 0.28},${ey - r * 0.3} L${ex + r * 0.3},${ey - r * 0.22}`, null, 4);
+  if (S.headPost) S.headPost(g, S, x, y, r, L);
+}
+// Helden-Abzeichen (Brust)
+function badge(g, x, y, s, col, ic) { s *= 1.35; RA.p(g, `M${x},${y - s} L${x + s * 0.9},${y - s * 0.5} L${x + s * 0.8},${y + s * 0.5} L${x},${y + s} L${x - s * 0.8},${y + s * 0.5} L${x - s * 0.9},${y - s * 0.5} Z`, RA.lg(g, 0, y - s, 0, y + s, '#ffe27a', '#e0a020'), 4); g.fillStyle = col; g.font = `900 ${s * 1.05}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ic || '★', x, y + s * 0.05); }
+function scarf(g, x, y, w, col, dir = -1) { RA.p(g, `M${x - w},${y - 10} C${x - w * 0.3},${y + 4} ${x + w * 0.4},${y + 2} ${x + w},${y - 12} L${x + w},${y + 8} C${x + w * 0.4},${y + 22} ${x - w * 0.3},${y + 22} ${x - w},${y + 10} Z`, col, 5); RA.p(g, `M${x - w * 0.6},${y + 10} C${x - w * 0.9 + dir * 10},${y + 40} ${x - w * 1.2 + dir * 20},${y + 50} ${x - w * 1.5 + dir * 10},${y + 62} L${x - w * 1.1},${y + 70} C${x - w * 0.8},${y + 50} ${x - w * 0.4},${y + 30} ${x - w * 0.2},${y + 14} Z`, col, 5); }
+
+// ===== Arten-Definitionen (Helden) =====
+const stripes = (n, col, w = 8) => (g, S, part, x, y, r) => { g.fillStyle = col; if (part === 'head') { [[-0.1, -0.85, 0.2], [0.15, -0.95, 0], [0.4, -0.85, -0.2]].forEach(([a, b, rot]) => { g.beginPath(); g.ellipse(x + r * a, y + r * b + 14, 3.5, 13, rot, 0, 7); g.fill(); }); [[-0.7, -0.1], [-0.72, 0.2]].forEach(([a, b]) => { g.beginPath(); g.ellipse(x + r * a, y + r * b, 16, 3.5, 0.3, 0, 7); g.fill(); }); return; }
+  for (let i = 0; i < n; i++) { const x0 = 120 + i * (300 / n); g.beginPath(); g.moveTo(x0 - 3, 180); g.quadraticCurveTo(x0 + 14, 240, x0 + 2 - (i % 2) * 6, 300 + (i % 3) * 14); g.quadraticCurveTo(x0 + w, 240, x0 + w, 180); g.fill(); if (part !== 'body') { g.beginPath(); g.ellipse(x0, 380 + (i % 3) * 22, 16, 4, 0.4, 0, 7); g.fill(); } } };
+const SPECIES = {
+  bello: { c: '#e8a24a', c2: '#c27a2a', belly: '#fff3e0', ears: 'pointy', earS: 0.8, earIn: '#f6d8c0', head: 'dog', sn: 0.75, tail: 'up', tailS: 0.7, eyeCol: '#5a3010', mask: '#d9443a', cuff: '#d9443a', hr: 50,
+    post: (g, S) => { scarf(g, 392, 238, 34, '#d9443a'); badge(g, 344, 268, 17, '#d9443a', '⚡'); } },
+  bari: { c: '#e4eaf2', c2: '#a8b6c8', belly: '#ffffff', ears: 'pointy', earS: 0.85, earIn: '#bfe6f7', head: 'dog', sn: 0.85, tail: 'up', tailS: 0.75, eyeCol: '#4aa8e8', cuff: '#8fd0f5', hr: 50,
+    pattern: (g, S, part, x, y, r) => { g.fillStyle = 'rgba(90,110,140,.55)'; if (part === 'body') { g.beginPath(); g.ellipse(250, 214, 130, 28, 0, 0, 7); g.fill(); } if (part === 'head') { g.beginPath(); g.ellipse(x - r * 0.1, y - r * 0.6, r * 0.8, r * 0.38, 0, 0, 7); g.fill(); } },
+    headPost: (g, S, x, y, r) => { RA.p(g, `M${x - r * 0.4},${y - r * 0.42} L${x + r * 0.85},${y - r * 0.5}`, null, 6, '#3a5a7a'); RA.p(g, `M${x + r * 0.05},${y - r * 0.38} a${r * 0.32},${r * 0.26} 0 1 0 ${r * 0.62},0 a${r * 0.32},${r * 0.26} 0 1 0 ${-r * 0.62},0`, 'rgba(160,220,255,.55)', 5, '#3a5a7a'); },
+    post: (g, S) => { scarf(g, 392, 238, 34, '#8fd0f5'); badge(g, 344, 268, 17, '#2a7ab8', '❄'); } },
+  fuchsia: { c: '#f6f8fc', c2: '#c8d2e2', belly: '#ffffff', ears: 'pointy', earS: 0.9, earIn: '#dfe8f8', head: 'dog', sn: 1.05, tail: 'bushy', tailS: 0.95, tailTip: '#ffffff', eyeCol: '#7ab8f0', hr: 46, mask: '#7ab8f0', cuff: '#bfe6f7',
+    headPost: (g, S, x, y, r) => { RA.p(g, `M${x - r * 0.7},${y - r * 0.95} L${x - r * 0.5},${y - r * 1.35} L${x - r * 0.3},${y - r * 1.02} L${x - r * 0.1},${y - r * 1.45} L${x + r * 0.1},${y - r * 1.02} L${x + r * 0.3},${y - r * 1.32} L${x + r * 0.45},${y - r * 0.9} Z`, RA.lg(g, 0, y - r * 1.4, 0, y - r * 0.9, '#ffffff', '#9fd8ff'), 4); },
+    post: (g, S) => badge(g, 344, 268, 17, '#4aa8e8', '❄') },
+  luna: { c: '#a8b4c6', c2: '#6c7a92', belly: '#eef2f8', ears: 'pointy', earS: 1.05, earIn: '#e0c8c4', head: 'dog', sn: 1.0, tail: 'bushy', tailS: 0.9, eyeCol: '#f0c040', hr: 50, mask: '#3a4a7a', cuff: '#8aa0ff',
+    pattern: (g, S, part, x, y, r) => { g.fillStyle = 'rgba(50,55,75,.45)'; if (part === 'body') { g.beginPath(); g.ellipse(250, 212, 130, 24, 0, 0, 7); g.fill(); } if (part === 'head') { g.beginPath(); g.ellipse(x, y - r * 0.6, r * 0.7, r * 0.35, -0.1, 0, 7); g.fill(); } },
+    preHead: (g, S) => RA.p(g, 'M330,214 C340,184 370,170 398,180 L404,252 L384,264 L372,250 L356,262 L350,246 L332,250 L338,234 L322,232 Z', RA.lg(g, 0, 180, 0, 260, '#a8b4c6', '#eef2f8'), 5),
+    post: (g, S) => badge(g, 340, 272, 17, '#3a4a7a', '☾') },
+  tigo: { c: '#ee8a2c', c2: '#c4621a', belly: '#fbf4e6', ears: 'round', earS: 0.85, earIn: '#f6e4d4', head: 'cat', sn: 0.55, tail: 'long', tailL: 160, tailW: 12, tailTip: '#1e120c', ring: '#1e120c', whisk: true, eyeCol: '#e2a62a', nose: '#c4706a', hr: 56, mask: '#1a2a6a', cuff: '#1a2a6a',
+    pattern: stripes(10, '#1e120c'), post: (g, S) => badge(g, 344, 268, 17, '#1a2a6a', '⚡') },
+  leo: { c: '#e2ae5a', c2: '#b8843a', belly: '#f6e6c4', ears: 'round', earS: 0.7, head: 'cat', sn: 0.55, tail: 'tuft', tailL: 170, tailW: 10, tailTip: '#6a3a1a', whisk: true, eyeCol: '#c8902a', nose: '#9a5a4a', hr: 54, cuff: '#ffd35c',
+    mane: (g, S, x, y, r) => { const d = []; for (let i = 0; i <= 18; i++) { const a = -2.2 + i * 0.25, rr = r * (1.55 + (i % 2) * 0.25); d.push(`${x - r * 0.1 + Math.cos(a) * rr},${y + r * 0.15 + Math.sin(a) * rr}`); } RA.p(g, 'M' + d.join(' L') + 'Z', RA.rg(g, x, y, r * 0.5, r * 1.8, '#c8702a', '#8a4214'), 7); RA.fur(g, 'M' + d.join(' L') + 'Z', 'rgba(60,20,0,.35)', 80, 5, 18, 0.8); },
+    headPost: (g, S, x, y, r) => RA.p(g, `M${x - r * 0.6},${y - r * 0.85} L${x - r * 0.4},${y - r * 1.3} L${x - r * 0.15},${y - r * 0.95} L${x + r * 0.05},${y - r * 1.38} L${x + r * 0.25},${y - r * 0.95} L${x + r * 0.5},${y - r * 1.25} L${x + r * 0.55},${y - r * 0.8} Z`, RA.lg(g, 0, y - r * 1.4, 0, y - r * 0.8, '#fff3a0', '#e8a820'), 4),
+    post: (g, S) => badge(g, 340, 276, 17, '#b8402a', '♛') },
+  pandy: { c: '#f6f6f8', c2: '#d4d6de', belly: '#ffffff', ears: 'round', earCol: '#1c1c24', head: 'bear', sn: 0.35, tail: 'none', eyeCol: '#2a1a10', nose: '#1c1c24', hr: 58, legW: 46, top: 214, bot: 350, legCol: '#1c1c24', sock: '#1c1c24', paw: '#1c1c24', cuff: '#7ac85a',
+    pattern: (g, S, part, x, y, r) => { g.fillStyle = '#1c1c24'; if (part === 'body') { g.beginPath(); g.ellipse(330, 260, 40, 70, 0.3, 0, 7); g.fill(); } if (part === 'leg' || part === 'thigh') g.fillRect(0, 0, 512, 512); if (part === 'neck') { g.fillRect(300, 220, 80, 60); } if (part === 'head') { g.beginPath(); g.ellipse(x + r * 0.25, y - r * 0.18, r * 0.3, r * 0.22, -0.5, 0, 7); g.fill(); } },
+    post: (g, S) => { RA.p(g, 'M420,300 L470,150', null, 12, '#3a7a2a'); RA.p(g, 'M420,300 L470,150', null, 7, '#8ad05a'); badge(g, 300, 300, 16, '#2a7a2a', '☯'); } },
+  lotte: { c: '#f6f0e4', c2: '#d8ccb4', belly: '#fffaf0', ears: 'floppy', earCol: '#3a2e28', head: 'horse', sn: 0.35, tail: 'none', eyeCol: '#3a2010', hr: 44, legW: 24, legCol: '#3a2e28', sock: '#3a2e28', hoof: '#2a201c', muzCol: '#4a3a32', furLen: 0, cuff: '#ff8ac0',
+    pattern: (g, S, part) => { if (part !== 'body' && part !== 'thigh' && part !== 'neck') return; g.fillStyle = 'rgba(255,255,255,.9)'; g.strokeStyle = 'rgba(180,160,130,.6)'; g.lineWidth = 2; for (let i = 0; i < 60; i++) { const x = 110 + (i * 53) % 300, y = 190 + ((i * 37) % 170); g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.stroke(); } },
+    headPost: (g, S, x, y, r) => { RA.p(g, `M${x - r * 0.6},${y - r * 0.75} C${x - r * 0.3},${y - r * 1.15} ${x + r * 0.2},${y - r * 1.15} ${x + r * 0.45},${y - r * 0.7}`, '#fffaf0', 5); RA.p(g, `M${x - r * 0.2},${y - r * 1.05} l-14,-14 l4,18 l-14,6 l18,2 z M${x - r * 0.2},${y - r * 1.05} l14,-14 l-4,18 l14,6 l-18,2 z`, '#ff8ac0', 3); },
+    post: (g, S) => badge(g, 340, 274, 16, '#d0408a', '♥') },
+  zara: { c: '#fafafa', c2: '#d8d8dc', belly: '#ffffff', ears: 'pointy', earS: 0.8, head: 'horse', sn: 0.75, tail: 'tuft', tailL: 120, tailW: 8, tailTip: '#1a1a1e', eyeCol: '#3a2010', hr: 46, legW: 26, hoof: '#2a2a30', muzCol: '#2a2a30', cuff: '#b48aff', furLen: 0, top: 210, bot: 320,
+    pattern: (g, S, part, x, y, r) => { g.fillStyle = '#16161a'; if (part === 'head') { for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(x - r * 0.5 + i * r * 0.28, y - r * 0.3, 4, r * 0.7, 0.4, 0, 7); g.fill(); } return; } for (let i = 0; i < 16; i++) { const x0 = 110 + i * 20; g.beginPath(); g.moveTo(x0, 170); g.quadraticCurveTo(x0 + 16, 260, x0 + (i % 2 ? -10 : 10), 480); g.lineTo(x0 + 8, 480); g.quadraticCurveTo(x0 + 22, 260, x0 + 9, 170); g.fill(); } },
+    preHead: (g, S) => RA.p(g, 'M330,200 C350,150 380,130 410,128 L404,150 C380,160 358,184 350,214 Z', '#1a1a1e', 5),
+    post: (g, S) => badge(g, 330, 256, 15, '#7a4ac0', '✦') },
+  borsti: { c: '#6a4a36', c2: '#46301f', belly: '#8a6a52', ears: 'pointy', earS: 0.6, head: 'pig', sn: 0.9, tail: 'tuft', tailL: 60, tailW: 6, eyeCol: '#2a1408', nose: '#d89a8a', hr: 52, legW: 28, hoof: '#2a1a12', top: 214, bot: 340, cuff: '#e8a84a',
+    preHead: (g, S) => { for (let i = 0; i < 9; i++) RA.p(g, `M${300 + i * 12},${214 - i * 4} l6,-26 l6,24 z`, '#2a1a12', 0); },
+    headPost: (g, S, x, y, r, L) => { RA.p(g, `M${x + r * 0.3 + L},${y + r * 0.3} C${x + r * 0.5 + L},${y + r * 0.1} ${x + r * 0.6 + L},${y - r * 0.2} ${x + r * 0.5 + L},${y - r * 0.45}`, null, 9, '#3a2a20'); RA.p(g, `M${x + r * 0.3 + L},${y + r * 0.3} C${x + r * 0.5 + L},${y + r * 0.1} ${x + r * 0.6 + L},${y - r * 0.2} ${x + r * 0.5 + L},${y - r * 0.45}`, null, 6, '#fff6e0'); },
+    post: (g, S) => badge(g, 344, 270, 17, '#a8401a', '✊'), mask: '#e8a84a' },
+  ruby: { c: '#c8502a', c2: '#8a2e14', belly: '#2a120a', ears: 'pointy', earS: 0.7, earIn: '#ffffff', earTip: '#ffffff', head: 'cat', sn: 0.6, tail: 'ringed', tailL: 150, tailW: 18, ring: '#f3d9b8', tailTip: '#ff9a3c', eyeCol: '#3a1a08', hr: 50, legCol: '#2a120a', sock: '#2a120a', paw: '#1a0a06', cuff: '#ffb347',
+    pattern: (g, S, part, x, y, r) => { if (part === 'head') { g.fillStyle = '#fff4e6'; g.beginPath(); g.ellipse(x + r * 0.2, y - r * 0.5, r * 0.22, r * 0.12, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + r * 0.8, y + r * 0.3, r * 0.5, r * 0.32, 0, 0, 7); g.fill(); g.fillStyle = '#8a2e14'; g.beginPath(); g.ellipse(x + r * 0.3, y + r * 0.2, r * 0.12, r * 0.3, 0.2, 0, 7); g.fill(); } if (part === 'leg' || part === 'thigh') { g.fillStyle = '#2a120a'; g.fillRect(0, 380, 512, 120); } },
+    post: (g, S) => { badge(g, 342, 270, 17, '#c8502a', '🔥'); } },
+  kiki: { c: '#a4a6ae', c2: '#74767e', belly: '#f2f2f4', ears: 'pointy', earS: 0.6, head: 'dog', sn: 0.7, tail: 'ringed', tailL: 200, tailW: 11, ring: '#1c1c22', tailA: 0.2, eyeCol: '#f08a1a', eyeS: 1.4, nose: '#1c1c22', hr: 44, legW: 26, mask: '#1c1c22', cuff: '#5ac8a0', muzCol: '#ffffff',
+    post: (g, S) => badge(g, 340, 268, 15, '#2a8a6a', '☼') },
+  kalle: { c: '#8a8c94', c2: '#5c5e66', belly: '#2a2a30', ears: 'small', head: 'dog', sn: 0.8, tail: 'tuft', tailL: 50, tailW: 10, eyeCol: '#2a1408', hr: 48, legW: 34, top: 240, bot: 360, legCol: '#1e1e24', sock: '#1e1e24', paw: '#1a1a1e', muzCol: '#ffffff', cuff: '#d9443a',
+    pattern: (g, S, part, x, y, r) => { if (part === 'head') { g.fillStyle = '#ffffff'; g.fillRect(x - r * 1.2, y - r * 1.2, r * 3, r * 0.5); g.fillStyle = '#1a1a20'; g.beginPath(); g.ellipse(x + r * 0.2, y - r * 0.15, r * 1.2, r * 0.2, -0.05, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x + r * 0.2, y - r * 0.6, r * 1.1, r * 0.18, -0.05, 0, 7); g.fill(); } },
+    post: (g, S) => { RA.p(g, 'M360,250 l10,30 l-8,4 l14,26 l-6,-22 l8,-4 l-12,-28 z', '#ffd35c', 3); badge(g, 330, 286, 16, '#d9443a', '⚡'); } },
+  otto: { c: '#8a5a36', c2: '#5c3a20', belly: '#d8b894', ears: 'small', earS: 0.8, head: 'dog', sn: 0.45, tail: 'long', tailL: 150, tailW: 20, tailA: 0.35, eyeCol: '#2a1408', whisk: true, hr: 46, legW: 30, top: 260, bot: 370, x0: 120, x1: 360, cuff: '#3aa8a0', muzCol: '#e8d4bc',
+    post: (g, S) => { RA.p(g, 'M410,330 a40,40 0 1 0 0.1,0', RA.rg(g, 410, 370, 4, 40, '#ffffff', '#3a8ae8'), 6); badge(g, 410, 370, 16, '#1a4aa8', '★'); } },
+  mira: { c: '#b8b4bc', c2: '#8a8690', belly: '#f2eef4', ears: 'round', earS: 1.4, earIn: '#f4b8c8', head: 'dog', sn: 0.8, tail: 'long', tailL: 210, tailW: 6, tailA: 0.1, tailWave: 2, eyeCol: '#1a1010', nose: '#f08aa0', whisk: true, hr: 44, legW: 20, top: 290, bot: 390, x0: 150, x1: 340, mask: '#7a4ac0', cuff: '#7a4ac0',
+    post: (g, S) => badge(g, 330, 344, 14, '#7a4ac0', '✦') },
+  ivo: { c: '#c4a284', c2: '#9a7a5c', belly: '#f0dcc4', ears: 'small', earS: 0.7, head: 'dog', sn: 0.7, tail: 'none', eyeCol: '#1a1010', nose: '#1a1010', hr: 40, legW: 18, top: 290, bot: 400, x0: 160, x1: 340, cuff: '#e8a84a',
+    back: (g, S) => { const d = []; for (let i = 0; i <= 30; i++) { const a = Math.PI + i * Math.PI / 30, rr = i % 2 ? 128 : 160; d.push(`${250 + Math.cos(a) * rr},${360 + Math.sin(a) * rr * 0.7}`); } RA.p(g, 'M' + d.join(' L') + 'Z', RA.lg(g, 0, 240, 0, 380, '#6a4a30', '#3a2414'), 6); g.strokeStyle = '#f0dcc4'; g.lineWidth = 2.5; for (let i = 0; i < 40; i++) { const a = Math.PI + 0.2 + (i / 40) * 2.7, r0 = 60 + (i % 4) * 16; g.beginPath(); g.moveTo(250 + Math.cos(a) * r0, 360 + Math.sin(a) * r0 * 0.7); g.lineTo(250 + Math.cos(a) * (r0 + 40), 360 + Math.sin(a) * (r0 + 40) * 0.7); g.stroke(); } },
+    post: (g, S) => badge(g, 320, 350, 14, '#a84a1a', '✸'), mask: '#e8a84a' },
+  pango: { c: '#a87a4a', c2: '#7a5430', belly: '#e8d0b0', ears: 'none', head: 'dog', sn: 1.4, tail: 'long', tailL: 170, tailW: 26, tailA: 0.6, eyeCol: '#1a1010', nose: '#3a2418', hr: 36, legW: 26, top: 240, bot: 370, cuff: '#4ab8a8',
+    pattern: (g, S, part) => { if (part !== 'body' && part !== 'thigh' && part !== 'neck') return; g.strokeStyle = '#4a2e18'; g.lineWidth = 3; for (let y = 170; y < 400; y += 22) for (let x = 90 + ((y / 22) % 2) * 15; x < 420; x += 30) { g.fillStyle = (x + y) % 3 ? '#b8884e' : '#a07440'; g.beginPath(); g.moveTo(x - 15, y); g.quadraticCurveTo(x, y + 26, x + 15, y); g.closePath(); g.fill(); g.stroke(); } },
+    post: (g, S) => badge(g, 344, 292, 15, '#2a8a7a', '⛨'), mask: '#4ab8a8' },
+  emil: { c: '#c8662a', c2: '#94441a', belly: '#f4dcc0', ears: 'pointy', earS: 0.6, earTip: '#94441a', head: 'dog', sn: 0.55, tail: 'up', tailS: 1.15, eyeCol: '#1a1010', hr: 42, legW: 22, top: 290, bot: 390, x0: 160, x1: 330, mask: '#2a8a4a', cuff: '#2a8a4a', whisk: true,
+    post: (g, S) => { RA.p(g, 'M392,384 a18,20 0 1 0 0.1,0', '#a8682a', 5); RA.p(g, 'M376,382 C380,368 404,368 410,382 Z', '#6a3a14', 4); badge(g, 316, 344, 14, '#2a8a4a', '🌰'); } },
+  elli: { c: '#9ea4b0', c2: '#6e7482', belly: '#b4bac4', ears: 'big', earIn: '#d8a8b0', head: 'ele', sn: 0.2, tail: 'tuft', tailL: 90, tailW: 7, tailTip: '#3a3a44', eyeCol: '#2a1a14', hr: 72, legW: 56, hoof: '#d8d8d0', top: 190, bot: 350, x0: 120, x1: 360, hx: 386, hy: 200, nose: false, furLen: 0, muzCol: false, cuff: '#ff8ac0',
+    pattern: (g, S, part) => { g.strokeStyle = 'rgba(60,60,70,.3)'; g.lineWidth = 2; for (let i = 0; i < 30; i++) { const x = 100 + (i * 37) % 320, y = 200 + (i * 53) % 260; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 10, y + 4, x + 20, y); g.stroke(); } },
+    headPost: (g, S, x, y, r) => { const d = `M${x + r * 0.55},${y - r * 0.1} C${x + r * 1.1},${y + r * 0.2} ${x + r * 1.05},${y + r * 1.2} ${x + r * 0.95},${y + r * 1.9} C${x + r * 0.9},${y + r * 2.25} ${x + r * 1.2},${y + r * 2.3} ${x + r * 1.25},${y + r * 2.05} L${x + r * 1.05},${y + r * 2.0} C${x + r * 1.15},${y + r * 1.2} ${x + r * 1.2},${y + r * 0.3} ${x + r * 0.7},${y - r * 0.4} Z`; RA.p(g, d, RA.lg(g, x, y, x + r * 1.2, y + r * 2, '#9ea4b0', '#6e7482'), 7); g.strokeStyle = 'rgba(40,40,50,.4)'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { const yy = y + r * 0.3 + i * r * 0.18; g.beginPath(); g.moveTo(x + r * 0.88, yy); g.lineTo(x + r * 1.12, yy + 3); g.stroke(); } RA.p(g, `M${x + r * 0.55},${y + r * 0.55} C${x + r * 0.7},${y + r * 0.9} ${x + r * 0.95},${y + r * 0.95} ${x + r * 1.15},${y + r * 0.8} L${x + r * 0.6},${y + r * 0.65}Z`, '#fffbe8', 4); RA.p(g, `M${x - r * 0.4},${y - r * 0.85} l-14,-16 l4,20 l-16,6 l20,2 z M${x - r * 0.4},${y - r * 0.85} l14,-16 l-4,20 l16,6 l-20,2 z`, '#ff8ac0', 3); },
+    post: (g, S) => badge(g, 330, 266, 18, '#d0408a', '♥') },
+};
+
+// ===== Vögel (aufrecht, Blick nach rechts) =====
+function bird(g, S) {
+  const c = S.c, c2 = S.c2 || RA.mix(c, '#000000', 0.3), bl = S.belly || RA.mix(c, '#ffffff', 0.5), cx = S.cx || 250, top = S.top || 150, bot = S.bot || 400, w = S.w || 110, foot = 474;
+  RA.shadow(g, cx, w + 20);
+  if (S.back) S.back(g, S);
+  // Schwanzfedern
+  if (S.tail !== false) { const tl = S.tailL || 110; RA.p(g, `M${cx - w * 0.4},${bot - 60} C${cx - w * 0.9},${bot - 10} ${cx - w * 0.9 - tl * 0.6},${bot + tl * 0.3} ${cx - w * 0.6 - tl * 0.5},${bot + tl * 0.55} C${cx - w * 0.5},${bot + tl * 0.4} ${cx - w * 0.2},${bot + 10} ${cx - w * 0.05},${bot - 20} Z`, RA.lg(g, 0, bot - 60, 0, bot + tl, c2, S.tailCol || c2), 6); }
+  // Beine
+  const legH = foot - bot, lx = [cx - w * 0.15, cx + w * 0.2];
+  lx.forEach((x, i) => { RA.p(g, `M${x},${bot - 10} L${x + (S.knee || 0)},${bot + legH * 0.5} L${x},${foot - 6}`, null, (S.legW || 8) + 6); RA.p(g, `M${x},${bot - 10} L${x + (S.knee || 0)},${bot + legH * 0.5} L${x},${foot - 6}`, null, S.legW || 8, S.legCol || '#e8a040'); RA.p(g, `M${x - 16},${foot} L${x},${foot - 8} L${x + 22},${foot} M${x},${foot - 8} L${x + 6},${foot + 1}`, null, 5, S.legCol || '#e8a040'); if (S.cuff) RA.p(g, `M${x - 8},${bot + legH * 0.3} l16,0 l0,12 l-16,0z`, S.cuff, 3); });
+  // Körper
+  const body = `M${cx},${top + 40} C${cx + w * 1.05},${top + 30} ${cx + w * 1.05},${bot - 30} ${cx + w * 0.2},${bot} C${cx - w * 0.5},${bot + 10} ${cx - w * 1.0},${bot - 50} ${cx - w * 0.85},${top + (bot - top) * 0.45} C${cx - w * 0.7},${top + 40} ${cx - w * 0.3},${top + 30} ${cx},${top + 40} Z`;
+  RA.p(g, body, RA.lg(g, cx - w, 0, cx + w, 0, c2, c));
+  RA.clip(g, body, () => { g.fillStyle = bl; g.beginPath(); g.ellipse(cx + w * 0.45, top + (bot - top) * 0.6, w * 0.5, (bot - top) * 0.42, 0.1, 0, 7); g.fill(); if (S.pattern) S.pattern(g, S, 'body'); });
+  RA.fur(g, body, 'rgba(20,10,0,.18)', 90, 3, 9, 1.3); RA.shade(g, body, cx - w, top, cx + w, bot, 0.22); RA.p(g, body, null, 7);
+  // Flügel (angelegt)
+  const wg = `M${cx - w * 0.1},${top + 70} C${cx + w * 0.4},${top + 80} ${cx + w * 0.3},${bot - 60} ${cx - w * 0.2},${bot - 10} C${cx - w * 0.5},${bot + 20} ${cx - w * 0.9},${bot + 30} ${cx - w * 1.1},${bot + 10} C${cx - w * 0.8},${bot - 40} ${cx - w * 0.6},${top + 90} ${cx - w * 0.1},${top + 70} Z`;
+  RA.p(g, wg, RA.lg(g, 0, top + 70, 0, bot + 20, S.wing || c2, RA.mix(S.wing || c2, '#000000', 0.25)));
+  RA.clip(g, wg, () => { g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(cx - w * 0.2 - i * 12, top + 100 + i * 20); g.quadraticCurveTo(cx - w * 0.5 - i * 10, bot - 20, cx - w * 1.05 + i * 6, bot + 12); g.stroke(); } if (S.wingTip) { g.fillStyle = S.wingTip; g.beginPath(); g.ellipse(cx - w * 0.9, bot, w * 0.4, 30, -0.4, 0, 7); g.fill(); } });
+  RA.p(g, wg, null, 6);
+  // Kopf
+  const hx = S.hx || cx + w * 0.45, hy = S.hy || top + 10, hr = S.hr || 56;
+  if (S.neck) S.neck(g, S);
+  if (S.crest) S.crest(g, S, hx, hy, hr);
+  const hd = `M${hx},${hy - hr} C${hx + hr * 1.1},${hy - hr} ${hx + hr * 1.1},${hy + hr * 0.9} ${hx},${hy + hr * 0.95} C${hx - hr * 1.1},${hy + hr} ${hx - hr * 1.1},${hy - hr} ${hx},${hy - hr} Z`;
+  RA.p(g, hd, RA.lg(g, 0, hy - hr, 0, hy + hr, S.headCol || c, S.headCol2 || c2));
+  RA.clip(g, hd, () => { if (S.face) S.face(g, S, hx, hy, hr); });
+  RA.shade(g, hd, hx - hr, hy - hr, hx + hr, hy + hr, 0.18); RA.p(g, hd, null, 7);
+  const ex = hx + hr * 0.3, ey = hy - hr * 0.15;
+  if (S.mask) RA.p(g, `M${ex - hr * 0.5},${ey} C${ex - hr * 0.25},${ey - hr * 0.38} ${ex + hr * 0.35},${ey - hr * 0.36} ${ex + hr * 0.5},${ey - hr * 0.08} C${ex + hr * 0.35},${ey + hr * 0.3} ${ex - hr * 0.3},${ey + hr * 0.3} ${ex - hr * 0.5},${ey} Z M${ex - hr * 0.5},${ey} L${ex - hr * 0.85},${ey - hr * 0.2} L${ex - hr * 0.8},${ey + hr * 0.1} Z`, S.mask, 4);
+  RA.eye(g, ex, ey, hr * 0.16, S.eyeCol || '#3a2010');
+  RA.p(g, `M${ex - hr * 0.25},${ey - hr * 0.28} L${ex + hr * 0.25},${ey - hr * 0.2}`, null, 4);
+  // Schnabel
+  const bx = hx + hr * 0.75, by = hy + hr * 0.05, bt = S.beak || 'short', BL = S.beakL || 46, bc = S.beakCol || '#f0a030';
+  if (bt === 'hook') { RA.p(g, `M${bx - 6},${by - 18} C${bx + BL * 0.6},${by - 22} ${bx + BL},${by - 4} ${bx + BL * 0.85},${by + 18} C${bx + BL * 0.7},${by + 8} ${bx + BL * 0.5},${by + 4} ${bx + BL * 0.3},${by + 6} L${bx - 6},${by + 12} Z`, RA.lg(g, bx, 0, bx + BL, 0, bc, RA.mix(bc, '#000000', 0.25)), 5); }
+  else if (bt === 'big') { RA.p(g, `M${bx - 10},${by - 26} C${bx + BL * 0.5},${by - 40} ${bx + BL},${by - 20} ${bx + BL * 1.05},${by + 6} C${bx + BL * 0.6},${by + 2} ${bx + BL * 0.3},${by} ${bx - 8},${by + 2} Z`, RA.lg(g, bx, 0, bx + BL, 0, '#f4d03a', '#ff8a2a', '#e0402a'), 5); RA.p(g, `M${bx - 8},${by + 2} C${bx + BL * 0.4},${by + 4} ${bx + BL * 0.8},${by + 6} ${bx + BL * 1.05},${by + 6} C${bx + BL * 0.7},${by + 24} ${bx + BL * 0.3},${by + 26} ${bx - 8},${by + 22} Z`, RA.lg(g, bx, 0, bx + BL, 0, '#7ac850', '#f4d03a'), 5); RA.p(g, `M${bx + BL * 0.95},${by - 6} L${bx + BL * 1.05},${by + 6}`, null, 0); }
+  else if (bt === 'bent') { RA.p(g, `M${bx - 8},${by - 14} C${bx + BL * 0.5},${by - 16} ${bx + BL * 0.7},${by} ${bx + BL * 0.75},${by + 26} C${bx + BL * 0.6},${by + 30} ${bx + BL * 0.4},${by + 12} ${bx - 6},${by + 12} Z`, '#f4d0c8', 5); RA.p(g, `M${bx + BL * 0.45},${by - 8} C${bx + BL * 0.65},${by} ${bx + BL * 0.72},${by + 16} ${bx + BL * 0.75},${by + 26} C${bx + BL * 0.6},${by + 30} ${bx + BL * 0.5},${by + 14} ${bx + BL * 0.35},${by + 6} Z`, '#1a1a1e', 0); }
+  else { RA.p(g, `M${bx - 8},${by - 12} C${bx + BL * 0.6},${by - 12} ${bx + BL},${by} ${bx + BL},${by + 2} C${bx + BL * 0.6},${by + 8} ${bx + BL * 0.3},${by + 12} ${bx - 8},${by + 12} Z`, RA.lg(g, bx, 0, bx + BL, 0, bc, RA.mix(bc, '#000000', 0.2)), 5); RA.p(g, `M${bx - 4},${by + 2} L${bx + BL * 0.8},${by + 3}`, null, 3); }
+  if (S.post) S.post(g, S, hx, hy, hr);
+}
+SPECIES.karla = { fn: g => bird(g, { c: '#2a2e48', c2: '#14162a', belly: '#3a3e5a', wing: '#1c1e34', beak: 'short', beakL: 60, beakCol: '#3a3a40', legCol: '#2a2a30', eyeCol: '#3a2010', hr: 54, mask: '#4ab8ff', cuff: '#4ab8ff', pattern: (g) => { g.fillStyle = 'rgba(120,140,255,.2)'; g.fillRect(150, 150, 200, 60); }, post: (g, S, hx, hy, hr) => { RA.p(g, `M${hx - hr * 0.7},${hy - hr * 0.75} L${hx + hr * 0.6},${hy - hr * 0.95}`, null, 5); RA.p(g, `M${hx - hr * 0.1},${hy - hr * 0.9} a14,12 0 1 0 28,-2 a14,12 0 1 0 -28,2 M${hx + hr * 0.35},${hy - hr * 0.95} a14,12 0 1 0 28,-2 a14,12 0 1 0 -28,2`, 'rgba(150,220,255,.6)', 4); badge(g, 300, 290, 16, '#2a4aa8', '✉'); } }) };
+SPECIES.pavo = { fn: g => bird(g, { c: '#2a6ad0', c2: '#1a4a9a', belly: '#3a8ae8', wing: '#8a6a3a', wingTip: '#3a2a1a', beak: 'short', beakL: 36, beakCol: '#c8b89a', legCol: '#a08a6a', hr: 44, top: 170, w: 90, tail: false, mask: '#ffd35c', cuff: '#ffd35c',
+  back: (g) => { for (let i = 0; i < 15; i++) { const a = -2.9 + i * 0.19, L = 200, x = 200 + Math.cos(a) * L, y = 330 + Math.sin(a) * L * 0.95; RA.p(g, `M200,330 L${x},${y}`, null, 4, '#3a6a3a'); const gr = RA.rg(g, x, y, 2, 30, '#1a2a8a', '#2ab8b0', '#3a9a4a'); RA.p(g, `M${x},${y - 30} C${x + 26},${y - 20} ${x + 26},${y + 20} ${x},${y + 30} C${x - 26},${y + 20} ${x - 26},${y - 20} ${x},${y - 30} Z`, gr, 3); g.fillStyle = '#ffd35c'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); g.fillStyle = '#1a1a6a'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } },
+  neck: (g) => RA.p(g, 'M250,250 C260,200 270,160 290,130 L330,150 C310,180 300,220 296,260 Z', RA.lg(g, 0, 130, 0, 260, '#2a6ad0', '#1a4a9a'), 6),
+  crest: (g, S, hx, hy, hr) => { for (let i = 0; i < 5; i++) { const x = hx - 10 + i * 8, y = hy - hr - 40; RA.p(g, `M${hx},${hy - hr + 6} L${x},${y}`, null, 3); g.fillStyle = '#2ab8b0'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } },
+  face: (g, S, hx, hy, hr) => { g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(hx + hr * 0.3, hy - hr * 0.35, hr * 0.5, hr * 0.12, 0, 0, 7); g.fill(); },
+  hx: 320, hy: 120, post: (g) => badge(g, 300, 300, 15, '#1a4a9a', '◉') }) };
+SPECIES.flora = { fn: g => bird(g, { c: '#ff8ab0', c2: '#e05a88', belly: '#ffb4cc', wing: '#e05a88', wingTip: '#1a1a1e', beak: 'bent', beakL: 70, legCol: '#e8708e', legW: 7, bot: 300, top: 170, w: 100, knee: 14, hr: 34, hx: 380, hy: 90, mask: '#7a4ac0', cuff: '#7a4ac0', tailL: 60,
+  neck: (g) => { RA.p(g, 'M300,220 C340,200 320,150 330,120 C340,90 370,80 380,90 L384,110 C364,110 356,140 360,170 C366,220 330,250 300,250 Z', RA.lg(g, 0, 80, 0, 250, '#ff8ab0', '#e05a88'), 6); }, post: (g) => badge(g, 296, 236, 14, '#c0408a', '❀') }) };
+SPECIES.pino = { fn: g => drawPenguinHero(g) };
+SPECIES.tuki = { fn: g => bird(g, { c: '#1e1c22', c2: '#0c0b10', belly: '#1e1c22', wing: '#14131a', beak: 'big', beakL: 110, legCol: '#5a8ad0', hr: 50, tail: true, tailL: 90, eyeCol: '#2a1a10', mask: '#ff6a2a', cuff: '#ff6a2a',
+  face: (g, S, hx, hy, hr) => { g.fillStyle = '#fff3c0'; g.beginPath(); g.ellipse(hx + hr * 0.2, hy + hr * 0.6, hr * 0.8, hr * 0.5, 0, 0, 7); g.fill(); g.fillStyle = '#7ac0e8'; g.beginPath(); g.ellipse(hx + hr * 0.3, hy - hr * 0.15, hr * 0.32, hr * 0.28, 0, 0, 7); g.fill(); },
+  pattern: (g) => { g.fillStyle = '#fff3c0'; g.beginPath(); g.ellipse(330, 210, 60, 40, 0, 0, 7); g.fill(); g.fillStyle = '#e0402a'; g.beginPath(); g.ellipse(280, 400, 60, 16, 0, 0, 7); g.fill(); }, post: (g) => badge(g, 290, 310, 15, '#e0402a', '✿') }) };
+SPECIES.aero = { fn: g => bird(g, { c: '#6a4a2a', c2: '#3e2812', belly: '#7a5a38', wing: '#4a3018', wingTip: '#2a1a0a', beak: 'hook', beakL: 56, beakCol: '#f4c030', legCol: '#f4c030', legW: 10, hr: 52, headCol: '#ffffff', headCol2: '#e8e4dc', eyeCol: '#c8902a', tailCol: '#ffffff', mask: '#2a5ad0', cuff: '#2a5ad0',
+  pattern: (g) => { g.fillStyle = 'rgba(255,255,255,.08)'; }, post: (g, S, hx, hy, hr) => { RA.p(g, `M${hx - hr * 0.2},${hy - hr * 0.45} L${hx + hr * 0.75},${hy - hr * 0.35}`, null, 7); badge(g, 300, 290, 16, '#2a5ad0', '✈'); } }) };
+SPECIES.nova = { fn: g => bird(g, { c: '#ff6a2a', c2: '#d83a1a', belly: '#ffc04a', wing: '#ff4a1a', wingTip: '#ffd35c', beak: 'hook', beakL: 44, beakCol: '#ffd35c', legCol: '#ffb030', hr: 50, eyeCol: '#ffd35c', tail: false, mask: '#8a1a1a', cuff: '#ffd35c',
+  back: (g) => { for (let i = 0; i < 9; i++) { const a = 3.0 + i * 0.15, L = 140 + (i % 3) * 30, x = 190 + Math.cos(a) * L, y = 370 + Math.sin(a) * L * 0.9; RA.p(g, `M180,370 C${(180 + x) / 2 - 20},${(370 + y) / 2 + 30} ${x + 20},${y - 20} ${x},${y} C${x + 30},${y - 10} ${(180 + x) / 2 + 20},${(370 + y) / 2 - 10} 190,360 Z`, RA.lg(g, 180, 370, x, y, '#ff4a1a', '#ffb030', '#fff3a0'), 4); } },
+  crest: (g, S, hx, hy, hr) => { for (let i = 0; i < 4; i++) { const x = hx - 30 - i * 16, y = hy - hr - 36 + i * 12; RA.p(g, `M${hx - 14},${hy - hr + 18} Q${x + 30},${y + 30} ${x},${y} Q${x + 34},${y + 10} ${hx + 6},${hy - hr + 12} Z`, RA.lg(g, 0, y, 0, hy, '#fff3a0', '#ff8a2a'), 3); } },
+  post: (g) => badge(g, 296, 290, 16, '#c83a1a', '✹') }) };
+// Pinguin-Held
+function drawPenguinHero(g) { drawPenguinR(g); RA.p(g, 'M278,146 C290,132 320,132 330,148 C322,164 296,166 280,158 Z M278,146 L258,136 L262,154 Z', '#d9443a', 4); RA.eye(g, 302, 150, 8, '#3a2010'); RA.p(g, 'M200,476 m0,0', null, 0); badge(g, 258, 260, 16, '#d9443a', '❄'); [[216, 440], [272, 444]].forEach(([x, y]) => RA.p(g, `M${x},${y} l22,0 l0,10 l-22,0z`, '#d9443a', 3)); }
+
+SPECIES.axel = { c: '#f6a8c4', c2: '#d8789a', belly: '#ffd4e2', ears: 'none', head: 'dog', sn: 0.25, muzH: 0.45, tail: 'long', tailL: 170, tailW: 22, tailA: 0.25, tailH: 0.6, eyeCol: '#1a1010', nose: false, hr: 50, headK: 1.3, legW: 20, top: 330, bot: 410, x0: 150, x1: 330, mask: '#2aa8c8', cuff: '#2aa8c8', furLen: 0,
+  mane: (g, S, x, y, r) => { [[-0.6, -0.9], [-0.25, -1.1], [0.1, -1.05]].forEach(([a, b], i) => { const px = x + r * a, py = y + r * b; RA.p(g, `M${px + 10},${py + 30} C${px - 10},${py} ${px - 30},${py - 20} ${px - 40},${py - 30} C${px - 20},${py - 30} ${px},${py - 10} ${px + 20},${py + 20} Z`, '#e8507a', 4); for (let k = 0; k < 4; k++) { g.strokeStyle = '#ff7aa0'; g.lineWidth = 3; g.beginPath(); g.moveTo(px - 8 - k * 8, py - 2 - k * 7); g.lineTo(px - 14 - k * 8, py - 14 - k * 7); g.stroke(); } }); },
+  headPost: (g, S, x, y, r) => RA.p(g, `M${x + r * 0.35},${y + r * 0.45} C${x + r * 0.6},${y + r * 0.62} ${x + r * 0.95},${y + r * 0.55} ${x + r * 1.05},${y + r * 0.35}`, null, 4),
+  post: (g) => badge(g, 320, 370, 14, '#1a7a9a', '≈') };
+SPECIES.theo = { c: '#7ab84a', c2: '#4a8a2a', belly: '#e0d890', ears: 'none', head: 'dog', sn: 0.4, tail: 'tuft', tailL: 30, tailW: 8, eyeCol: '#2a1a10', nose: false, hr: 38, legW: 40, top: 310, bot: 400, x0: 150, x1: 340, hx: 420, hy: 300, mask: '#d9443a', cuff: '#d9443a', furLen: 0,
+  mid: (g) => { const sd = 'M120,360 C110,250 200,190 280,196 C360,200 400,270 392,360 Z'; RA.p(g, sd, RA.rg(g, 250, 250, 20, 180, '#a87a3a', '#6a4a1a'), 8); RA.clip(g, sd, () => { g.strokeStyle = '#4a2e10'; g.lineWidth = 5; [[250, 240], [190, 280], [310, 280], [180, 340], [250, 320], [320, 340]].forEach(([x, y]) => { g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g.lineTo(x + Math.cos(a) * 36, y + Math.sin(a) * 30); } g.closePath(); g.stroke(); g.fillStyle = 'rgba(255,220,140,.25)'; g.fill(); }); }); RA.p(g, 'M116,360 C200,380 320,380 396,360 L396,372 C320,392 200,392 116,372 Z', '#e0d890', 6); },
+  post: (g) => badge(g, 250, 260, 20, '#d9443a', '⛨') };
+SPECIES.erhard = { fn: g => {
+  const c = '#a8987a', c2 = '#7a6a50', f = '#e8dcc4'; RA.shadow(g, 250, 120);
+  RA.p(g, 'M60,90 C200,70 320,76 460,92', null, 22); RA.p(g, 'M60,90 C200,70 320,76 460,92', null, 14, '#7a5a3a'); RA.p(g, 'M140,84 l-20,-30 M360,82 l20,-34', null, 6, '#4a8a3a');
+  const body = 'M190,170 C170,240 172,340 200,400 C220,440 290,444 312,400 C340,340 336,240 314,170 C290,140 214,140 190,170 Z'; RA.p(g, body, RA.lg(g, 0, 150, 0, 440, c, c2)); RA.fur(g, body, 'rgba(40,30,10,.3)', 160, 9, 14, 1.5); RA.p(g, body, null, 7);
+  [['M200,180 C170,140 150,110 150,92', 0], ['M300,180 C330,140 350,110 352,92', 1]].forEach(([d]) => { RA.p(g, d, null, 34); RA.p(g, d, null, 26, c); });
+  [[150, 92], [352, 92]].forEach(([x, y]) => RA.p(g, `M${x - 12},${y + 8} C${x - 16},${y - 14} ${x},${y - 18} ${x + 4},${y - 4} M${x},${y + 8} C${x + 2},${y - 14} ${x + 16},${y - 16} ${x + 16},${y}`, null, 5, '#f4ead0'));
+  [[210, 430], [292, 430]].forEach(([x, y]) => { RA.p(g, `M${x - 22},${y - 30} C${x - 30},${y + 10} ${x + 20},${y + 20} ${x + 26},${y - 20} Z`, c2); RA.p(g, `M${x - 10},${y + 8} l-4,30 M${x + 4},${y + 10} l0,30 M${x + 16},${y + 6} l6,28`, null, 5, '#f4ead0'); });
+  const hd = 'M196,140 C190,80 230,60 256,60 C290,60 320,84 314,140 C306,186 206,186 196,140 Z'; RA.p(g, hd, RA.lg(g, 0, 60, 0, 186, c, c2));
+  RA.clip(g, hd, () => { g.fillStyle = f; g.beginPath(); g.ellipse(256, 126, 50, 40, 0, 0, 7); g.fill(); g.fillStyle = '#4a3420'; [[226, 120], [286, 120]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 22, 11, x < 256 ? 0.35 : -0.35, 0, 7); g.fill(); }); });
+  RA.p(g, hd, null, 7); RA.eye(g, 226, 120, 7, '#3a2010'); RA.eye(g, 286, 120, 7, '#3a2010'); RA.p(g, 'M248,140 C252,136 262,136 266,140 C262,146 252,146 248,140 Z', '#2a1a10', 3); RA.p(g, 'M240,156 C250,164 266,164 274,156', null, 4);
+  RA.p(g, 'M206,112 C220,96 240,96 252,108 C262,96 284,96 300,112 L300,126 C284,116 266,118 256,126 C246,118 226,116 206,126 Z', '#3a9a5a', 4); badge(g, 256, 250, 18, '#2a7a4a', 'Z'); } };
+SPECIES.fritz = { fn: g => {
+  const c = '#5fbf4a', c2 = '#3a8a2a', bl = '#e8f0b0'; RA.shadow(g, 260, 150);
+  const leg = 'M150,470 C110,440 130,360 200,350 C250,350 270,400 240,440 C220,466 190,476 150,470 Z'; RA.p(g, leg, RA.lg(g, 0, 350, 0, 470, c, c2)); RA.p(g, 'M120,474 l-30,4 M130,474 l-16,12 M148,474 l0,14', null, 7, c2);
+  const body = 'M150,420 C120,320 170,220 260,210 C340,206 390,280 380,380 C376,440 330,466 270,466 C210,466 160,456 150,420 Z'; RA.p(g, body, RA.lg(g, 0, 210, 0, 466, c, c2)); RA.clip(g, body, () => { g.fillStyle = bl; g.beginPath(); g.ellipse(310, 390, 70, 80, 0, 0, 7); g.fill(); g.fillStyle = '#2a6a1a'; [[200, 270, 18], [240, 320, 12], [180, 360, 14], [290, 250, 10]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); }); RA.shade(g, body, 150, 210, 380, 466, 0.25); RA.p(g, body, null, 7);
+  RA.p(g, 'M330,330 C350,380 360,430 350,466 L388,470 C392,430 380,380 360,330 Z', c, 6); RA.p(g, 'M340,470 l-12,8 M352,472 l0,12 M366,470 l14,8', null, 6, c2);
+  const hd = 'M220,220 C210,150 270,110 330,120 C390,130 420,180 410,230 C400,270 340,280 290,276 C250,272 224,256 220,220 Z'; RA.p(g, hd, RA.lg(g, 0, 110, 0, 280, c, c2)); RA.clip(g, hd, () => { g.fillStyle = bl; g.beginPath(); g.ellipse(330, 270, 80, 26, 0, 0, 7); g.fill(); }); RA.p(g, hd, null, 7);
+  [[290, 120], [370, 130]].forEach(([x, y]) => { RA.p(g, `M${x - 30},${y + 10} C${x - 30},${y - 34} ${x + 30},${y - 34} ${x + 30},${y + 10} Z`, c, 6); RA.eye(g, x, y - 2, 16, '#c8a020'); });
+  RA.p(g, 'M266,98 C300,80 340,86 400,112 L396,132 C340,108 300,104 266,118 Z', '#d9443a', 4); RA.p(g, 'M264,108 C230,100 210,120 200,140 L220,140 C230,126 246,118 266,118 Z', '#d9443a', 4);
+  RA.p(g, 'M260,236 C300,256 360,256 400,226', null, 5); badge(g, 230, 330, 18, '#2a7a1a', '≋'); } };
+SPECIES.sepp = { fn: g => {
+  const c = '#8a96a8', c2 = '#5c6878', bl = '#c8d0dc'; RA.shadow(g, 250, 190);
+  const body = 'M70,440 C70,400 140,380 210,360 C260,300 270,200 320,160 C370,130 430,160 440,210 C450,260 420,300 400,330 C390,400 370,450 330,466 C240,476 120,476 70,440 Z';
+  RA.p(g, body, RA.lg(g, 0, 150, 0, 470, c, c2)); RA.clip(g, body, () => { g.fillStyle = bl; g.beginPath(); g.ellipse(360, 380, 60, 100, -0.2, 0, 7); g.fill(); g.fillStyle = 'rgba(40,50,60,.35)'; [[150, 420], [200, 400], [260, 380], [120, 440], [230, 440]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }); }); RA.fur(g, body, 'rgba(255,255,255,.15)', 60, 5, 12, 2.6); RA.shade(g, body, 0, 150, 0, 470, 0.25); RA.p(g, body, null, 7);
+  RA.p(g, 'M70,440 C40,430 20,450 18,470 C40,470 60,462 76,456 Z M76,452 C50,470 40,490 60,492 C76,480 84,466 86,456 Z', c2, 6);
+  RA.p(g, 'M350,360 C360,410 380,440 410,456 C380,466 340,456 330,420 Z', c2, 6);
+  RA.p(g, 'M366,176 C380,160 410,160 418,176', null, 0);
+  RA.clip(g, body, () => { g.fillStyle = bl; g.beginPath(); g.ellipse(424, 226, 34, 26, 0, 0, 7); g.fill(); });
+  RA.p(g, 'M430,206 C440,200 452,202 452,212 C450,220 440,222 434,218 Z', '#1a1a20', 3); RA.p(g, 'M420,232 C430,240 444,238 450,230', null, 3.5);
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6; [[420, 226, 476, 214], [420, 230, 480, 232], [420, 234, 472, 248]].forEach(([a, b, c3, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c3, d); g.stroke(); });
+  RA.p(g, 'M354,190 C366,174 404,172 412,192 C402,210 370,210 354,198 Z M354,190 L332,180 L336,200 Z', '#d9443a', 4); RA.eye(g, 392, 192, 10, '#2a1a10');
+  RA.p(g, 'M316,262 C350,276 390,276 410,262 L410,280 C390,296 350,296 316,282 Z', '#d9443a', 5); badge(g, 360, 300, 16, '#d9443a', '⚓');
+  RA.p(g, 'M440,140 a24,24 0 1 0 0.1,0', RA.rg(g, 440, 164, 3, 24, '#ffffff', '#ff6a8a'), 5); } };
+SPECIES.dori = { fn: g => {
+  const c = '#7ab8e8', c2 = '#4a88c0', bl = '#eef6fc'; g.fillStyle = 'rgba(0,0,0,.15)'; g.beginPath(); g.ellipse(250, 484, 200, 12, 0, 0, 7); g.fill();
+  RA.p(g, 'M40,470 C100,430 140,470 200,450 C260,430 300,470 360,450 C420,430 460,470 480,460 L480,490 L40,490 Z', RA.lg(g, 0, 430, 0, 490, '#9ad8f8', '#3a98d8'), 6);
+  const body = 'M70,330 C120,240 240,190 340,200 C400,206 440,230 470,250 C480,256 480,266 470,270 L430,274 C400,320 330,360 250,370 C180,378 120,370 90,360 C70,356 60,344 70,330 Z';
+  RA.p(g, 'M100,350 C70,320 40,330 20,300 C40,350 30,380 16,404 C50,390 80,370 110,368 Z', c2, 6);
+  RA.p(g, 'M270,210 C270,160 300,130 320,120 C320,160 320,190 330,208 Z', c2, 6);
+  RA.p(g, body, RA.lg(g, 0, 200, 0, 370, c, c2)); RA.clip(g, body, () => { g.fillStyle = bl; g.beginPath(); g.moveTo(140, 360); g.quadraticCurveTo(300, 300, 440, 272); g.lineTo(470, 280); g.quadraticCurveTo(300, 420, 120, 380); g.fill(); }); RA.shade(g, body, 0, 200, 0, 370, 0.22); RA.p(g, body, null, 7);
+  RA.p(g, 'M300,310 C290,350 260,380 230,396 C266,394 300,370 320,330 Z', c2, 6);
+  RA.p(g, 'M432,272 C444,276 460,276 470,270', null, 3.5); RA.p(g, 'M360,220 C390,204 420,210 430,226 C420,244 390,248 370,236 Z M360,220 L338,208 L342,230 Z', '#ffd35c', 4); RA.eye(g, 398, 228, 9, '#2a1a10');
+  g.fillStyle = '#2a3a5a'; g.beginPath(); g.arc(330, 210, 4, 0, 7); g.fill(); badge(g, 250, 290, 17, '#2a6ad0', '≈');
+  [[90, 430], [150, 410], [410, 420]].forEach(([x, y]) => { g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); }); } };
+SPECIES.bea = { fn: g => {
+  RA.shadow(g, 256, 90); const Y = '#f6c42a', K = '#1e1a16';
+  [[200, 150, -0.5], [250, 140, -0.2]].forEach(([x, y, r]) => { g.save(); g.translate(x, y); g.rotate(r); RA.p(g, 'M0,40 C-40,0 -40,-90 10,-110 C60,-100 50,-10 0,40 Z', 'rgba(220,240,255,.6)', 5); g.strokeStyle = 'rgba(80,120,160,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 30); g.lineTo(6, -90); g.moveTo(0, 0); g.lineTo(-24, -60); g.stroke(); g.restore(); });
+  const ab = 'M120,300 C120,230 180,200 240,210 C280,220 300,260 296,300 C290,350 250,380 200,380 C150,380 120,350 120,300 Z';
+  RA.p(g, ab, RA.lg(g, 0, 200, 0, 380, Y, '#d89a1a')); RA.clip(g, ab, () => { g.fillStyle = K; [180, 230, 270].forEach(x => { g.beginPath(); g.ellipse(x, 300, 16, 100, 0.15, 0, 7); g.fill(); }); }); RA.fur(g, ab, 'rgba(60,30,0,.3)', 80, 7, 8, 1.4); RA.p(g, ab, null, 7);
+  RA.p(g, 'M122,300 L96,308 L122,316 Z', K, 4);
+  const th = 'M280,250 C280,200 330,190 360,206 C390,224 392,280 360,300 C330,318 282,300 280,250 Z'; RA.p(g, th, RA.lg(g, 0, 190, 0, 310, '#3a3020', K)); RA.fur(g, th, 'rgba(255,220,120,.5)', 60, 8, 7, 1); RA.p(g, th, null, 7);
+  [[300, 300, 260, 400], [330, 304, 320, 420], [356, 294, 380, 400]].forEach(([a, b, c, d]) => { RA.p(g, `M${a},${b} L${(a + c) / 2 + 10},${(b + d) / 2} L${c},${d}`, null, 10); RA.p(g, `M${a},${b} L${(a + c) / 2 + 10},${(b + d) / 2} L${c},${d}`, null, 5, '#3a3020'); });
+  const hd = 'M350,210 C340,160 380,140 410,146 C446,152 460,190 450,226 C440,256 400,262 376,250 C356,240 352,228 350,210 Z'; RA.p(g, hd, RA.lg(g, 0, 140, 0, 260, Y, '#d89a1a')); RA.p(g, hd, null, 7);
+  RA.p(g, 'M400,150 C396,110 380,90 362,86 M420,152 C430,114 446,96 466,94', null, 5); [[362, 86], [466, 94]].forEach(([x, y]) => { g.fillStyle = K; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); });
+  RA.p(g, 'M396,186 C410,170 444,172 452,190 C444,206 412,208 396,196 Z M396,186 L376,178 L380,198 Z', '#d0408a', 4); RA.eye(g, 428, 190, 10, '#2a1a10'); RA.p(g, 'M420,226 C430,234 444,232 448,222', null, 4);
+  badge(g, 330, 250, 14, '#d0408a', '♥'); } };
+SPECIES.avo = { fn: g => { if (typeof drawAvocado === 'function') drawAvocado(g); } };
+SPECIES.gigi = { c: '#f2c45a', c2: '#c8962a', belly: '#fbe8b8', ears: 'small', earS: 0.8, head: 'horse', sn: 0.7, tail: 'tuft', tailL: 110, tailW: 6, tailTip: '#3a2010', eyeCol: '#3a2010', hr: 34, headK: 1.15, legW: 24, hoof: '#3a2414', top: 250, bot: 330, x0: 130, x1: 300, hx: 400, hy: 82, furLen: 0, mask: '#2aa8c8', cuff: '#2aa8c8', muzCol: '#f6dca0',
+  pattern: (g, S, part) => { g.fillStyle = '#a8621e'; g.strokeStyle = '#fbe8b8'; g.lineWidth = 3; for (let i = 0; i < 70; i++) { const x = 80 + (i * 47) % 360, y = 60 + (i * 71) % 420; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 16, y - 4); g.lineTo(x + 22, y + 10); g.lineTo(x + 10, y + 20); g.lineTo(x - 4, y + 12); g.closePath(); g.fill(); } },
+  headPost: (g, S, x, y, r) => { [[-0.25, -1.0], [0.1, -1.05]].forEach(([a, b]) => { RA.p(g, `M${x + r * a},${y + r * b + 10} L${x + r * a},${y + r * b - 18}`, null, 7); g.fillStyle = '#3a2010'; g.beginPath(); g.arc(x + r * a, y + r * b - 20, 7, 0, 7); g.fill(); }); },
+  preHead: (g, S) => { for (let i = 0; i < 9; i++) RA.p(g, `M${292 + i * 12},${232 - i * 17} l-12,-8 l14,-4 z`, '#8a4a1a', 0); },
+  post: (g) => badge(g, 292, 290, 15, '#1a7a9a', '✦') };
+
+const CAPE_FIX = { bello: [0.62, 0.44], bari: [0.62, 0.44], fuchsia: [0.62, 0.44], luna: [0.62, 0.44], tigo: [0.62, 0.44], leo: [0.6, 0.44], pandy: [0.62, 0.43], lotte: [0.62, 0.44], zara: [0.62, 0.42], borsti: [0.62, 0.43], ruby: [0.62, 0.44], kiki: [0.62, 0.44], kalle: [0.62, 0.48], otto: [0.62, 0.52], mira: [0.58, 0.58], ivo: [0.58, 0.58], pango: [0.62, 0.48], emil: [0.56, 0.58], elli: [0.62, 0.38], axel: [0.56, 0.66], theo: [0.6, 0.6], gigi: [0.52, 0.5],
+  karla: [0.5, 0.42], pavo: [0.54, 0.44], flora: [0.56, 0.4], pino: [0.56, 0.36], tuki: [0.5, 0.42], aero: [0.5, 0.42], nova: [0.5, 0.42], erhard: [0.5, 0.36], fritz: [0.46, 0.5], sepp: [0.64, 0.5], dori: [0.6, 0.42], bea: [0.6, 0.44] };
+function realHeroDraw(id) { const S = SPECIES[id]; return g => { prep(g); if (S.fn) S.fn(g); else quad(g, S); }; }
+
 const HERO_DRAW = {
   ...Object.fromEntries(CFG.heroes.filter(d => d.critter).map(d => [d.id, g => drawCritter(g, d.critter, { live: true })])),
   bello: g => drawDog(g, { scarf: '#d9443a', scarf2: 'rgba(242,201,76,.95)', mask: '#d9443a', emblem: true }),
@@ -11694,6 +12115,7 @@ const HERO_DRAW = {
   ruby: g => drawRedPanda(g), axel: g => drawAxolotl(g), pavo: g => drawPeacock(g), pango: g => drawPangolin(g), kiki: g => drawLemur(g), erhard: g => drawSloth(g, { hero: true }), borsti: g => drawBoar(g), avo: g => drawAvocado(g), zara: g => drawZebra(g), gigi: g => drawGiraffeBody(g),
   fuchsia: g => drawFox(g, { hero: true })
 };
+Object.keys(SPECIES).forEach(id => { if (id === 'avo' || !HEROES[id]) return; HERO_DRAW[id] = realHeroDraw(id); delete HERO_FX[id]; const cf = CAPE_FIX[id], d = HEROES[id]; if (cf && d.cape) { d.cape.anchor = cf; d.cape.flow = id === 'erhard' ? [-0.18, 0.3] : ['karla', 'pavo', 'flora', 'pino', 'tuki', 'aero', 'nova', 'bea', 'fritz'].includes(id) ? [-0.3, 0.28] : [-0.4, 0.12]; d.cape.width = 0.13; } });
 function capeColor(d) { const sk = CFG.skins.hero.find(x => x.id === S.skins.hero); return (sk && sk.color) || d.cape.color; }
 function liveCape(d) { const m = CFG.assets.liveCape; return m === true || (m !== false && !SPR['h_' + d.id].png); }
 function heroThumb(id) {
@@ -13902,6 +14324,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 62, d: '24.12.2026', t: '🦸 Alle 35 Helden neu gezeichnet', i: ['Jeder Held sieht jetzt aus wie seine echte Tierart: Vierbeiner stehen auf vier Pfoten, Vögel aufrecht, Delfin springt aus dem Wasser, Faultier hängt am Ast', 'Echte Merkmale: Tigerstreifen, Löwenmähne, Elefantenrüssel, Giraffenflecken, Igelstacheln, Schuppenpanzer und mehr', 'Fell, Schattierung und natürliche Augen statt Knopfaugen', 'Echte Helden-Ausrüstung: Maske, goldenes Abzeichen, Armbänder und wehender Umhang', 'Trio-Showdown: Comebacks nur noch in den ersten 100 Sekunden, danach schließt sich die Giftwolke ganz'] },
   { v: 61, d: '23.12.2026', t: '🏰 Splitterschlacht: 3 neue Karten & epische Türme', i: ['Neue Karten: Frostpass (Eisseen), Lavaschlucht (Lavaflüsse) und Neon-Nachtmarkt – jede Runde eine zufällige Karte', 'Türme komplett neu: Steinquader, Team-Banner, leuchtende Schießscharten, schwebende Energie-Kugel mit Ringen und Lichtsäule', 'Turmschüsse sind jetzt Energie-Blitze mit Einschlag – und eine rote Ziel-Linie warnt dich, wenn ein Turm dich anvisiert', 'Beschädigte Türme bekommen Risse, Feuer und Rauch – zerstörte Türme bleiben als rauchende Ruine liegen', 'Der Splitter-Kristall pulsiert jetzt mit kreisenden Splittern und Schutzkuppel'] },
   { v: 60, d: '23.12.2026', t: '👥 Trio-Showdown & Bolzplatz-Ball 2.0', i: ['Neuer Krawall-Modus Trio-Showdown: 3 Teams à 3 Helden, Giftwolke, Blitz-Kisten – das letzte Team gewinnt', 'Wer fällt, kommt nach 8 Sekunden bei einem lebenden Teamkollegen zurück', 'Bolzplatz-Ball: Jetzt gewinnt, wer zuerst 3 Tore schießt', 'Mit dem Ball zeigt eine Schusslinie, wo der Ball hinfliegt – inklusive Abprallern. Grün und „TOR!“, wenn er reingeht'] },
   { v: 59, d: '23.12.2026', t: '👥 Splitterschlacht mit Freunden', i: ['Neu: „👥 Mit Freunden“ in der Splitterschlacht – Raum erstellen, Code teilen, zusammen spielen', 'Türme, Minions, Dschungel-Monster, Stufen, Gold und Items laufen jetzt bei allen Spielern synchron', 'Behoben: Wer vorher Splitterschlacht gespielt hatte, hat im Freundes-Raum einen kaputten Modus gestartet – dadurch brach beim Mitspieler die Verbindung ab', 'Krawall und Splitterschlacht verbinden sich bei Netz-Wacklern automatisch neu; wer kurz weg war, übernimmt danach wieder seinen Helden'] },
@@ -15051,7 +15474,8 @@ const Brawl = {
     if (this.mode === 'bounty') { f.resp = 3; if (src && src.team != null && src.team !== f.team && src.team >= 0 && src.team <= 1) { const n = f.bounty || 2; this.stars[src.team] += n; this.txt.push({ x: f.x, y: f.y - 120, s: '+' + n + ' ⭐', c: '#ffd35c', t: 0, big: 1 }); if (src.alive) src.bounty = Math.min(7, (src.bounty || 2) + 1); if (src.me) Sfx.play('coin'); } f.bounty = 2; }
     if (this.mode === 'gem') { for (let i = 0; i < f.gems; i++) { const a = Math.random() * 6.28; this.gems.push({ x: f.x, y: f.y, vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, t: 0, pick: 0.6 }); } f.gems = 0; f.resp = 3; }
     else if (this.mode === 'sd' && this.trio) { const drop = Math.ceil(f.cubes / 2); for (let i = 0; i < drop + 1; i++) this.cubes.push({ x: f.x + (Math.random() - 0.5) * 40, y: f.y + (Math.random() - 0.5) * 40, t: 0 }); f.cubes -= drop;
-      if (this.F.some(o => o.alive && o.team === f.team)) { f.resp = 8; if (f.me) this.txt.push({ x: f.x, y: f.y - 60, s: 'Comeback in 8 s – dein Team lebt noch!', c: '#7cf0c8', t: 0 }); return; }
+      if (this.t < 100 && this.F.some(o => o.alive && o.team === f.team)) { f.resp = 8; if (f.me) this.txt.push({ x: f.x, y: f.y - 60, s: 'Comeback in 8 s – dein Team lebt noch!', c: '#7cf0c8', t: 0 }); return; }
+      if (this.F.some(o => o.alive && o.team === f.team)) { f.out = 1; this.dead.push(f); if (f.me) this.txt.push({ x: f.x, y: f.y - 60, s: 'Keine Comebacks mehr – feuere dein Team an!', c: '#ffd35c', t: 0 }); return; }
       const teams = new Set(this.F.filter(o => o.alive).map(o => o.team)), place = teams.size + 1; this.F.filter(o => o.team === f.team).forEach(o => { o.resp = 0; o.out = 1; if (o.human) this.places[o.pid] = place; }); this.txt.push({ x: f.x, y: f.y - 100, s: 'TEAM RAUS – Platz ' + place, c: f.team === this.me.team ? '#ff8a8a' : '#ffd35c', t: 0, big: 1 }); Sfx.play('crit');
       if (f.team === this.me.team && !this.net) setTimeout(() => this.finish(false, false, place), 1400); }
     else if (this.mode === 'sd') { for (let i = 0; i < f.cubes + 1; i++) this.cubes.push({ x: f.x + (Math.random() - 0.5) * 40, y: f.y + (Math.random() - 0.5) * 40, t: 0 }); f.cubes = 0; this.dead.push(f);
@@ -15227,7 +15651,7 @@ const Brawl = {
       if (ow >= 0) { const was = Z.own; Z.p[ow] = Math.min(100, Z.p[ow] + dt * (1.4 + 0.25 * inZ[ow])); if (was !== ow) { Sfx.play('bell'); this.ring(Z.x, Z.y, Z.R, ow === this.me.team ? '#3f8cff' : '#ff4a4a', 0.5); } } Z.own = ow;
       this.time -= dt; if (!this.over && (Z.p[0] >= 100 || Z.p[1] >= 100)) this.endGem(Z.p[0] >= 100 ? 0 : 1); else if (this.time <= 0 && !this.over) this.endGem(Z.p[0] > Z.p[1] + 0.5 ? 0 : Z.p[1] > Z.p[0] + 0.5 ? 1 : null);
     } else {
-      this.time += dt; const G = this.gas; if (this.time > 18) G.r = Math.max(150, G.r - dt * 9.5);
+      this.time += dt; const G = this.gas; if (this.time > 18) G.r = Math.max(this.time > 150 ? 0 : 150, G.r - dt * (this.time > 150 ? 14 : 9.5));
       this.F.forEach(f => { if (f.alive && Math.hypot(f.x - this.W / 2, f.y - this.H / 2) > G.r) { f.gasT = (f.gasT || 0) + dt; if (f.gasT > 0.5) { f.gasT = 0; this.hurt(f, 520, { el: 'neutral', base: 1e9, team: -1 }); f.lastHurt = this.t; } } });
       this.cores = (this.cores || []).filter(c => { c.t += dt; const ins = this.F.filter(f => f.alive && Math.hypot(f.x - c.x, f.y - c.y) < 70); c.cont = ins.length > 1;
         if (ins.length === 1) { const f = ins[0]; if (c.who !== f) { c.who = f; c.p = Math.max(0, c.p - 0.3); } if (this.t - f.lastHurt < 0.15) c.p = Math.max(0, c.p - dt * 2); else c.p += dt / 1.6; }
