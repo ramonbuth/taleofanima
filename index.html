@@ -16964,6 +16964,7 @@ const Base = window.KioskBattler.Base = {
 
 
 const UPDATES = [
+  { v: 75, d: '24.12.', t: 'Mehr Überblick in Krawall', i: ['Die Kamera in allen Krawall-Modi und in der Splitterschlacht ist weiter weg – du siehst mehr vom Spielfeld'] },
   { v: 74, d: '24.12.', t: '🥊 Abenteuer im Street-Fighter-Stil', i: ['Helden stehen in Kampfhaltung und wippen wie Profi-Kämpfer', 'Echte Schläge und Tritte mit Nachzieh-Effekt, Abwehr mit gekreuzten Armen, Ausweich-Sprung', 'Superkraft als Energie-Stoß aus den Händen, Treffer werfen den Helden sichtbar zurück', 'Schurken wippen kampfbereit und zucken bei Treffern stärker zurück'] },
   { v: 73, d: '24.12.', t: '🔥💧❄️ Echte Elemente & Laufanimation', i: ['Helden laufen jetzt richtig: Beine, Arme und Umhang bewegen sich beim Laufen', 'Feuer brennt mit Glut und Rauch, Wasser spritzt in Tropfen, Eis glitzert und zersplittert, Wind wirbelt', 'Jeder Treffer zeigt das passende Element: Feuer-Explosion, Wasserspritzer, Eissplitter, Windstoß'] },
   { v: 72, d: '24.12.', t: 'Größere Helden in Krawall', i: ['Die Superhelden sind in allen Krawall-Modi und in der Splitterschlacht jetzt deutlich größer und besser zu erkennen'] },
@@ -17922,7 +17923,7 @@ const Brawl = {
     this.structs.forEach(s => { if (!s.alive) return; g.fillStyle = s.team === me.team ? '#5aa0ff' : '#ff5a5a'; const r = s.kind === 'base' ? 5 : 3.5; g.fillRect(x0 + s.x * sx - r, y0 + s.y * sy - r, r * 2, r * 2); });
     this.mins.forEach(m => { g.fillStyle = m.team === me.team ? '#9fc8ff' : '#ffaaaa'; g.fillRect(x0 + m.x * sx - 1, y0 + m.y * sy - 1, 2, 2); }); this.mons.forEach(m => { if (!m.alive) return; g.fillStyle = m.buff === 'red' ? '#ff8a3a' : '#5ad0ff'; g.beginPath(); g.arc(x0 + m.x * sx, y0 + m.y * sy, 2.5, 0, 7); g.fill(); });
     this.F.forEach(f => { if (!f.alive || (f.team !== me.team && !this.visibleTo(f, me.team))) return; g.fillStyle = f.me ? '#43d17a' : f.team === me.team ? '#3f8cff' : '#ff4a4a'; g.strokeStyle = '#000'; g.lineWidth = 1; g.beginPath(); g.arc(x0 + f.x * sx, y0 + f.y * sy, f.me ? 4 : 3, 0, 7); g.fill(); g.stroke(); });
-    const vw = w / (h / 530), cxm = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, me.x)); g.strokeStyle = 'rgba(255,255,255,.6)'; g.strokeRect(x0 + (cxm - vw / 2) * sx, y0, vw * sx, mh); g.restore(); },
+    const vw = w / (h / 640), cxm = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, me.x)); g.strokeStyle = 'rgba(255,255,255,.6)'; g.strokeRect(x0 + (cxm - vw / 2) * sx, y0, vw * sx, mh); g.restore(); },
   /* ---- Steuerung ---- */
   local(e) { const rot = document.documentElement.classList.contains('rot'); return rot ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY }; },
   bindPlay() {
@@ -18620,7 +18621,7 @@ const Brawl = {
   draw() {
     if (S.brawl && S.brawl.q != null && typeof S.brawl.q !== 'object') delete S.brawl.q; let q = this.gq == null ? (S.brawl && typeof S.brawl.gq === 'number' ? S.brawl.gq : 1) : this.gq; if (!(q >= 0 && q <= 2)) q = 1; this.gq = q; const c = this.cv, dpr = Math.min([1, 1.4, 2][q], devicePixelRatio || 1), w = W, h = H; this.lowQ = q === 0; if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     if (this.dirty) this.bake(); const g = c.getContext('2d'), me = this.me, T = this.T; if (q <= 1 && !g.__ns) { Object.defineProperty(g, 'shadowBlur', { set() {}, get() { return 0; }, configurable: true }); g.__ns = 1; } else if (q === 2 && g.__ns) { delete g.shadowBlur; g.__ns = 0; }
-    const sc = h / 530 * (1 + (this.zoom || 0)), vw = w / sc, vh = h / sc; const foc = this.camFocus(), cam = this.cam || (this.cam = { x: foc.x, y: foc.y }); if (foc === me && me.alive) { cam.x = me.x; cam.y = me.y; } else { const k = Math.min(1, (this.camDt || 0.016) * 4); cam.x += (foc.x - cam.x) * k; cam.y += (foc.y - cam.y) * k; } let cx = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, cam.x)), cy = Math.max(vh / 2 - 60, Math.min(this.H - vh / 2 + 60, cam.y));
+    const sc = h / 640 * (1 + (this.zoom || 0)), vw = w / sc, vh = h / sc; const foc = this.camFocus(), cam = this.cam || (this.cam = { x: foc.x, y: foc.y }); if (foc === me && me.alive) { cam.x = me.x; cam.y = me.y; } else { const k = Math.min(1, (this.camDt || 0.016) * 4); cam.x += (foc.x - cam.x) * k; cam.y += (foc.y - cam.y) * k; } let cx = Math.max(vw / 2 - 60, Math.min(this.W - vw / 2 + 60, cam.x)), cy = Math.max(vh / 2 - 60, Math.min(this.H - vh / 2 + 60, cam.y));
     if (this.W < vw) cx = this.W / 2; const shx = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0, shy = this.shake > 0 ? (Math.random() - 0.5) * 14 * this.shake / 0.35 : 0;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = this.TH.bg; g.fillRect(0, 0, w, h);
     g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (w / 2 - cx * sc + shx), dpr * (h / 2 - cy * sc + shy)); if (this.mode === 'tilt' && this.tilt && this.tilt.k > 0.01) { const K = this.tilt, r = Math.sin(K.a) * 0.035 * K.k * -Math.sign(Math.cos(K.a) || 1); g.translate(cx, cy); g.rotate(r); g.transform(1, Math.sin(K.a) * 0.04 * K.k, Math.cos(K.a) * 0.04 * K.k, 1, 0, 0); g.translate(-cx, -cy); }
